@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trojan-Go — описание ядра и совместимые клиенты — Окно</title>
+  <meta name="description" content="Trojan-Go — это независимая реализация Trojan, написанная на языке Go, совместимая с оригинальными настройками, а также с дополнительными функциями: мультиплексирование, маршрутизация через WebSocket/CDN, маршрутизация, TProxy, управление пользователями MySQL и статистика трафика. Расширенные поля изменяют границы совместимости, при использовании оригинального клиент-приложения Trojan можно использовать только базовые протоколы, общие для обоих вариантов.">
+  
+  <link rel="canonical" href="https://okno.win/cores/trojan-go/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Trojan-Go — описание ядра и совместимые клиенты — Окно">
+  <meta property="og:description" content="Trojan-Go — это независимая реализация Trojan, написанная на языке Go, совместимая с оригинальными настройками, а также с дополнительными функциями: мультиплексирование, маршрутизация через WebSocket/CDN, маршрутизация, TProxy, управление пользователями MySQL и статистика трафика. Расширенные поля изменяют границы совместимости, при использовании оригинального клиент-приложения Trojan можно использовать только базовые протоколы, общие для обоих вариантов.">
+  <meta property="og:url" content="https://okno.win/cores/trojan-go/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Trojan-Go","description":"Trojan-Go — это независимая реализация Trojan, написанная на языке Go, совместимая с оригинальными настройками, а также с дополнительными функциями: мультиплексирование, маршрутизация через WebSocket/CDN, маршрутизация, TProxy, управление пользователями MySQL и статистика трафика. Расширенные поля изменяют границы совместимости, при использовании оригинального клиент-приложения Trojan можно использовать только базовые протоколы, общие для обоих вариантов.","inLanguage":"ru","url":"https://okno.win/cores/trojan-go/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Ядра","item":"https://okno.win/cores/"},{"@type":"ListItem","position":3,"name":"Trojan-Go","item":"https://okno.win/cores/trojan-go/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/cores/" aria-label="Ядра"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Ядра</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/" aria-current="page">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/cores/">Ядра</a><span aria-hidden="true">/</span><span>Trojan-Go</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>Trojan-Go</h1>
+        <p>Trojan-Go — это независимая реализация Trojan, написанная на языке Go, совместимая с оригинальными настройками, а также с дополнительными функциями: мультиплексирование, маршрутизация через WebSocket/CDN, маршрутизация, TProxy, управление пользователями MySQL и статистика трафика. Расширенные поля изменяют границы совместимости, при использовании оригинального клиент-приложения Trojan можно использовать только базовые протоколы, общие для обоих вариантов.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/p4gefau1t/trojan-go" rel="noopener noreferrer" target="_blank">Репозиторий на GitHub ↗</a></div>
+      </section>
+      <div class="prose"><h2>Версии и цикл релизов</h2>
+<h3>Текущая стабильная версия</h3>
+<p><strong>v0.10.6</strong> · Официальный выпуск 2021-09-14</p>
+<p>Номер версии, дата и текст изменений определяются в соответствии с записью релиза; приложения, использующие этот ядро, могут продолжать работать с другими версиями.</p>
+<h2>Описание ядра</h2>
+<h3>Базовый туннель, совместимый с оригинальной версией Trojan</h3>
+<p>Trojan-Go предоставляет режимы работы client, server, forward, relay и другие. Файлы конфигурации могут быть в формате JSON или YAML; базовый TLS-туннель совместим с оригинальным Trojan, однако обе стороны должны понимать поля сертификата, пароль и удалённый адрес.</p>
+<h3>Многоканальный переключение, WebSocket и подключаемые транспортные протоколы</h3>
+<p>smux обеспечивает мультиплексирование, объединяя несколько логических соединений в одно базовое соединение; WebSocket над TLS может использоваться совместно с CDN/обратным прокси-сервером, а плагин на уровне транспортного слоя может заменять TLS или добавлять шифрование Shadowsocks AEAD. После включения этих расширений совместимость будет зависеть от того, использует ли другой конец аналогичные расширения Trojan-Go.</p>
+<h3>Прозрачный перехват трафика, пользователи и статистика</h3>
+<p>TProxy может принимать прозрачный трафик TCP/UDP, модуль маршрутизации может выполнять разделение трафика на национальные и международные сети, а также блокировку рекламы; на стороне сервера можно использовать MySQL для управления правами пользователей, статистики трафика и лимитов. Интеграция с базой данных, iptables, сертификатами и клиентами относится к границам развертывания и не решается автоматически через один конфигурационный файл.</p>
+<h3>Последний официальный выпуск</h3>
+<p>Последняя официальная версия GitHub — v0.10.6, выпущена 14 сентября 2021 года; на этой странице сохраняются факты по версиям, не учитываются последующие патчи сторонних клиентов как обновления версии Trojan-Go.</p>
+<h2>Обновления версий</h2>
+<p>Сведений о новых релизах пока нет.</p></div>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

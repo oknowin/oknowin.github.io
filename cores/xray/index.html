@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xray-core — описание ядра и совместимые клиенты — Окно</title>
+  <meta name="description" content="Xray-core — это Go-ядро прокси, полученное из определённого коммита v2fly-core, и независимо развивающееся вокруг протоколов VLESS, XTLS, REALITY и XHTTP, обеспечивающих передачу, безопасность, маршрутизацию и прозрачный перехват трафика. Подходит для развертываний, требующих реализации протокола Project X или детальной настройки входящих и исходящих подключений; доступность этих полей в графических клиентов подтверждается отдельно.">
+  
+  <link rel="canonical" href="https://okno.win/cores/xray/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Xray-core — описание ядра и совместимые клиенты — Окно">
+  <meta property="og:description" content="Xray-core — это Go-ядро прокси, полученное из определённого коммита v2fly-core, и независимо развивающееся вокруг протоколов VLESS, XTLS, REALITY и XHTTP, обеспечивающих передачу, безопасность, маршрутизацию и прозрачный перехват трафика. Подходит для развертываний, требующих реализации протокола Project X или детальной настройки входящих и исходящих подключений; доступность этих полей в графических клиентов подтверждается отдельно.">
+  <meta property="og:url" content="https://okno.win/cores/xray/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Xray-core","description":"Xray-core — это Go-ядро прокси, полученное из определённого коммита v2fly-core, и независимо развивающееся вокруг протоколов VLESS, XTLS, REALITY и XHTTP, обеспечивающих передачу, безопасность, маршрутизацию и прозрачный перехват трафика. Подходит для развертываний, требующих реализации протокола Project X или детальной настройки входящих и исходящих подключений; доступность этих полей в графических клиентов подтверждается отдельно.","inLanguage":"ru","url":"https://okno.win/cores/xray/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Ядра","item":"https://okno.win/cores/"},{"@type":"ListItem","position":3,"name":"Xray-core","item":"https://okno.win/cores/xray/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/cores/" aria-label="Ядра"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Ядра</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/" aria-current="page">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/cores/">Ядра</a><span aria-hidden="true">/</span><span>Xray-core</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>Xray-core</h1>
+        <p>Xray-core — это Go-ядро прокси, полученное из определённого коммита v2fly-core, и независимо развивающееся вокруг протоколов VLESS, XTLS, REALITY и XHTTP, обеспечивающих передачу, безопасность, маршрутизацию и прозрачный перехват трафика. Подходит для развертываний, требующих реализации протокола Project X или детальной настройки входящих и исходящих подключений; доступность этих полей в графических клиентов подтверждается отдельно.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/XTLS/Xray-core" rel="noopener noreferrer" target="_blank">Репозиторий на GitHub ↗</a></div>
+      </section>
+      <div class="prose"><h2>История развития</h2>
+<p>В хронологию включены только события, связанные с этим ядром и подтверждённые независимыми источниками. История релизов приведена ниже в разделе «Версии и частота выпусков».</p>
+<ol><li>9 ноября 2020 года Xray-core был создан как фронт-офс из v2ray-core → Xray-core создал открытый репозиторий, в описании проекта подтверждается, что версия 1.0.0 была выведена из определённого коммита v2fly-core. После этого проект независимо развивался вокруг функций VLESS, XTLS, REALITY и других. <a href="https://github.com/XTLS/Xray-core/commit/47d23e99727354fd93fcabaee7ec2e952a3a5625" rel="noopener noreferrer" target="_blank">GitHub: Xray-core первоначальный коммит</a></li><li>27 марта 2024 года в Xray-core была внедрена поддержка шифрования VLESS на основе постквантовой криптографии → в Xray-core был включён код, реализующий расширенную функцию шифрования VLESS на основе стандартов постквантовой криптографии ML-KEM-768 (Kyber), обеспечивающую конечное шифрование и дешифрование для защиты от угроз, связанных с «предварительным слушанием, последующим квантовым декодированием», и обеспечивая защиту передового безопасности. <a href="https://github.com/XTLS/Xray-core/pull/3534" rel="noopener noreferrer" target="_blank">GitHub：Xray-core Pull Request #3534</a></li><li>18 июня 2024 года проект X выпустил собственный протокол передачи XHTTP → Команда проекта X официально представила протокол передачи XHTTP, разработанный специально для современных прокси. На основе механизмов блокирования и контроля потоков HTTP/2 и HTTP/3, XHTTP оптимизирует упаковку данных для прокси, значительно усиливая устойчивость к прерыванию со стороны сторонних участников и проникновению через CDN. <a href="https://github.com/XTLS/Xray-core/discussions/4113" rel="noopener noreferrer" target="_blank">GitHub: Обсуждение проекта X #4113</a></li></ol>
+<h2>Версии и цикл релизов</h2>
+<h3>Текущая стабильная версия</h3>
+<p><strong>v26.11.9</strong> · Официальный выпуск 2026-11-09</p>
+<p>Номер версии, дата и текст изменений определяются в соответствии с записью релиза; приложения, использующие этот ядро, могут продолжать работать с другими версиями.</p>
+<h2>Возможности ядра</h2>
+<p>Полный обзор способности проверки по официальным документам и выпускам; работа каждой системы описана ниже в разделе «Описание ядра».</p>
+<h3>Основные исходящие подключения</h3>
+<ul><li><a href="/protocols/vless/">VLESS</a></li><li><a href="/protocols/vmess/">VMess</a></li><li><a href="/protocols/trojan/">Trojan</a></li><li><a href="/protocols/shadowsocks/">Shadowsocks</a></li><li><a href="/protocols/socks5/">SOCKS5</a></li><li><a href="/protocols/http-connect/">HTTP</a></li><li><a href="/protocols/wireguard/">WireGuard</a></li><li>Freedom / DIRECT</li><li>Blackhole / REJECT</li><li>DNS</li></ul>
+<h3>Входящие подключения и прозрачное перенаправление трафика</h3>
+<h3>Маршрутизация и DNS</h3>
+<ul><li>Правила по домену, IP-адресу и порту</li><li>GeoIP / GeoSite</li><li>Правила по процессам</li><li>Определение протокола</li><li>Balancing</li><li>DoH / DoQ / DoT</li><li>FakeDNS</li></ul>
+<h3>Официальные сборки</h3>
+<ul><li>Linux</li><li>Windows</li><li>macOS</li><li>Сборка для Android</li><li>Сборка FreeBSD / OpenBSD</li></ul>
+<p>Список файлов и инструкции по сборке приведены на странице соответствующего релиза.</p>
+<h2>Описание ядра</h2>
+<p>В данном разделе подробно объясняются реальные механизмы каждой из функций; краткое содержание — в разделе «Матрица функций ядра» выше.</p>
+<h3>Независимый выбор протокола, транспорта и уровня защиты</h3>
+<p>Конфигурация Xray разделяет настройки inbound, outbound, streamSettings, security и routing. VLESS или VMess описывают только сессию прокси, а транспортные протоколы — TCP, WebSocket, gRPC, HTTP/2, XHTTP и т.д. — выбираются через streamSettings; TLS, XTLS/Vision и REALITY отвечают за внешний handshake и путь передачи данных. Следовательно, ссылка вида vless:// может передавать лишь часть комбинаций и не может заменить полную конфигурацию сервера.</p>
+<h3>Маршрутизация от проверки условий до выбора исходящего подключения</h3>
+<p>Правила routing.rules направляют соединение на заданный outboundTag по домену, IP-адресу, порту, типу сети, распознанному протоколу, пользователю или метке входящего подключения. Модуль balancer позволяет выбирать между несколькими выходами по заданной стратегии. DNS, FakeDNS и маршрутизация связаны, но настраиваются отдельно. Совпадение с правилом для домена не гарантирует, что сам DNS-запрос пойдёт тем же путём.</p>
+<h3>Системные компоненты для прозрачного перехвата трафика</h3>
+<p>dokodemo-door, tproxy, tun и redirect идут на Xray; фактический объём охвата зависит также от маршрутизации системы, Wintun или правил брандмауэра Linux. Официальные выпускные пакеты могут включать Windows Wintun, однако это не означает, что на всех клиентах включён TUN, и не означает, что сервер обладает прозрачным перехватом трафика.</p>
+<h3>Заметные изменения в v26.11.9</h3>
+<p>Текущая версия фиксированного релиза — v26.11.9. В описании выпуска упоминается оптимизация backend-сервиса XDRIVE для Google Drive, а также документация по поведению по умолчанию фингерпринтов в Chrome 155+. Эти сведения являются контекстом выпуска, и не означают, что все нижестоящие приложения были синхронизированы или что все фингерпринты подходят для каждой связи.</p>
+<h3>Задачи ядра, клиента и панели управления</h3>
+<p>Репозиторий Xray-core одновременно содержит официальные Docker-образы, скрипты установки, примеры и множество проектов с графическим интерфейсом (GUI/панель управления), однако эти проекты имеют собственные версии, оболочки конфигурации и лицензии. При использовании интерфейсов, таких как v2rayN, Hiddify, 3X-UI или другие, необходимо отдельно убедиться, что они действительно включают в себя сборку Xray и предоставляют возможность редактирования соответствующих полей.</p>
+<h2>Обновления версий</h2>
+<p>Сведений о новых релизах пока нет.</p></div>
+      <div class="section-head"><h2>Клиенты на ядре Xray-core (16)</h2></div>
+             <div class="card-grid"><article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="xray" data-license="closed-source" data-free="free" data-rank="0" data-pop="49954" data-name="happ proxy" data-search="happ proxy  happ-proxy xray android ios windows macos linux xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/happ-proxy-20261214-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/happ-proxy/">Happ Proxy</a></h3>
+          <span class="card-version">4.8.17</span>
+        </div>
+        
+        <p class="card-summary">Кроссплатформенный клиент на базе Xray-core для управления узлами. Поддерживает разные протоколы, подписки и гибкую маршрутизацию по правилам.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/happ-proxy/releases/">Версии</a>
+        <a href="/apps/happ-proxy/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="xray,v2ray" data-license="open-source" data-free="free" data-rank="2" data-pop="68112" data-name="v2rayng" data-search="v2rayng  v2rayng xray / v2ray android xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/v2rayng-20260916-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/v2rayng/">v2rayNG</a></h3>
+          <span class="card-version">2.3.15</span>
+        </div>
+        
+        <p class="card-summary">Графический клиент V2Ray для Android. Импортирует настройки узлов и использует базы GeoIP и GeoSite для маршрутизации.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill pill-blue">V2Ray</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 68.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/v2rayng/releases/">Версии</a>
+        <a href="/apps/v2rayng/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="3" data-pop="123303" data-name="v2rayn" data-search="v2rayn  v2rayn xray / sing-box windows macos linux sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/v2rayn-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/v2rayn/">v2rayN</a></h3>
+          <span class="card-version">7.25.6</span>
+        </div>
+        
+        <p class="card-summary">Прокси-клиент для Windows, Linux и macOS с поддержкой нескольких ядер. Позволяет управлять подписками, узлами и правилами маршрутизации.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 123k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/v2rayn/releases/">Версии</a>
+        <a href="/apps/v2rayn/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="8" data-pop="9114" data-name="throne" data-search="throne  throne sing-box / xray windows macos linux sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/throne.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/throne/">Throne</a></h3>
+          <span class="card-version">1.4.7</span>
+        </div>
+        
+        <p class="card-summary">Кроссплатформенный преемник Nekoray. Поддерживает ядра sing-box и Xray, подписки, маршрутизацию и несколько форматов описания узлов.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 9.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/throne/releases/">Версии</a>
+        <a href="/apps/throne/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="macos" data-cores="xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="20207" data-name="v2rayu" data-search="v2rayu  v2rayu xray macos xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/v2rayu.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/v2rayu/">V2rayU</a></h3>
+          <span class="card-version">v5.4.1</span>
+        </div>
+        
+        <p class="card-summary">Клиент V2Ray для macOS, разработанный на Swift, поддерживает подписки, QR-коды, буфер обмена и ручную импортацию узлов различных типов.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill">macOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 20.2k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/v2rayu/releases/">Версии</a>
+        <a href="/apps/v2rayu/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux,openwrt" data-cores="xray,v2ray" data-license="open-source" data-free="free" data-rank="9999" data-pop="15985" data-name="v2raya" data-search="v2raya  v2raya v2ray / xray windows macos linux openwrt xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/v2raya-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/v2raya/">v2rayA</a></h3>
+          <span class="card-version">v2.5.18</span>
+        </div>
+        
+        <p class="card-summary">Веб-интерфейсный клиент для управления V2Ray / Xray, поддерживает прозрачный перехват трафика на Linux и OpenWrt, а также системный прозрачный режим на Windows и macOS.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill pill-blue">V2Ray</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 16.0k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/v2raya/releases/">Версии</a>
+        <a href="/apps/v2raya/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="asuswrt-merlin" data-cores="xray,v2ray" data-license="open-source" data-free="free" data-rank="9999" data-pop="13887" data-name="fancyss" data-search="fancyss доступ к сети через прокси fancyss xray / v2ray / shadowsocks / naïveproxy / tuic / hysteria2 asuswrt-merlin xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/fancyss-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/fancyss/">FancySS</a></h3>
+          
+        </div>
+        <p class="card-alias">Доступ к сети через прокси</p>
+        <p class="card-summary">Приложение для программного центра от ASUS/Meilin, обеспечивающее поддержку подписок на узлы, маршрутизацию DNS, контроль доступа и прозрачный перехват трафика.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill pill-blue">V2Ray</span><span class="pill">AsusWRT-Merlin</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 13.9k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/fancyss/releases/">Версии</a>
+        <a href="/apps/fancyss/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="10093" data-name="passwall" data-search="passwall  passwall xray / sing-box openwrt sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/passwall-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/passwall/">PassWall</a></h3>
+          <span class="card-version">26.12.13-1</span>
+        </div>
+        
+        <p class="card-summary">Модуль управления прокси для LuCI OpenWrt, поддерживающий ядра Xray и sing-box, обеспечивает функции подписок, маршрутизации по правилам, прозрачного перехвата трафика и настройки DNS.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 10.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/passwall/releases/">Версии</a>
+        <a href="/apps/passwall/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="3892" data-name="passwall2" data-search="passwall2 passwall 2 passwall2 xray / sing-box openwrt sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/passwall2-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/passwall2/">PassWall2</a></h3>
+          <span class="card-version">26.12.1-1</span>
+        </div>
+        <p class="card-alias">PassWall 2</p>
+        <p class="card-summary">Модуль управления прокси на основе OpenWrt LuCI, независимый от PassWall, поддерживает ядра Xray и sing-box, обеспечивает управление подписками, маршрутизацию по правилам, прозрачный перехват трафика и контроль доступа по устройствам.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 3.9k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/passwall2/releases/">Версии</a>
+        <a href="/apps/passwall2/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,xray,v2ray" data-license="open-source" data-free="free" data-rank="9999" data-pop="2551" data-name="box for root" data-search="box for root bfr box-for-root clash / sing-box / v2ray / xray android sing-box xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/box-for-root-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/box-for-root/">Box for Root</a></h3>
+          <span class="card-version">v1.10.2</span>
+        </div>
+        <p class="card-alias">BFR</p>
+        <p class="card-summary">Модуль прозрачного прокси-перехвата для Root Android, работающий через Magisk, KernelSU или APatch для управления ядром Clash, sing-box, V2Ray, Xray и другими.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.6k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/box-for-root/releases/">Версии</a>
+        <a href="/apps/box-for-root/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,mihomo,xray,v2ray" data-license="open-source" data-free="free" data-rank="9999" data-pop="1925" data-name="box4magisk" data-search="box4magisk  box4magisk mihomo / sing-box / v2ray / xray / clash и другие (ядро устанавливается отдельно) android sing-box mihomo xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/box4magisk-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/box4magisk/">Box4Magisk</a></h3>
+          <span class="card-version">v5.1</span>
+        </div>
+        
+        <p class="card-summary">Фреймворк прозрачного прокси-перехвата для Android, поддерживающий управление ядрами Mihomo, sing-box, V2Ray, Xray и другими; сам по себе фреймворк не включает бинарные файлы ядер, требуется установка отдельно.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.9k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/box4magisk/releases/">Версии</a>
+        <a href="/apps/box4magisk/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,mihomo,xray,v2ray" data-license="open-source" data-free="free" data-rank="9999" data-pop="1655" data-name="box for root" data-search="box for root box for android · форк boxproxy box-for-android mihomo / sing-box / xray / v2ray android sing-box mihomo xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/box-for-android-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/box-for-android/">Box for Root</a></h3>
+          <span class="card-version">1.2.8</span>
+        </div>
+        <p class="card-alias">Box for Android · форк boxproxy</p>
+        <p class="card-summary">модуль прозрачного перехвата трафика для Android с правами root, поддерживает Magisk, KernelSU, APatch, обеспечивает единое управление ядром Mihomo, sing-box, Xray и другими, а также подписками и правилами маршрутизации.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/box-for-android/releases/">Версии</a>
+        <a href="/apps/box-for-android/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="1427" data-name="throne for android" data-search="throne for android throne android throne-for-android sing-box / xray（thronecore） android sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/throne-for-android-20261104-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/throne-for-android/">Throne for Android</a></h3>
+          <span class="card-version">v2.1.2</span>
+        </div>
+        <p class="card-alias">Throne Android</p>
+        <p class="card-summary">Android-клиент для Throne, основанный на ThroneCore, предоставляет функции sing-box и Xray, поддерживает подписки и группировку, правила маршрутизации, автоматический выбор оптимального пути, VPN и режим только-прокси, а также адаптирован для Android TV.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/throne-for-android/releases/">Версии</a>
+        <a href="/apps/throne-for-android/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="1071" data-name="onexray" data-search="onexray  onexray xray android ios windows macos linux xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/onexray-20261015-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/onexray/">OneXray</a></h3>
+          <span class="card-version">v26.12.3</span>
+        </div>
+        
+        <p class="card-summary">Многофункциональный клиент Xray-core для собственных узлов и подписок, поддерживает различные режимы конфигурации, маршрутизацию правил, импорт и резервное копирование.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 939 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/onexray/releases/">Версии</a>
+        <a href="/apps/onexray/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows" data-cores="xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="693" data-name="xrayui" data-search="xrayui  xrayui xray windows xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/xrayui-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/xrayui/">XrayUI</a></h3>
+          <span class="card-version">2.0.0</span>
+        </div>
+        
+        <p class="card-summary">Простой оригинальный клиент для Windows на основе WinUI 3 и.NET, поддерживающий многопротокольные узлы, TUN, управление подписками, цепочную маршрутизацию и мини-попап-окно.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill">Windows</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 693 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/xrayui/releases/">Версии</a>
+        <a href="/apps/xrayui/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,mihomo,xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="70" data-name="nekobox-next" data-search="nekobox-next  nekobox-next sing-box / xray / mihomo android sing-box mihomo xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nekobox-next-20261127-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nekobox-next/">Nekobox-Next</a></h3>
+          <span class="card-version">v1.6.5</span>
+        </div>
+        
+        <p class="card-summary">Трехядерный клиент для Android на основе NekoBox для Android, интегрирующий sing-box, Xray и Mihomo, поддерживает импорт подписок, выбор ядра по протоколу, настройку маршрутизации, агентство по приложениям, а также два интерфейса: «жидкий стекло» и «классический».</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 70 GitHub</span>
+      <span class="card-links">
+        
+        <a href="/apps/nekobox-next/">Подробнее →</a>
+      </span>
+    </div>
+  </article></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

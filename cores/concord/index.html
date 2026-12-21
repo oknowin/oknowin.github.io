@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concord — описание ядра и совместимые клиенты — Окно</title>
+  <meta name="description" content="Concord — это ядро Rust, поддерживаемое concord-net. Оно читает конфигурацию в формате Clash и по правилам выбирает выходной канал для подключения, а также фиксирует, какие узлы фактически подключаются в рамках стратегических групп. С версии v0.9.6 официального выпуска FlClash использует Concord. При переходе на старые конфигурации необходимо особенно внимательно проверять узлы, не загруженные, игнорируемые параметры и пустые стратегические группы.">
+  
+  <link rel="canonical" href="https://okno.win/cores/concord/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Concord — описание ядра и совместимые клиенты — Окно">
+  <meta property="og:description" content="Concord — это ядро Rust, поддерживаемое concord-net. Оно читает конфигурацию в формате Clash и по правилам выбирает выходной канал для подключения, а также фиксирует, какие узлы фактически подключаются в рамках стратегических групп. С версии v0.9.6 официального выпуска FlClash использует Concord. При переходе на старые конфигурации необходимо особенно внимательно проверять узлы, не загруженные, игнорируемые параметры и пустые стратегические группы.">
+  <meta property="og:url" content="https://okno.win/cores/concord/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Concord","description":"Concord — это ядро Rust, поддерживаемое concord-net. Оно читает конфигурацию в формате Clash и по правилам выбирает выходной канал для подключения, а также фиксирует, какие узлы фактически подключаются в рамках стратегических групп. С версии v0.9.6 официального выпуска FlClash использует Concord. При переходе на старые конфигурации необходимо особенно внимательно проверять узлы, не загруженные, игнорируемые параметры и пустые стратегические группы.","inLanguage":"ru","url":"https://okno.win/cores/concord/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Ядра","item":"https://okno.win/cores/"},{"@type":"ListItem","position":3,"name":"Concord","item":"https://okno.win/cores/concord/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/cores/" aria-label="Ядра"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Ядра</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/" aria-current="page">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/cores/">Ядра</a><span aria-hidden="true">/</span><span>Concord</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>Concord</h1>
+        <p>Concord — это ядро Rust, поддерживаемое concord-net. Оно читает конфигурацию в формате Clash и по правилам выбирает выходной канал для подключения, а также фиксирует, какие узлы фактически подключаются в рамках стратегических групп. С версии v0.9.6 официального выпуска FlClash использует Concord. При переходе на старые конфигурации необходимо особенно внимательно проверять узлы, не загруженные, игнорируемые параметры и пустые стратегические группы.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/concord-net/concord" rel="noopener noreferrer" target="_blank">Репозиторий на GitHub ↗</a></div>
+      </section>
+      <div class="prose"><h2>История развития</h2>
+<p>В хронологию включены только события, связанные с этим ядром и подтверждённые независимыми источниками. История релизов приведена ниже в разделе «Версии и частота выпусков».</p>
+<ol><li>15 декабря 2026 г. Concord стал ядром стабильной версии FlClash → В FlClash v0.9.6 вместо Clash.Meta используется concord-net/concord. Concord написан на Rust и может работать самостоятельно. Настольное приложение может запускать его как дочерний процесс, а Android-приложение — загружать как динамическую библиотеку. <a href="https://github.com/concord-net/FlClash/releases/tag/v0.9.6" rel="noopener noreferrer" target="_blank">Официальный релиз FlClash v0.9.6</a></li></ol>
+<h2>Возможности ядра</h2>
+<p>Полный обзор способности проверки по официальным документам и выпускам; работа каждой системы описана ниже в разделе «Описание ядра».</p>
+<h3>Исходящие протоколы</h3>
+<ul><li><a href="/protocols/shadowsocks/">Shadowsocks</a></li><li><a href="/protocols/vmess/">VMess</a></li><li><a href="/protocols/vless/">VLESS</a></li><li><a href="/protocols/trojan/">Trojan</a></li><li>Hysteria2</li><li><a href="/protocols/tuic-v5/">TUIC</a></li><li><a href="/protocols/wireguard/">WireGuard</a></li><li><a href="/protocols/openvpn/">OpenVPN</a></li><li>NaiveProxy</li><li><a href="/protocols/anytls/">AnyTLS</a></li></ul>
+<h3>Типы входящих подключений</h3>
+<ul><li><a href="/protocols/http-connect/">HTTP</a></li><li>SOCKS</li><li>Mixed</li><li><a href="/protocols/shadowsocks/">Shadowsocks</a></li><li><a href="/protocols/vmess/">VMess</a></li><li><a href="/protocols/vless/">VLESS</a></li><li><a href="/protocols/trojan/">Trojan</a></li></ul>
+<h3>Группы политик</h3>
+<ul><li>Ручной выбор</li><li>Проверка задержки</li><li>Переключение при сбое</li><li>Балансировка нагрузки</li><li>Smart</li></ul>
+<h3>DNS</h3>
+<ul><li>Fake-IP</li><li>Redir-Host</li><li>Отдельное разрешение доменных имён узлов</li></ul>
+<h3>Платформы и интеграция</h3>
+<ul><li>Windows</li><li>macOS</li><li>Linux</li><li>Динамическая библиотека для Android</li><li>JSON-RPC 2.0</li></ul>
+<h2>Описание ядра</h2>
+<p>В данном разделе подробно объясняются реальные механизмы каждой из функций; краткое содержание — в разделе «Матрица функций ядра» выше.</p>
+<h3>Как выбирается выходной канал для запроса</h3>
+<p>Concord компилирует правила в программу для проверки, и выбирает первый подходящий вариант в порядке конфигурации. Например, если правило для суффикса домена example.com разместить перед правилом по умолчанию, оно может передать запросы по этому домену и его поддоменам в «рабочую» группу, а остальные запросы будут направляться по умолчанию. В «рабочей» группе замена узла изменит направление этих соединений. Правила также могут напрямую указывать на прямое подключение или отклонение, не проходя через группу политик.</p>
+<h3>Почему один и тот же умный набор может выбирать разные узлы для двух сайтов</h3>
+<p>Группа smart учитывает задержку обнаружения и реальные сбои при подключении при выставлении оценки, влияние недавних сбоев со временем уменьшается. Группа запоминает узлы, успешно обслуживающие данный сайт, по зарегистрированным доменным именам, сохраняя информацию до одного часа. Даже если другой узел показал меньшую задержку, текущий выбор узла может быть сохранён. При сбое узла по данному сайту он может быть перезапрошен. Параметры LightGBM-модели из старых конфигураций не участвуют в этом процессе выбора.</p>
+<h3>После миграции конфигурации сначала проверьте предупреждения</h3>
+<p>Настройки могут импортироваться, однако некоторые узлы могут быть пропущены. Например, узлы, у которых не удалось прочитать сертификат, будут изолированы. Если группа становится пустой или выбранные узлы были изолированы, и отсутствуют соответствующие резервные настройки, группа отклонит подключение. Ошибки, такие как неизвестные правила или ссылки на несуществующие объекты, могут привести к полному сбоя конфигурации. При первоначальной загрузке может использоваться полная встроенная пустая конфигурация, прямые соединения. После обновления необходимо убедиться, что действующая конфигурация, члены групп и фактически применяемые правила работают корректно.</p>
+<h3>Кэширование DNS и перезагрузка</h3>
+<p>В режиме fake-ip приложение получает временное IP-адрес, который необходимо отобразить обратно в исходное имя домена через ядро. При включении параметра profile.store-fake-ip Concord сохраняет отображения в памяти, а изменения записываются в кэш с задержкой. При обычном завершении работы или перезагрузке данные сохраняются немедленно. В случае неожиданного завершения процесса последние отображения могут не быть записаны на диск. Другое приложение, если оно сохраняет старое IP-адрес, может быть вынуждено ждать, пока оно снова запросит имя домена, чтобы восстановить соединение.</p>
+<h3>Приложение для рабочего стола, библиотека для Android и панель управления сайтом</h3>
+<p>Настольное приложение может запускать Concord в виде дочернего процесса, для Android-приложений предусмотрен загруз libconcord.so. Хост управляет конфигурацией, подключениями и логами через протокол JSON-RPC 2.0. Веб-панель управления использует отдельный набор интерфейсов REST Clash, однако подключение к панели не гарантирует доступность всех команд управления. В версии FlClash v0.9.6 отсутствует поддержка вызова панелью команд /restart и /upgrade для перезагрузки и обновления ядра.</p>
+<h3>Отношение Concord и Mihomo</h3>
+<p>В третьих источниках проект указывает на ранее используемые ветки Mihomo и FlClash в качестве справочных материалов по правилам, DNS и группам политик, одновременно подчеркивая, что никакой ссылки на ядро не имеется. Конфигурационные параметры, совместимые с ними, могут отличаться по реализации, например, TUN использует собственный стек сети, и параметр tun.stack из старых конфигураций не может быть переключен. Версии клиентов и версии кода ядра ведутся отдельно.</p>
+<h2>Панели управления</h2>
+<p>Панели управления и инструменты, имеющие проверяемую связь с ядром; каждая связь указывает источник, порядок следования не учитывается.</p>
+<h3>metacubexd</h3>
+<p>С помощью REST-интерфейса Clash можно просматривать подключения и группы политик. Операции обновления ядра и перезагрузки узла в панели управления недоступны.</p>
+<h3>MyClash</h3>
+<p>Для использования Concord в качестве независимого подключения FlClash доступны скрипты и статические настройки, имеющие полные и упрощённые версии.</p>
+<h2>Обновления версий</h2>
+<p>Сведений о новых релизах пока нет.</p></div>
+      <div class="section-head"><h2>Клиенты на ядре Concord (1)</h2></div>
+             <div class="card-grid"><article class="card card-clickable" data-filter-item="app" data-platforms="android,windows,macos,linux" data-cores="concord" data-license="open-source" data-free="free" data-rank="5" data-pop="71660" data-name="flclash" data-search="flclash  flclash concord android windows macos linux concord">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/flclash-20261219-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/flclash/">FlClash</a></h3>
+          <span class="card-version">v0.9.6</span>
+        </div>
+        
+        <p class="card-summary">Кроссплатформенный клиент с открытым кодом на базе Concord. Поддерживает конфигурации Clash, подписки, маршрутизацию по правилам, интеллектуальные группы прокси, режим TUN и резервное копирование с восстановлением через WebDAV.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Concord</span><span class="pill">Android</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 71.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/flclash/releases/">Версии</a>
+        <a href="/apps/flclash/">Подробнее →</a>
+      </span>
+    </div>
+  </article></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

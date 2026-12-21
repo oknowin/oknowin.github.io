@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Цепочка прокси в FlClash с подпиской провайдера и отдельным выходным узлом — Окно</title>
+  <meta name="description" content="Пошаговая настройка цепочки прокси в интерфейсе FlClash. Подключим подписку как автоматически обновляемый набор прокси, свяжем входной и выходной узлы и настроим выбор выхода по правилам маршрутизации.">
+  
+  <link rel="canonical" href="https://okno.win/articles/flclash-proxy-chain/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Цепочка прокси в FlClash с подпиской провайдера и отдельным выходным узлом — Окно">
+  <meta property="og:description" content="Пошаговая настройка цепочки прокси в интерфейсе FlClash. Подключим подписку как автоматически обновляемый набор прокси, свяжем входной и выходной узлы и настроим выбор выхода по правилам маршрутизации.">
+  <meta property="og:url" content="https://okno.win/articles/flclash-proxy-chain/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Цепочка прокси в FlClash с подпиской провайдера и отдельным выходным узлом","description":"Пошаговая настройка цепочки прокси в интерфейсе FlClash. Подключим подписку как автоматически обновляемый набор прокси, свяжем входной и выходной узлы и настроим выбор выхода по правилам маршрутизации.","datePublished":"2026-10-25","inLanguage":"ru","url":"https://okno.win/articles/flclash-proxy-chain/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://okno.win/articles/"},{"@type":"ListItem","position":3,"name":"Цепочка прокси в FlClash с подпиской провайдера и отдельным выходным узлом","item":"https://okno.win/articles/flclash-proxy-chain/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/articles/" aria-label="Руководства"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Руководства</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/" aria-current="page">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/articles/">Руководства</a><span aria-hidden="true">/</span><span>Цепочка прокси в FlClash с подпиской провайдера и отдельным выходным узлом</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>Цепочка прокси в FlClash с подпиской провайдера и отдельным выходным узлом</h1>
+        <p>Пошаговая настройка цепочки прокси в интерфейсе FlClash. Подключим подписку как автоматически обновляемый набор прокси, свяжем входной и выходной узлы и настроим выбор выхода по правилам маршрутизации.</p>
+        <div class="badge-row" style="margin-top:12px;"><span class="pill">Обновлено: 2026-10-25</span></div>
+      </section>
+      <div class="prose"><h2>1. Создайте выходной узел</h2>
+<p>Внизу откройте <strong>Инструменты → Ресурсы пользовательской конфигурации → Прокси</strong>. Нажмите кнопку добавления, чтобы открыть форму «Добавить прокси». Сначала сохраним выходной узел в локальном списке прокси.</p>
+<figure><img src="/articles/flclash-proxy-chain/images/01-custom-resources.jpg" alt="Раздел пользовательских ресурсов в меню инструментов с переходом к управлению прокси" loading="lazy"><figcaption>Раздел пользовательских ресурсов в меню инструментов с переходом к управлению прокси</figcaption></figure>
+<p>Если у вас уже есть ссылка на узел, нажмите значок <strong>Быстрое редактирование</strong> в правом верхнем углу формы. Вставьте ссылку <code>vless://…</code> целиком и нажмите «ОК». FlClash заполнит поля автоматически. Здесь нужна ссылка на узел, а не текст конфигурационного файла.</p>
+<p>Ниже приведён вымышленный пример формата ссылки. Использовать её для подключения нельзя.</p>
+<pre><code>vless://00000000-0000-4000-8000-000000000001@exit.example.invalid:443?encryption=none&amp;security=reality&amp;sni=exit.example.invalid&amp;fp=chrome&amp;pbk=Fh5dDnwvMP5qai6-pD9VwAeELx5DWkwC3mOVV7FoPXo&amp;sid=1234abcd&amp;type=tcp&amp;flow=xtls-rprx-vision#%E5%90%8E%E7%BD%AE%E8%8A%82%E7%82%B9%EF%BC%88%E7%A4%BA%E4%BE%8B%EF%BC%89</code></pre>
+<p>После анализа проверяйте имя, сервер, порт, UUID, а также сеть, TLS, SNI, публичный ключ Reality, Short ID, отпечаток клиента и Flow. Значения должны совпадать с предоставленной информацией по узлу. Не подставляйте параметры из примера на свой узел.</p>
+<figure><img src="/articles/flclash-proxy-chain/images/03-demo-node-form.jpg" alt="Базовая форма выходного узла, использующая виртуальный сервер и UUID" loading="lazy"><figcaption>Базовая форма выходного узла, использующая виртуальный сервер и UUID</figcaption></figure>
+<figure><img src="/articles/flclash-proxy-chain/images/04-demo-reality-options.jpg" alt="Вариант Reality, все данные подключений являются фиктивными значениями" loading="lazy"><figcaption>Вариант Reality, все данные подключений являются фиктивными значениями</figcaption></figure>
+<p>Проверьте параметры и нажмите <strong>галочку</strong> справа вверху, чтобы сохранить узел. В этом руководстве он называется <code>Выходной узел (пример)</code>.</p>
+<h2>2. Добавьте подписку провайдера и включите автообновление</h2>
+<p>Внизу выберите <strong>Конфигурации → ＋ → Ссылка</strong>. Введите название провайдера и адрес подписки Clash/Mihomo, затем нажмите <strong>галочку</strong> справа вверху. В примере мы используем имя <code>Подписка провайдера (пример)</code>.</p>
+<p>Подписка, показанная на снимке, предоставляется локально, адрес и узел — фиктивные данные; на практике необходимо ввести собственную подписку поставщика прокси.</p>
+<figure><img src="/articles/flclash-proxy-chain/images/06-airport-subscription-link.jpg" alt="Добавление обычной подписки поставщика прокси через ссылку, скриншот использования локального тестового адреса" loading="lazy"><figcaption>Добавление обычной подписки поставщика прокси через ссылку, скриншот использования локального тестового адреса</figcaption></figure>
+<p>Вернитесь к списку настроек, <strong>правый клик по записям поставщика прокси → редактировать</strong>, убедитесь, что <strong>автоматическое обновление</strong> включено, а затем настройте интервал обновления по необходимости. В снимке экрана указано <strong>1440 минут</strong>, то есть один день; нажмите галочку в верхнем правом углу, чтобы сохранить изменения.</p>
+<figure><img src="/articles/flclash-proxy-chain/images/07-airport-auto-update.jpg" alt="Обычная подписка провайдера прокси включает автоматическое обновление, интервал обновления — 1440 минут" loading="lazy"><figcaption>Обычная подписка провайдера прокси включает автоматическое обновление, интервал обновления — 1440 минут</figcaption></figure>
+<p>Сохранить подписку провайдера прокси, последующие пользовательские настройки будут ссылаться на нее.</p>
+<h2>3. Подключите группу прокси из подписки в своей конфигурации</h2>
+<p>Вернитесь в <strong>Конфигурации → ＋ → Пользовательская</strong>. Раскройте меню рядом с названием вверху, выберите <strong>Переименовать</strong> и введите <code>Цепочка прокси (пример)</code>.</p>
+<p>Нажмите <strong>＋</strong> справа от «Группы политик». Укажите имя <code>Входной прокси</code> и оставьте тип <strong>Selector</strong>.</p>
+<p>Откройте <strong>Добавить узел → Набор прокси</strong> и отметьте <code>Подписка провайдера (пример)</code>. Вернитесь к форме группы и убедитесь, что под названием провайдера появилась пометка <strong>Набор прокси</strong>. Для сохранения нажмите галочку справа вверху.</p>
+<figure><img src="/articles/flclash-proxy-chain/images/10-select-airport-provider.jpg" alt="Пометить подписку поставщика прокси как набор агентов" loading="lazy"><figcaption>Пометить подписку поставщика прокси как набор агентов</figcaption></figure>
+<figure><img src="/articles/flclash-proxy-chain/images/11-front-provider-group.jpg" alt="Входной прокси-группа ссылается на поставщика прокси-агрегата; члены обновляются вместе с подпиской" loading="lazy"><figcaption>Входной прокси-группа ссылается на поставщика прокси-агрегата; члены обновляются вместе с подпиской</figcaption></figure>
+<p>Здесь приводится набор узлов из подписки. После добавления или удаления линий провайдером прокси узлы в группе будут обновлены. Если в пользовательской конфигурации уже есть подходящая предварительная группа, можно напрямую её переиспользовать.</p>
+<h2>4. Создайте группу выбора выхода</h2>
+<p>Ещё раз нажмите <strong>＋</strong> справа от «Группы политик». Укажите имя <code>Выбор выхода</code> и оставьте тип <strong>Selector</strong>. Через «Добавить узел» добавьте два варианта.</p>
+<ul><li><strong>Локальные прокси → Выходной узел (пример)</strong>.</li><li><strong>Группы политик → Входной прокси</strong>.</li></ul>
+<p>Вернитесь к форме, убедитесь, что оба члена присутствуют, нажмите галочку в правом верхнем углу, чтобы сохранить.</p>
+<figure><img src="/articles/flclash-proxy-chain/images/13-output-selector-group.jpg" alt="Выбор группы выхода включает выходной узел и группу входного прокси" loading="lazy"><figcaption>Выбор группы выхода включает выходной узел и группу входного прокси</figcaption></figure>
+<p>После выбора выходного узла в этой группе будет использоваться цепной выход; при выборе входного прокси будет использоваться прокси-выход поставщика.</p>
+<h2>5. Укажите промежуточный прокси для подключения к выходному узлу</h2>
+<p>В пользовательской конфигурации откройте <strong>Ещё → Прокси для подключения → Выходной узел (пример)</strong> и выберите <strong>Входной прокси</strong>.</p>
+<figure><img src="/articles/flclash-proxy-chain/images/14-post-dialer-front-group.jpg" alt="Настройки прокси для выходного узла установлены как входной прокси" loading="lazy"><figcaption>Настройки прокси для выходного узла установлены как входной прокси</figcaption></figure>
+<p>Это означает, что при подключении к пост-серверу трафик проходит через «Входной прокси» и текущий выбранный провайдер линии прокси. Группа входных прокси ссылается только на подписку провайдера прокси и не включает выходной узел, чтобы избежать циклической ссылки.</p>
+<p>Если здесь не найден выходной узел, сначала убедитесь, что он был добавлен в «Выбор выхода» на предыдущем шаге и сохранён.</p>
+<h2>6. Добавьте правила маршрутизации</h2>
+<p>Коллекция прокси предоставляет узлы провайдера прокси, правила маршрутизации хранятся в текущей настройке. Здесь демонстрируется простая политика <strong>«прямой доступ в локальную сеть, все остальные потоки перенаправляются на выбор исходного подключения»</strong>.</p>
+<ol><li>Откройте <strong>Правила → + → Быстрое действие</strong>, отметьте <strong>Прямое подключение в локальной сети</strong>, нажмите на галочку для сохранения.</li><li>Вернитесь на страницу правил, нажмите <strong>＋ → Добавить</strong>, установите тип прокси как <strong>MATCH</strong>, стратегию маршрутизации — как <strong>Выбор выхода</strong>, нажмите на галочку для сохранения. В списке типов можно выполнить поиск по MATCH.</li><li>Вверху страницы правил нажмите <strong>Сортировка</strong>, <strong>перетащите MATCH в конец списка</strong> и снова нажмите кнопку сортировки, чтобы выйти из этого режима.</li></ol>
+<figure><img src="/articles/flclash-proxy-chain/images/15-lan-direct-preset.jpg" alt="Добавление правила прямого подключения в локальную сеть с помощью быстрого доступа" loading="lazy"><figcaption>Добавление правила прямого подключения в локальную сеть с помощью быстрого доступа</figcaption></figure>
+<figure><img src="/articles/flclash-proxy-chain/images/16-match-output-rule-form.jpg" alt="Добавление правила MATCH, стратегия маршрутизации — Выбор выхода" loading="lazy"><figcaption>Добавление правила MATCH, стратегия маршрутизации — Выбор выхода</figcaption></figure>
+<figure><img src="/articles/flclash-proxy-chain/images/17-custom-routing-rules.jpg" alt="Правила прямого подключения в локальной сети идут первыми, MATCH указывает на выбор выхода и помещается в конце" loading="lazy"><figcaption>Правила прямого подключения в локальной сети идут первыми, MATCH указывает на выбор выхода и помещается в конце</figcaption></figure>
+<p>Правила матча с верху вниз. При необходимости прямого подключения в Китай или маршрутизации по сайту, добавьте соответствующие правила перед MATCH. Стратегические группы и правила провайдера прокси не будут синхронизироваться вместе с использованием набора прокси.</p>
+<h2>7. Примените свою конфигурацию и выберите маршрут</h2>
+<p>Вернитесь к списку конфигураций, выберите <code>Цепочка прокси (пример)</code> и откройте вкладку <strong>Прокси</strong> внизу.</p>
+<ul><li>В группе <strong>Входной прокси</strong> выберите рабочий маршрут из подписки.</li><li>В группе <strong>Выбор выхода</strong> выберите <strong>Выходной узел (пример)</strong>.</li></ul>
+<figure><img src="/articles/flclash-proxy-chain/images/19-select-live-airport-node.jpg" alt="Выбор подписки поставщика прокси: выбор одной из линий" loading="lazy"><figcaption>Выбор подписки поставщика прокси: выбор одной из линий</figcaption></figure>
+<figure><img src="/articles/flclash-proxy-chain/images/20-select-post-exit-node.jpg" alt="Выбор выхода: выберите выходной узел, включить цепную выгрузку" loading="lazy"><figcaption>Выбор выхода: выберите выходной узел, включить цепную выгрузку</figcaption></figure>
+<p>После замены на реальные и действующие данные перейдите в <strong>панель управления</strong> и выберите режим <strong>правил</strong>. Запустите FlClash, затем включите системный прокси или виртуальную сетевую карту в соответствии со своими предпочтениями, чтобы трафик поступал в клиентское приложение.</p>
+<h2>8. Обновите узлы провайдера</h2>
+<p>Обновляйте в списке конфигураций <code>Подписка провайдера (пример)</code>. FlClash проверяет обновления с заданной в подписке периодичностью. Для немедленного обновления <strong>щёлкните правой кнопкой по подписке → Синхронизировать</strong>. Активной конфигурацией остаётся <strong>Цепочка прокси (пример)</strong>.</p>
+<figure><img src="/articles/flclash-proxy-chain/images/21-sync-airport-subscription.jpg" alt="Синхронизация подписки провайдера прокси, на данный момент выбрана кастомная конфигурация цепочки прокси" loading="lazy"><figcaption>Синхронизация подписки провайдера прокси, на данный момент выбрана кастомная конфигурация цепочки прокси</figcaption></figure>
+<p>Ниже показан результат добавления узла <code>Япония 04 (пример)</code> в локальную тестовую подписку. После синхронизации новый маршрут появился в группе «Входной прокси». Привязка прокси для подключения к выходному узлу и выбор выхода сохранились.</p>
+<figure><img src="/articles/flclash-proxy-chain/images/22-airport-provider-after-update.jpg" alt="После добавления 4-го маршрута в подписку поставщика прокси, группа входящих прокси отображает обновленные узлы" loading="lazy"><figcaption>После добавления 4-го маршрута в подписку поставщика прокси, группа входящих прокси отображает обновленные узлы</figcaption></figure>
+<p>Автоматическое обновление требует, чтобы FlClash работал корректно и имел доступ к подпискам. Узлы провайдера прокси обновляются подписками, а пользовательские стратегические группы и правила маршрутизации остаются под вашим контролем; не требуется повторное импорт всей пользовательской конфигурации.</p>
+<h2>9. Проверка и устранение неполадок</h2>
+<h3>Как проверить, что трафик проходит через всю цепочку прокси?</h3>
+<p>Создайте новое соединение с использованием реальных данных, обратитесь к надежному сервису по запросу IP и проверьте, является ли это исходящий узел. Одновременно в <strong>Инструменты → Реальное соединение</strong> просмотрите применённые правила, стратегии и цепочку прокси.</p>
+<h3>Подписка обновилась, но в группе входных прокси нет новых узлов</h3>
+<p>Сначала убедитесь, что подписка провайдера прокси синхронизирована успешно, затем проверьте, что в предварительной группе используется <strong>множество прокси</strong>. Если добавлены узлы из "локальных прокси" провайдера прокси-копий, они не будут обновляться вместе с обычными подписками. При наличии фильтрации внутри группы также проверьте, не отфильтрован ли новый узел.</p>
+<h3>Сайт по-прежнему показывает IP-адрес провайдера прокси</h3>
+<p>Подтвердите, что выбран выходной узел, и проверьте правило, соответствующее запросу. После переключения пересоздайте соединение, чтобы избежать использования старых долгих соединений по прежней траектории.</p>
+<h3>Как временно переключиться на выход через провайдера прокси?</h3>
+<p>В разделе «Выбор выхода» выберите <strong>Входной прокси</strong>. При необходимости восстановить цепочку выходов снова выберите узел-выход.</p>
+<h3>Не удаётся подключиться к выходному узлу</h3>
+<p>Сначала убедитесь, что маршрут прокси от предшествующего провайдера доступен, затем проверьте адрес, порт, параметры аутентификации заднего сервера, а также параметры Reality: SNI, публичный ключ, Short ID, отпечаток и Flow; в конце убедитесь, что прокси-подключение по-прежнему указывает на входной прокси-групп.</p>
+<p><strong>Описание скриншота:</strong> Скриншот получен с локальной версии FlClash, параметры подписки, сервера и аутентификации — фиктивные данные. В ходе проверки подтверждено обновление списка узлов после синхронизации подписки и сохранение настроек цепочки. Тест подключения к прокси не проводился.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

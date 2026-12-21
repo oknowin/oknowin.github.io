@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Открытые прокси-ядра: Xray, sing-box, mihomo — Окно</title>
+  <meta name="description" content="Справочник открытых прокси-ядер (17 проектов).">
+  
+  <link rel="canonical" href="https://okno.win/cores/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Открытые прокси-ядра: Xray, sing-box, mihomo — Окно">
+  <meta property="og:description" content="Справочник открытых прокси-ядер (17 проектов).">
+  <meta property="og:url" content="https://okno.win/cores/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Ядра","item":"https://okno.win/cores/"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/" aria-current="page">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><span>Ядра</span></nav>
+      
+    <div class="page-intro">
+      <h1>Открытые сетевые ядра</h1>
+      <p>Обзор 17 ключевых прокси-ядер (Xray, sing-box, mihomo, Hysteria, shadowsocks-rust и др.).</p>
+    </div>
+    <div class="card-grid-3">
+      <article class="card">
+            <h3 class="card-title"><a href="/cores/xray/">Xray-core</a></h3>
+            <p class="card-summary">Xray-core — это Go-ядро прокси, полученное из определённого коммита v2fly-core, и независимо развивающееся вокруг протоколов VLESS, XTLS, REALITY и XHTTP, обеспечивающих передачу, безопасность, маршрутизацию и прозрачный перехват трафика. Подходит для развертываний, требующих реализации протокола Project X или детальной настройки входящих и исходящих подключений; доступность этих полей в графических клиентов подтверждается отдельно.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/sing-box/">sing-box</a></h3>
+            <p class="card-summary">sing-box — универсальная прокси-платформа, разработанная SagerNet. В одной конфигурации JSON задаются входящие и исходящие подключения, DNS, маршрутизация по правилам, TUN и Endpoint. Платформа позволяет сочетать несколько протоколов, управлять прозрачным перехватом трафика и использовать общие правила на разных системах. Ядро, официальные клиенты и сторонние оболочки выпускаются отдельно.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/mihomo/">Mihomo</a></h3>
+            <p class="card-summary">Mihomo (ранее известный как Clash.Meta) — это открытый исходный код ядра маршрутизации, поддерживаемый MetaCubeX. Он продолжает подход к маршрутизации, заложенный ядром Dreamacro Clash. Mihomo использует YAML для объединения правил, групп политик, источников узлов и DNS: правила могут указывать на конкретный узел, группу политик или на прямое подключение к внешнему источнику; при указании на группу политик фактический маршрут выбирается из внутренних политик группы. Трафик, проходящий через TUN, также может проходить процесс маршрутизации.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/hysteria/">Hysteria</a></h3>
+            <p class="card-summary">Hysteria — это ядро прокси, основанное на настроенной версии QUIC, предназначенное для работы в условиях высокой задержки, потерь пакетов и при использовании протокола HTTP/3. Ветвь v2 текущего репозитория отличается от Hysteria 1.x по протоколу; она поддерживает входящие подключения через SOCKS5, HTTP, перенаправление TCP/UDP, Linux TProxy и TUN.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/shadowsocks-rust/">shadowsocks-rust</a></h3>
+            <p class="card-summary">shadowsocks-rust — реализация Shadowsocks на Rust. В проект входят sslocal, ssserver, ssmanager, ssservice и ssurl. Поддерживаются локальные режимы SOCKS/HTTP/TUN/redir, сервер, цепочки исходящих прокси, DNS/FakeDNS и развёртывание в контейнерах и Kubernetes. Доступность каждой функции зависит от платформы и выбранных при сборке флагов Cargo feature.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/shadowsocks-libev/">shadowsocks-libev</a></h3>
+            <p class="card-summary">shadowsocks-libev (репозиторий перенесён в shadowsocks-c) — это реализация Shadowsocks на языке C, предназначенная для Linux, роутеров и устройств на базе микроконтроллеров. Программы ss-local, ss-redir, ss-tproxy, ss-server и ss-manager были разделены на лёгкие исполняемые файлы, что делает их подходящими для работы на уровне ядра и в средах с ограниченными ресурсами.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/shadowsocks/">Shadowsocks</a></h3>
+            <p class="card-summary">Оригинальная реализация Python Shadowsocks разделяет легкий шифрованный туннель на локальный клиент и сервер: локальный клиент получает поток SOCKS5, а сервер перенаправляет TCP/UDP с использованием общего пароля и метода шифрования. Позже реализации на Rust, C и Go являются отдельными проектами, в этой статье отражены только оригинальный репозиторий и линия выпусков 2.9.1.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/naiveproxy/">NaïveProxy</a></h3>
+            <p class="card-summary">NaïveProxy использует стек сети Chromium, внедряя соединения прокси в обычный трафик браузера через стандартные протоколы HTTPS/HTTP2 и предварительную обработку. Подходит для развертывания, когда уже имеются доменные имена, сертификаты и доступ к маршрутизации HTTP-предварительной обработки; на стороне сервера обычно используется Caddy forwardproxy или HAProxy, нельзя получить полную службу, загрузив только клиент.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/dae/">dae</a></h3>
+            <p class="card-summary">dae — это высокопроизводительный прозрачный прокси для Linux на основе eBPF: он захватывает соединения, обеспечивает прямое перенаправление и маршрутизацию трафика, максимально встраивая их в путь ядра, а трафик, требующий проксирования, передаётся в пользовательское пространство. Подходит для Linux-узлов, маршрутизаторов и гейтов, не является универсальной панелью управления, и не является ядром, аналогичным текущему ядру v2rayA.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/trojan/">Trojan</a></h3>
+            <p class="card-summary">Trojan — это реализация прокси на языке C++, основанная на trojan-gfw. Прокси-авторизация интегрируется в стандартную форму TLS/HTTPS-сервиса, а при отсутствии аутентификации переключается на обычный веб-сервис. Он отвечает на вопрос: «Как сделать, чтобы подключения к прокси выглядели как HTTPS-сервис», и отдельно записан от реализации Trojan-Go на языке Go.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/trojan-go/">Trojan-Go</a></h3>
+            <p class="card-summary">Trojan-Go — это независимая реализация Trojan, написанная на языке Go, совместимая с оригинальными настройками, а также с дополнительными функциями: мультиплексирование, маршрутизация через WebSocket/CDN, маршрутизация, TProxy, управление пользователями MySQL и статистика трафика. Расширенные поля изменяют границы совместимости, при использовании оригинального клиент-приложения Trojan можно использовать только базовые протоколы, общие для обоих вариантов.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/v2ray/">V2Ray</a></h3>
+            <p class="card-summary">V2Ray (сейчас поддерживается V2Fly) — это один из первых проектов, который организовал протоколы прокси, передачу, маршрутизацию и вторичное программирование в виде модульной платформы на языке Go. Он сохраняет традиционные компоненты, такие как VMess, и также предоставляет поддержку VLESS, Shadowsocks, Trojan, DNS и функцию прозрачного перехвата трафика; сегодняшние версии V2Ray, V2Fly и Xray относятся к разным линиям версий и не могут быть заменены утверждением, что «поддерживает V2Ray».</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/clash-rs/">clash-rs</a></h3>
+            <p class="card-summary">clash-rs — это ядро-прокси, написанное на Rust, с правилами-ориентированной архитектурой, использующей концепцию настройки в формате YAML, похожую на Mihomo, при этом сохраняя собственные реализации протоколов, функциональные переключатели и интерфейсы управления. Подходит для сценариев, требующих TUN/TPROXY, удалённых узлов и загрузки наборов правил, а также для использования в настольных и маршрутизационных средах, где важна доставка на основе Rust; режим совместимости не означает полной идентичности всех полей с Mihomo.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/clash/">Clash</a></h3>
+            <p class="card-summary">Clash — это ядро Go от Dreamacro; текущие ссылки на сайт ведут к резервному репозиторию 2023 года и к последней официальной версии, не объединённой с продолжающимся развитием Mihomo, clash-rs или другими совместимыми реализациями. Он подходит для понимания раннего единого подхода «правила + стратегические группы + Fake-IP + прозрачный перехват трафика».</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/shoes/">Shoes</a></h3>
+            <p class="card-summary">Shoes — это ядро прокси, написанное на Rust. Оно разделяет входящие подключения, правила маршрутизации по назначению и фактические пути перенаправления в формате YAML. Входной узел может маршрутизировать трафик по назначению, а набор кандидатов маршрутов может проходить через разное количество прокси.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/concord/">Concord</a></h3>
+            <p class="card-summary">Concord — это ядро Rust, поддерживаемое concord-net. Оно читает конфигурацию в формате Clash и по правилам выбирает выходной канал для подключения, а также фиксирует, какие узлы фактически подключаются в рамках стратегических групп. С версии v0.9.6 официального выпуска FlClash использует Concord. При переходе на старые конфигурации необходимо особенно внимательно проверять узлы, не загруженные, игнорируемые параметры и пустые стратегические группы.</p>
+          </article>
+<article class="card">
+            <h3 class="card-title"><a href="/cores/meow-rs/">meow-rs</a></h3>
+            <p class="card-summary">meow-rs — совместимое с Mihomo ядро на Rust для клиентов серии meow. Разработчик — Max Lv. Ядро сохраняет модель правил, подписок и групп прокси Clash/Mihomo и добавляет диагностику цепочек dialer-proxy, постоянный журнал logbook, REST API и прозрачный перехват через TUN/TProxy. Согласно README, ядро работает только на клиенте (client-only) и не предоставляет серверных функций.</p>
+          </article>
+    </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

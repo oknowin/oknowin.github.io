@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nakis — разбор протокола — Окно</title>
+  <meta name="description" content="Для изучения протокола, проверки совместимости и небольших экспериментов на собственном сервере, если вы готовы самостоятельно собрать программу и проверить конфигурацию сервера.">
+  
+  <link rel="canonical" href="https://okno.win/protocols/nakis/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Nakis — разбор протокола — Окно">
+  <meta property="og:description" content="Для изучения протокола, проверки совместимости и небольших экспериментов на собственном сервере, если вы готовы самостоятельно собрать программу и проверить конфигурацию сервера.">
+  <meta property="og:url" content="https://okno.win/protocols/nakis/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Nakis","description":"Для изучения протокола, проверки совместимости и небольших экспериментов на собственном сервере, если вы готовы самостоятельно собрать программу и проверить конфигурацию сервера.","inLanguage":"ru","url":"https://okno.win/protocols/nakis/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Протоколы","item":"https://okno.win/protocols/"},{"@type":"ListItem","position":3,"name":"Nakis","item":"https://okno.win/protocols/nakis/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/protocols/" aria-label="Протоколы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Протоколы</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/" aria-current="page">Протоколы</a><a href="/cores/">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/protocols/">Протоколы</a><span aria-hidden="true">/</span><span>Nakis</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>Nakis</h1>
+        <p>Для изучения протокола, проверки совместимости и небольших экспериментов на собственном сервере, если вы готовы самостоятельно собрать программу и проверить конфигурацию сервера.</p>
+      </section>
+      <div class="prose"><h2>История создания и задачи</h2>
+<p>Протоколы и реализации на языке Go, опубликованные 11 ноября 2026 года, пытаются использовать уже аутентифицированные TCP/TLS-туннели для сокращения времени ожидания при повторном подключении к прокси.</p>
+<h2>Принцип работы протокола и защита от обнаружения</h2>
+<p>Кадры различаются по длине в двух байтах, в порядке big-endian, и определяют типы DATA, PAD и NAP; после завершения работы сессии стороны используют NAP для завершения текущей сессии, чистые туннели возвращаются в пул для ожидания следующего назначения. Аутентификация объединяет таймстамп, случайный nonce и HMAC-SHA256; при включении TLS дополнительно привязывается exporter. UDP передаётся через отдельный режим туннелирования.</p>
+<h2>Текущее состояние и выбор протокола</h2>
+<p>В репозитории отсутствуют выпускные версии на GitHub, в данном документе фиксирована версия b867d97 исходного кода. Поддержка Nakis в SakuraBox относится к предварительной версии; диапазоны выпуска адаптированных библиотек, образцов программ и upstream sing-box подтверждены.</p>
+<h2>Область применения и клиенты</h2>
+<h3>Когда подходит</h3>
+<p>Для изучения протокола, проверки совместимости и небольших экспериментов на собственном сервере, если вы готовы самостоятельно собрать программу и проверить конфигурацию сервера.</p>
+<h3>Клиенты и ядра</h3>
+<p>Справочная информация по командной строке для клиентского приложения; Sakurabox v1.0.3-beta.2. sing-nakis — библиотека для интеграции в разработку.</p>
+<h2>Условия использования и ограничения</h2>
+<h3>Требования</h3>
+<p>Требуется совместимость с серверами Nakis, общий UUID и единая конфигурация TLS/сертификатов; графический интерфейс для Android доступен в тестовой версии SakuraBox.</p>
+<h3>Ограничения</h3>
+<p>Один туннель обслуживает только один сеанс одновременно. Режим открытого текста не обеспечивает конфиденциальности. Автор опубликовал анализ признаков коротких записей NAP на малой выборке. Общих выводов об устойчивости к распознаванию пока нет.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

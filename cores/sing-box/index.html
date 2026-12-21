@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sing-box — описание ядра и совместимые клиенты — Окно</title>
+  <meta name="description" content="sing-box — универсальная прокси-платформа, разработанная SagerNet. В одной конфигурации JSON задаются входящие и исходящие подключения, DNS, маршрутизация по правилам, TUN и Endpoint. Платформа позволяет сочетать несколько протоколов, управлять прозрачным перехватом трафика и использовать общие правила на разных системах. Ядро, официальные клиенты и сторонние оболочки выпускаются отдельно.">
+  
+  <link rel="canonical" href="https://okno.win/cores/sing-box/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="sing-box — описание ядра и совместимые клиенты — Окно">
+  <meta property="og:description" content="sing-box — универсальная прокси-платформа, разработанная SagerNet. В одной конфигурации JSON задаются входящие и исходящие подключения, DNS, маршрутизация по правилам, TUN и Endpoint. Платформа позволяет сочетать несколько протоколов, управлять прозрачным перехватом трафика и использовать общие правила на разных системах. Ядро, официальные клиенты и сторонние оболочки выпускаются отдельно.">
+  <meta property="og:url" content="https://okno.win/cores/sing-box/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"sing-box","description":"sing-box — универсальная прокси-платформа, разработанная SagerNet. В одной конфигурации JSON задаются входящие и исходящие подключения, DNS, маршрутизация по правилам, TUN и Endpoint. Платформа позволяет сочетать несколько протоколов, управлять прозрачным перехватом трафика и использовать общие правила на разных системах. Ядро, официальные клиенты и сторонние оболочки выпускаются отдельно.","inLanguage":"ru","url":"https://okno.win/cores/sing-box/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Ядра","item":"https://okno.win/cores/"},{"@type":"ListItem","position":3,"name":"sing-box","item":"https://okno.win/cores/sing-box/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/cores/" aria-label="Ядра"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Ядра</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/" aria-current="page">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/cores/">Ядра</a><span aria-hidden="true">/</span><span>sing-box</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>sing-box</h1>
+        <p>sing-box — универсальная прокси-платформа, разработанная SagerNet. В одной конфигурации JSON задаются входящие и исходящие подключения, DNS, маршрутизация по правилам, TUN и Endpoint. Платформа позволяет сочетать несколько протоколов, управлять прозрачным перехватом трафика и использовать общие правила на разных системах. Ядро, официальные клиенты и сторонние оболочки выпускаются отдельно.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/SagerNet/sing-box" rel="noopener noreferrer" target="_blank">Репозиторий на GitHub ↗</a></div>
+      </section>
+      <div class="prose"><h2>История развития</h2>
+<p>В хронологию включены только события, связанные с этим ядром и подтверждённые независимыми источниками. История релизов приведена ниже в разделе «Версии и частота выпусков».</p>
+<ol><li>3 июня 2022 года sing-box открывает путь к созданию независимой универсальной платформы для прокси-сервисов → первоначальный коммит проекта был создан в этот день. Проект ориентирован на создание универсальной платформы для прокси-сервисов, объединяющей поддержку нескольких протоколов для входящих и исходящих подключений, DNS, правила маршрутизации, TUN и графические клиенты для разных платформ. <a href="https://github.com/SagerNet/sing-box/commit/60691819b1b59742d685f75f51aefa371cb31b02" rel="noopener noreferrer" target="_blank">GitHub: sing-box первоначальный коммит</a></li><li>6 января 2024 года sing-box выпустил версию v1.8.0, в которой была внедрена архитектура независимых правил Rule-Set → sing-box выпустил официальную версию v1.8.0, перестроил систему правил маршрутизации и представил архитектуру независимых Rule-Set (предкомпилированные бинарные правила формата.srs). Это кардинально изменило прежнюю модель, при которой ядро прокси зависело от рассеянных данных GeoIP/GeoSite. <a href="https://github.com/SagerNet/sing-box/releases/tag/v1.8.0" rel="noopener noreferrer" target="_blank">GitHub: sing-box v1.8.0 журнал версий</a></li><li>31 августа 2026 года sing-box продвигает унифицированный клиент для рабочего стола → команда sing-box представляет официальный клиент для рабочего стола (sing-box for Desktop) в рамках версии 1.14, обеспечивая единый интерфейс для взаимодействия на всех платформах: macOS, Windows, Linux и мобильных устройств (iOS/Android). <a href="https://github.com/SagerNet/sing-box/releases/tag/v1.14.0" rel="noopener noreferrer" target="_blank">GitHub: sing-box v1.14.0 журнал версий</a></li></ol>
+<h2>Версии и цикл релизов</h2>
+<h3>Текущая стабильная версия</h3>
+<p><strong>v1.14.4</strong> · Официальный выпуск 2026-10-24</p>
+<p>Номер версии, дата и текст изменений определяются в соответствии с записью релиза; приложения, использующие этот ядро, могут продолжать работать с другими версиями.</p>
+<h2>Возможности ядра</h2>
+<p>Полный обзор способности проверки по официальным документам и выпускам; работа каждой системы описана ниже в разделе «Описание ядра».</p>
+<h3>Исходящие протоколы</h3>
+<ul><li><a href="/protocols/shadowsocks/">Shadowsocks</a></li><li><a href="/protocols/vmess/">VMess</a></li><li><a href="/protocols/vless/">VLESS</a></li><li><a href="/protocols/trojan/">Trojan</a></li><li><a href="/protocols/hysteria-2/">Hysteria 2</a></li><li><a href="/protocols/tuic-v5/">TUIC</a></li><li>Naïve</li><li><a href="/protocols/wireguard/">WireGuard</a></li><li><a href="/protocols/ssh/">SSH</a></li><li><a href="/protocols/http-connect/">HTTP</a></li><li><a href="/protocols/socks5/">SOCKS5</a></li><li><a href="/protocols/anytls/">AnyTLS</a></li></ul>
+<p>Проверка каталога конфигурации в исходном коде версии v1.14.4; настройки слоя передачи и параметры остаются актуальными в соответствии с настройками каждого протокола.</p>
+<h3>Входящие подключения и интерфейсы</h3>
+<ul><li><a href="/protocols/http-connect/">HTTP</a></li><li><a href="/protocols/socks5/">SOCKS5</a></li><li>Mixed</li><li>TUN</li><li>Redirect</li><li>TProxy</li><li><a href="/protocols/shadowsocks/">Shadowsocks</a></li><li><a href="/protocols/vless/">VLESS</a></li><li><a href="/protocols/vmess/">VMess</a></li><li><a href="/protocols/trojan/">Trojan</a></li><li><a href="/protocols/hysteria-2/">Hysteria 2</a></li><li><a href="/protocols/tuic-v5/">TUIC</a></li><li><a href="/protocols/anytls/">AnyTLS</a></li></ul>
+<p>TUN, Endpoint и обычные слушатели прокси относятся к разным уровням конфигурации.</p>
+<h3>Правила и DNS</h3>
+<ul><li>Правила по домену, IP-адресу и порту</li><li>Правила по процессам и пользователям</li><li>Rule Set</li><li>Действия правил</li><li>DoH / DoT / DoQ</li><li>Fake-IP</li><li>Правила DNS</li></ul>
+<h3>Платформы и варианты поставки</h3>
+<ul><li>Linux</li><li>Windows</li><li>macOS</li><li>Android</li><li>iOS</li></ul>
+<p>Официальная документация перечисляет ядро, командную строку, десктопную и мобильную версии отдельно; функциональные переключатели для приложений-дочерних не могут возвращаться в ядро.</p>
+<h2>Описание ядра</h2>
+<p>В данном разделе подробно объясняются реальные механизмы каждой из функций; краткое содержание — в разделе «Матрица функций ядра» выше.</p>
+<h3>Единая конфигурация входящих и исходящих подключений и маршрутизации</h3>
+<p>sing-box определяет входящие соединения (HTTP, SOCKS, Mixed, TUN и т.д.) и исходящие (VLESS, VMess, Trojan, Shadowsocks, Hysteria 2, TUIC, WireGuard и т.д.) отдельно, затем маршрутизация по правилам (route.rules) передаёт соединение на конкретный исходящий канал на основе домена, IP-адреса, порта, процесса или набора правил. Один входной канал не означает фиксированный узел: сначала определяется, какое исходящее соединение будет использоваться, а затем selector или urltest выполняют ручной выбор или задержанный тест в рамках стратегической группы.</p>
+<h3>Набор правил отделяет содержимое правил от конфигурации выполнения</h3>
+<p>route.rule_set может ссылаться на удалённые или локальные бинарные файлы.srs, JSON или правила из исходных файлов. Действия правил передают результаты совпадений в исходящие подключения, DNS или отклонение. Таким образом, узлы подписки, классификация доменов и локальные политики могут обновляться отдельно; форматы наборов правил, кэширование и стратегии обновления должны настраиваться в соответствии с официальной документацией по версиям Rule Set, и нельзя считать поддерживаемый клиентом формат подписки основным функционалом ядра.</p>
+<h3>Маршрутизация DNS-запросов</h3>
+<p>В настройках DNS отдельно задаются серверы (server), правила (DNS rule) и сервер fakeip. Правила выбирают вышестоящий DNS-сервер по домену, типу или источнику запроса. Режим fake-ip назначает домену виртуальный адрес и сохраняет соответствие. При прозрачном перехвате соединения это позволяет восстановить доменное имя перед проверкой маршрута. Отдельно проверьте путь к DNS-серверу, путь трафика приложения и разрешение имён прокси-узлов. Поддержка DoH сама по себе не означает, что все запросы идут через один выход.</p>
+<h3>Изменение границ перехвата трафика TUN и узла конечной точки</h3>
+<p>TUN входящее подключение передает трафик системы маршрутизатору; опции auto_route, strict_route, route_address_set и route_exclude_address_set влияют на маршрутизацию системы и диапазон исключения; WireGuard, Tailscale и другие Endpoint используют отдельные нижележащие сетевые интерфейсы, что не эквивалентно обычному прокси-исходящему подключению. Права выполнения, расширение сети платформы и возможность прозрачного доступа к клиенту определяются интегратором.</p>
+<h3>Граничные условия с клиентом v1.14.4</h3>
+<p>На момент текущей проверки официальная стабильная версия — v1.14.4, официальные сведения о выпуске содержат только «исправления и улучшения», а возможности разработки из ротационного документа не включены в эту страницу. Выпускаются отдельно ядро sing-box, утилита командной строки, официальные версии для рабочего стола и мобильных устройств, а также сторонние приложения; наличие в приложении определённого входящего подключения, набора правил или графического переключателя требует проверки собственного построения и версии приложения.</p>
+<h2>Обновления версий</h2>
+<p>Сведений о новых релизах пока нет.</p></div>
+      <div class="section-head"><h2>Клиенты на ядре sing-box (29)</h2></div>
+             <div class="card-grid"><article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="sing-box" data-license="restricted" data-free="free" data-rank="1" data-pop="37354" data-name="hiddify" data-search="hiddify hiddify next hiddify sing-box android ios windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/hiddify-20260916-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/hiddify/">Hiddify</a></h3>
+          <span class="card-version">v5.9.15</span>
+        </div>
+        <p class="card-alias">Hiddify Next</p>
+        <p class="card-summary">Кроссплатформенный клиент на базе sing-box с удалённой конфигурацией, автоматическим выбором узла, режимом TUN и автообновлением подписок. Код приложения и ядра опубликован. Лицензия ограничивает коммерческое использование и содержит другие условия.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-amber">Огр. лицензия</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 35.3k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/hiddify/releases/">Версии</a>
+        <a href="/apps/hiddify/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="3" data-pop="123303" data-name="v2rayn" data-search="v2rayn  v2rayn xray / sing-box windows macos linux sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/v2rayn-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/v2rayn/">v2rayN</a></h3>
+          <span class="card-version">7.25.6</span>
+        </div>
+        
+        <p class="card-summary">Прокси-клиент для Windows, Linux и macOS с поддержкой нескольких ядер. Позволяет управлять подписками, узлами и правилами маршрутизации.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 123k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/v2rayn/releases/">Версии</a>
+        <a href="/apps/v2rayn/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="7" data-pop="23749" data-name="nekobox for android" data-search="nekobox for android nekobox nekobox-for-android sing-box android sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nekobox-for-android.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nekobox-for-android/">NekoBox for Android</a></h3>
+          <span class="card-version">1.4.2</span>
+        </div>
+        <p class="card-alias">NekoBox</p>
+        <p class="card-summary">Универсальный прокси-клиент для Android на базе sing-box. Распознаёт популярные форматы подписок. Поддержку некоторых протоколов можно расширить плагинами.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 23.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/nekobox-for-android/releases/">Версии</a>
+        <a href="/apps/nekobox-for-android/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="8" data-pop="9114" data-name="throne" data-search="throne  throne sing-box / xray windows macos linux sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/throne.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/throne/">Throne</a></h3>
+          <span class="card-version">1.4.7</span>
+        </div>
+        
+        <p class="card-summary">Кроссплатформенный преемник Nekoray. Поддерживает ядра sing-box и Xray, подписки, маршрутизацию и несколько форматов описания узлов.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 9.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/throne/releases/">Версии</a>
+        <a href="/apps/throne/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux,tvos" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="10" data-pop="18159" data-name="karing" data-search="karing  karing sing-box android ios windows macos linux tvos sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/karing-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/karing/">Karing</a></h3>
+          <span class="card-version">v1.2.28.3100</span>
+        </div>
+        
+        <p class="card-summary">Графический клиент на Flutter с ядром sing-box. Импортирует подписки Clash, V2Ray и sing-box. Можно выбрать готовые маршруты или настроить свои.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+2</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 16.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/karing/releases/">Версии</a>
+        <a href="/apps/karing/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux,openwrt,tvos" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="15" data-pop="41540" data-name="sing-box" data-search="sing-box официальное ядро и клиент sing-box sing-box android ios windows macos linux openwrt tvos sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/sing-box-20261219-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/sing-box/">sing-box</a></h3>
+          <span class="card-version">v1.14.10</span>
+        </div>
+        <p class="card-alias">Официальное ядро и клиент</p>
+        <p class="card-summary">Официальная прокси-платформа sing-box с графическими клиентами. Поддерживает входящие и исходящие подключения по разным протоколам, DNS и маршрутизацию по правилам. В OpenWrt ядро устанавливается как пакет и работает в виде службы.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+3</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 41.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/sing-box/releases/">Версии</a>
+        <a href="/apps/sing-box/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="15150" data-name="nekoray" data-search="nekoray  nekoray sing-box windows linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nekoray-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nekoray/">Nekoray</a></h3>
+          <span class="card-version">4.0.1</span>
+        </div>
+        
+        <p class="card-summary">На основе Qt и sing-box, программное обеспечение для управления настройками прокси для Windows/Linux, поддерживает стандартные подписки, настройку исходящих подключений и настройку ядра.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Windows</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 15.2k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/nekoray/releases/">Версии</a>
+        <a href="/apps/nekoray/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="linux,openwrt" data-cores="sing-box,mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="13759" data-name="shellcrash" data-search="shellcrash  shellcrash mihomo / sing-box linux openwrt sing-box mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/shellcrash-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/shellcrash/">ShellCrash</a></h3>
+          <span class="card-version">1.9.4</span>
+        </div>
+        
+        <p class="card-summary">Инструмент управления прокси-сервером на основе скриптов Shell для Linux/роутеров, поддерживающий ядра Mihomo и sing-box, а также прозрачный перехват трафика.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Linux</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 13.8k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/shellcrash/releases/">Версии</a>
+        <a href="/apps/shellcrash/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="10093" data-name="passwall" data-search="passwall  passwall xray / sing-box openwrt sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/passwall-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/passwall/">PassWall</a></h3>
+          <span class="card-version">26.12.13-1</span>
+        </div>
+        
+        <p class="card-summary">Модуль управления прокси для LuCI OpenWrt, поддерживающий ядра Xray и sing-box, обеспечивает функции подписок, маршрутизации по правилам, прозрачного перехвата трафика и настройки DNS.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 10.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/passwall/releases/">Версии</a>
+        <a href="/apps/passwall/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="8249" data-name="gui.for.singbox" data-search="gui.for.singbox  gui-for-singbox sing-box windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/gui-for-singbox-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/gui-for-singbox/">GUI.for.SingBox</a></h3>
+          <span class="card-version">v1.29.0</span>
+        </div>
+        
+        <p class="card-summary">Многоплатформенное приложение для рабочего стола на основе Wails, Go и Vue 3, предоставляющее графическую панель управления для sing-box.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 8.2k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/gui-for-singbox/releases/">Версии</a>
+        <a href="/apps/gui-for-singbox/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="3892" data-name="passwall2" data-search="passwall2 passwall 2 passwall2 xray / sing-box openwrt sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/passwall2-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/passwall2/">PassWall2</a></h3>
+          <span class="card-version">26.12.1-1</span>
+        </div>
+        <p class="card-alias">PassWall 2</p>
+        <p class="card-summary">Модуль управления прокси на основе OpenWrt LuCI, независимый от PassWall, поддерживает ядра Xray и sing-box, обеспечивает управление подписками, маршрутизацию по правилам, прозрачный перехват трафика и контроль доступа по устройствам.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 3.9k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/passwall2/releases/">Версии</a>
+        <a href="/apps/passwall2/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box" data-license="closed-source" data-free="free" data-rank="9999" data-pop="3111" data-name="open-box" data-search="open-box  open-box sing-box openwrt sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/open-box.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/open-box/">Open-Box</a></h3>
+          <span class="card-version">v0.1.520</span>
+        </div>
+        
+        <p class="card-summary">Инструмент управления sing-box для OpenWrt, предоставляющий независимую веб-панель, пошаговую настройку, управление подписками, настройку DNS и маршрутизации по правилам, а также поддержку состояния через LuCI и возможность восстановления прямого подключения.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 3.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/open-box/releases/">Версии</a>
+        <a href="/apps/open-box/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,xray,v2ray" data-license="open-source" data-free="free" data-rank="9999" data-pop="2551" data-name="box for root" data-search="box for root bfr box-for-root clash / sing-box / v2ray / xray android sing-box xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/box-for-root-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/box-for-root/">Box for Root</a></h3>
+          <span class="card-version">v1.10.2</span>
+        </div>
+        <p class="card-alias">BFR</p>
+        <p class="card-summary">Модуль прозрачного прокси-перехвата для Root Android, работающий через Magisk, KernelSU или APatch для управления ядром Clash, sing-box, V2Ray, Xray и другими.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.6k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/box-for-root/releases/">Версии</a>
+        <a href="/apps/box-for-root/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,windows,macos,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="1984" data-name="husi" data-search="husi husi husi sing-box android windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/husi.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/husi/">Husi</a></h3>
+          <span class="card-version">v2.4.12</span>
+        </div>
+        <p class="card-alias">Husi</p>
+        <p class="card-summary">Открытый многоплатформенный инструмент для прокси-сервисов, основанный на ядре sing-box, поддерживает настройку наборов прокси и плагины различных протоколов, а также поддерживает сборки для Android и стационарных платформ.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.0k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/husi/releases/">Версии</a>
+        <a href="/apps/husi/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,mihomo,xray,v2ray" data-license="open-source" data-free="free" data-rank="9999" data-pop="1925" data-name="box4magisk" data-search="box4magisk  box4magisk mihomo / sing-box / v2ray / xray / clash и другие (ядро устанавливается отдельно) android sing-box mihomo xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/box4magisk-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/box4magisk/">Box4Magisk</a></h3>
+          <span class="card-version">v5.1</span>
+        </div>
+        
+        <p class="card-summary">Фреймворк прозрачного прокси-перехвата для Android, поддерживающий управление ядрами Mihomo, sing-box, V2Ray, Xray и другими; сам по себе фреймворк не включает бинарные файлы ядер, требуется установка отдельно.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.9k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/box4magisk/releases/">Версии</a>
+        <a href="/apps/box4magisk/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,mihomo,xray,v2ray" data-license="open-source" data-free="free" data-rank="9999" data-pop="1655" data-name="box for root" data-search="box for root box for android · форк boxproxy box-for-android mihomo / sing-box / xray / v2ray android sing-box mihomo xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/box-for-android-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/box-for-android/">Box for Root</a></h3>
+          <span class="card-version">1.2.8</span>
+        </div>
+        <p class="card-alias">Box for Android · форк boxproxy</p>
+        <p class="card-summary">модуль прозрачного перехвата трафика для Android с правами root, поддерживает Magisk, KernelSU, APatch, обеспечивает единое управление ядром Mihomo, sing-box, Xray и другими, а также подписками и правилами маршрутизации.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/box-for-android/releases/">Версии</a>
+        <a href="/apps/box-for-android/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="1542" data-name="nekobox for pc" data-search="nekobox for pc nyamebox nekobox-for-pc sing-box windows linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nekobox-for-pc-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nekobox-for-pc/">NekoBox for PC</a></h3>
+          <span class="card-version">5.11.28.3</span>
+        </div>
+        <p class="card-alias">NyameBox</p>
+        <p class="card-summary">Приложение для управления прозрачным перехватом трафика на основе Qt и sing-box, поддерживает Windows и Linux, импорт подписок и различные протоколы узлов.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Windows</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.5k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/nekobox-for-pc/releases/">Версии</a>
+        <a href="/apps/nekobox-for-pc/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="1427" data-name="throne for android" data-search="throne for android throne android throne-for-android sing-box / xray（thronecore） android sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/throne-for-android-20261104-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/throne-for-android/">Throne for Android</a></h3>
+          <span class="card-version">v2.1.2</span>
+        </div>
+        <p class="card-alias">Throne Android</p>
+        <p class="card-summary">Android-клиент для Throne, основанный на ThroneCore, предоставляет функции sing-box и Xray, поддерживает подписки и группировку, правила маршрутизации, автоматический выбор оптимального пути, VPN и режим только-прокси, а также адаптирован для Android TV.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/throne-for-android/releases/">Версии</a>
+        <a href="/apps/throne-for-android/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="1200" data-name="nekobox by starifly" data-search="nekobox by starifly  nekobox-by-starifly sing-box android sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nekobox-by-starifly.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nekobox-by-starifly/">NekoBox by starifly</a></h3>
+          <span class="card-version">1.4.2-rev-24</span>
+        </div>
+        
+        <p class="card-summary">Сообщество NekoBox для Android, использует структуру клиентов sing-box и добавляет дополнительные протоколы и настройки.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.2k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/nekobox-by-starifly/releases/">Версии</a>
+        <a href="/apps/nekobox-by-starifly/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="1133" data-name="homeproxy" data-search="homeproxy  homeproxy sing-box openwrt sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/homeproxy-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/homeproxy/">HomeProxy</a></h3>
+          
+        </div>
+        
+        <p class="card-summary">Модуль управления на основе панели управления sing-box, разработанный ImmortalWrt, обеспечивает настройку узлов, маршрутизацию трафика, управление DNS и прозрачный перехват трафика.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/homeproxy/releases/">Версии</a>
+        <a href="/apps/homeproxy/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,windows,macos,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="1036" data-name="singcast" data-search="singcast ранее clash for flutter singcast sing-box android windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/singcast-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/singcast/">SingCast</a></h3>
+          <span class="card-version">v1.3.2</span>
+        </div>
+        <p class="card-alias">Ранее Clash for Flutter</p>
+        <p class="card-summary">Открытый мультиплатформенный клиент-прокси, разработанный на основе Clash для Flutter, использует модифицированное ядро sing-box и преобразует подписки Clash, sing-box и V2Ray в конфигурацию sing-box.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.0k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/singcast/releases/">Версии</a>
+        <a href="/apps/singcast/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="923" data-name="sing-box windows" data-search="sing-box windows  sing-box-windows sing-box windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/sing-box-windows-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/sing-box-windows/">Sing-Box Windows</a></h3>
+          <span class="card-version">v2.5.0</span>
+        </div>
+        
+        <p class="card-summary">Десктопное приложение sing-box на основе Tauri 2, поддерживает подключения различных форматов подписок, системные прокси, TUN, мониторинг состояния и управление ядром.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 923 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/sing-box-windows/releases/">Версии</a>
+        <a href="/apps/sing-box-windows/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="860" data-name="momo" data-search="momo openwrt-momo momo sing-box openwrt sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/momo-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/momo/">Momo</a></h3>
+          <span class="card-version">v1.2.2</span>
+        </div>
+        <p class="card-alias">OpenWrt-momo</p>
+        <p class="card-summary">Пакет прозрачного прокси-программного обеспечения на основе sing-box и интерфейс управления LuCI для OpenWrt, поддерживает режимы Redirect, TPROXY и TUN, IPv4/IPv6, контроль доступа, редактирование конфигурации и планирование перезапуска.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 860 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/momo/releases/">Версии</a>
+        <a href="/apps/momo/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="linux,windows,macos" data-cores="sing-box,mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="723" data-name="clashtui" data-search="clashtui  clashtui mihomo / sing-box linux windows macos sing-box mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clashtui-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clashtui/">ClashTui</a></h3>
+          <span class="card-version">v0.3.1</span>
+        </div>
+        
+        <p class="card-summary">Инструмент управления клиентскими агентами, позволяющий управлять Mihomo и sing-box, подписками, узлами, подключениями и службами systemd.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Linux</span><span class="pill">Windows</span><span class="pill">macOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 723 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clashtui/releases/">Версии</a>
+        <a href="/apps/clashtui/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="698" data-name="onebox" data-search="onebox  onebox sing-box windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/onebox-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/onebox/">OneBox</a></h3>
+          <span class="card-version">v1.4.43</span>
+        </div>
+        
+        <p class="card-summary">Платформенный клиент для рабочих станций на основе sing-box, с поддержкой импорта подписок, режима маршрутизации и функции запуска/остановки одним кликом, что упрощает сложную ручную настройку.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 698 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/onebox/releases/">Версии</a>
+        <a href="/apps/onebox/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box,mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="193" data-name="nekobox for openwrt" data-search="nekobox for openwrt  nekobox-for-openwrt mihomo / sing-box openwrt sing-box mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nekobox-for-openwrt-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nekobox-for-openwrt/">NekoBox for OpenWrt</a></h3>
+          <span class="card-version">2.0.9</span>
+        </div>
+        
+        <p class="card-summary">Модуль управления прокси на основе PHP и Shell для OpenWrt, позволяющий настраивать Mihomo и sing-box, а также предоставляющий функции управления подписками и правилами.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 193 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/nekobox-for-openwrt/releases/">Версии</a>
+        <a href="/apps/nekobox-for-openwrt/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,mihomo,xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="70" data-name="nekobox-next" data-search="nekobox-next  nekobox-next sing-box / xray / mihomo android sing-box mihomo xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nekobox-next-20261127-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nekobox-next/">Nekobox-Next</a></h3>
+          <span class="card-version">v1.6.5</span>
+        </div>
+        
+        <p class="card-summary">Трехядерный клиент для Android на основе NekoBox для Android, интегрирующий sing-box, Xray и Mihomo, поддерживает импорт подписок, выбор ядра по протоколу, настройку маршрутизации, агентство по приложениям, а также два интерфейса: «жидкий стекло» и «классический».</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 70 GitHub</span>
+      <span class="card-links">
+        
+        <a href="/apps/nekobox-next/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios,macos" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="54" data-name="sing-box for apple" data-search="sing-box for apple  sing-box-for-apple sing-box ios macos sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/sing-box-for-apple-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/sing-box-for-apple/">Sing-box for Apple</a></h3>
+          <span class="card-version">2.1.3</span>
+        </div>
+        
+        <p class="card-summary">Ветвь сообщества для платформы Apple, основанная на Sing-box VT, включает правила GeoX, функции MitM и маршрутизации; версия для iOS требует TrollStore.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">iOS</span><span class="pill">macOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 54 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/sing-box-for-apple/releases/">Версии</a>
+        <a href="/apps/sing-box-for-apple/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="11" data-name="luci-app-sing" data-search="luci-app-sing  luci-app-sing sing-box openwrt sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/luci-app-sing-20260928-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/luci-app-sing/">luci-app-sing</a></h3>
+          <span class="card-version">1.2-3</span>
+        </div>
+        
+        <p class="card-summary">Лёгкий плагин для панели управления sing-box OpenWrt, обеспечивающий редактирование, проверку, загрузку и скачивание конфигурации в формате JSON, обновление ядра и управление сервисами.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 11 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/luci-app-sing/releases/">Версии</a>
+        <a href="/apps/luci-app-sing/">Подробнее →</a>
+      </span>
+    </div>
+  </article></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

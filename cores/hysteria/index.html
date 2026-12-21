@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hysteria — описание ядра и совместимые клиенты — Окно</title>
+  <meta name="description" content="Hysteria — это ядро прокси, основанное на настроенной версии QUIC, предназначенное для работы в условиях высокой задержки, потерь пакетов и при использовании протокола HTTP/3. Ветвь v2 текущего репозитория отличается от Hysteria 1.x по протоколу; она поддерживает входящие подключения через SOCKS5, HTTP, перенаправление TCP/UDP, Linux TProxy и TUN.">
+  
+  <link rel="canonical" href="https://okno.win/cores/hysteria/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Hysteria — описание ядра и совместимые клиенты — Окно">
+  <meta property="og:description" content="Hysteria — это ядро прокси, основанное на настроенной версии QUIC, предназначенное для работы в условиях высокой задержки, потерь пакетов и при использовании протокола HTTP/3. Ветвь v2 текущего репозитория отличается от Hysteria 1.x по протоколу; она поддерживает входящие подключения через SOCKS5, HTTP, перенаправление TCP/UDP, Linux TProxy и TUN.">
+  <meta property="og:url" content="https://okno.win/cores/hysteria/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Hysteria","description":"Hysteria — это ядро прокси, основанное на настроенной версии QUIC, предназначенное для работы в условиях высокой задержки, потерь пакетов и при использовании протокола HTTP/3. Ветвь v2 текущего репозитория отличается от Hysteria 1.x по протоколу; она поддерживает входящие подключения через SOCKS5, HTTP, перенаправление TCP/UDP, Linux TProxy и TUN.","inLanguage":"ru","url":"https://okno.win/cores/hysteria/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Ядра","item":"https://okno.win/cores/"},{"@type":"ListItem","position":3,"name":"Hysteria","item":"https://okno.win/cores/hysteria/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/cores/" aria-label="Ядра"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Ядра</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/" aria-current="page">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/cores/">Ядра</a><span aria-hidden="true">/</span><span>Hysteria</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>Hysteria</h1>
+        <p>Hysteria — это ядро прокси, основанное на настроенной версии QUIC, предназначенное для работы в условиях высокой задержки, потерь пакетов и при использовании протокола HTTP/3. Ветвь v2 текущего репозитория отличается от Hysteria 1.x по протоколу; она поддерживает входящие подключения через SOCKS5, HTTP, перенаправление TCP/UDP, Linux TProxy и TUN.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/HyNetworks/hysteria" rel="noopener noreferrer" target="_blank">Репозиторий на GitHub ↗</a></div>
+      </section>
+      <div class="prose"><h2>Версии и цикл релизов</h2>
+<h3>Текущая стабильная версия</h3>
+<p><strong>v2.13.0</strong> · Официальный выпуск 2026-10-05</p>
+<p>Номер версии, дата и текст изменений определяются в соответствии с записью релиза; приложения, использующие этот ядро, могут продолжать работать с другими версиями.</p>
+<h2>Возможности ядра</h2>
+<p>Полный обзор способности проверки по официальным документам и выпускам; работа каждой системы описана ниже в разделе «Описание ядра».</p>
+<h3>Точки входа клиента</h3>
+<ul><li><a href="/protocols/socks5/">SOCKS5</a></li><li><a href="/protocols/http-connect/">HTTP</a></li><li>Перенаправление TCP</li><li>Перенаправление UDP</li><li>TUN</li><li>Linux TProxy</li></ul>
+<h3>Управление сервером</h3>
+<ul><li>Аутентификация</li><li>ACL</li><li>Статистика трафика</li><li>Определение протокола</li><li>Смена портов</li></ul>
+<h3>Транспорт и маскировка</h3>
+<ul><li>QUIC</li><li>Режим HTTP/3</li><li>Salamander obfs</li><li>Отпечаток Chrome QUIC</li></ul>
+<h2>Описание ядра</h2>
+<p>В данном разделе подробно объясняются реальные механизмы каждой из функций; краткое содержание — в разделе «Матрица функций ядра» выше.</p>
+<h3>Настройка внешнего вида QUIC и HTTP/3</h3>
+<p>Hysteria 2 использует QUIC для передачи данных через прокси и устанавливает соединение между клиентом и сервером в формате HTTP/3 с настраиваемой аутентификацией, списками разрешений (ACL) и статистикой. Механизмы контроля перегрузки и параметры пропускной способности QUIC влияют на поведение канала, однако краткое описание в README не может заменить реальных измерений сети.</p>
+<h3>Многочисленные входящие подключения и управление ядром системы</h3>
+<p>Клиент может предоставлять входные точки в виде SOCKS5, HTTP, маршрутизации TCP/UDP, TUN и т.д., а на Linux также возможно использование TProxy; на стороне сервера управление ACL, аутентификация и распознавание протоколов отвечают за контроль доступа, идентификацию и распознавание доменов. Настройки маршрутизации, разрешений и DNS для TUN остаются под контролем операционной системы.</p>
+<h3>исправление проникновения и TUN в версии 2.13.0</h3>
+<p>v2.13.0 исправил проблему обнаружения протокола, возникающую при разделении пакетов QUIC ClientHello современными браузерами, и обеспечил применение ACL на основе домена к этим потокам QUIC; одновременно обновлен sing-tun, удалён неиспользуемый параметр route.strict и обновлены хэш-фingerprint Chrome QUIC. В этом выпуске описанные изменения ограничены данной версией и не должны распространяться на Hysteria 1.x.</p>
+<h3>v1 и v2 — это различные варианты использования линии</h3>
+<p>Официальный README сохраняет ссылки на документацию по версии 1.x (устаревшая) и v2; конфигурационные файлы, способы аутентификации и поведение передачи данных не должны использоваться совместно. Дочерние клиенты должны убедиться, что они интегрировали версию app/v2 или старую версию ядра.</p>
+<h2>Обновления версий</h2>
+<p>Сведений о новых релизах пока нет.</p></div>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

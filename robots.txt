@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+User-agent: Yandex
+Allow: /
+Clean-param: platform&core&license&price&q&sort /apps/
+
+Sitemap: https://okno.win/sitemap.xml

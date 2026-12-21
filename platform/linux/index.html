@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прокси-клиенты для Linux — Окно</title>
+  <meta name="description" content="Подборка из 37 прокси-клиентов для Linux с поддержкой VLESS Reality, Xray, sing-box и mihomo.">
+  
+  <link rel="canonical" href="https://okno.win/platform/linux/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Прокси-клиенты для Linux — Окно">
+  <meta property="og:description" content="Подборка из 37 прокси-клиентов для Linux с поддержкой VLESS Reality, Xray, sing-box и mihomo.">
+  <meta property="og:url" content="https://okno.win/platform/linux/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Клиенты","item":"https://okno.win/apps/"},{"@type":"ListItem","position":3,"name":"Linux","item":"https://okno.win/platform/linux/"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/" aria-current="page">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+      <div class="mobile-filter-bar" data-mobile-filter-bar aria-label="Фильтры каталога"><div class="mobile-filter-dropdown-wrap">
+        <button type="button" class="mobile-filter-pill active" aria-expanded="false" aria-haspopup="true" data-filter-dropdown-btn>
+          <span class="mobile-filter-pill-label">Linux</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mobile-filter-arrow" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mobile-filter-dropdown-menu" hidden data-filter-dropdown-menu>
+          <a href="/apps/"><span>Все платформы</span></a><a href="/platform/android/"><span>Android</span></a><a href="/platform/ios/"><span>iOS</span></a><a href="/platform/windows/"><span>Windows</span></a><a href="/platform/macos/"><span>macOS</span></a><a href="/platform/linux/" class="active" aria-current="page"><span>Linux</span></a><a href="/platform/openwrt/"><span>OpenWrt</span></a><a href="/platform/asuswrt-merlin/"><span>AsusWRT-Merlin</span></a><a href="/platform/tvos/"><span>tvOS</span></a><a href="/routers/"><span>Роутеры</span></a><a href="/devices/steam-deck/"><span>Steam Deck</span></a>
+        </div>
+      </div><div class="mobile-filter-dropdown-wrap">
+        <button type="button" class="mobile-filter-pill" aria-expanded="false" aria-haspopup="true" data-filter-dropdown-btn>
+          <span class="mobile-filter-pill-label">Ядро</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mobile-filter-arrow" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mobile-filter-dropdown-menu" hidden data-filter-dropdown-menu>
+          <a href="/apps/" class="active" aria-current="page"><span>Все ядра</span></a><a href="/core/xray/"><span>Xray</span></a><a href="/core/sing-box/"><span>sing-box</span></a><a href="/core/mihomo/"><span>mihomo</span></a><a href="/core/v2ray/"><span>V2Ray</span></a><a href="/core/clash-rs/"><span>clash-rs</span></a><a href="/core/native/"><span>Своё ядро</span></a><a href="/core/shoes/"><span>shoes</span></a><a href="/core/concord/"><span>Concord</span></a><a href="/core/meow-rs/"><span>meow-rs</span></a>
+        </div>
+      </div><div class="mobile-filter-dropdown-wrap">
+        <button type="button" class="mobile-filter-pill" aria-expanded="false" aria-haspopup="true" data-filter-dropdown-btn>
+          <span class="mobile-filter-pill-label">Код</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mobile-filter-arrow" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mobile-filter-dropdown-menu align-right" hidden data-filter-dropdown-menu>
+          <a href="/apps/" class="active" aria-current="page"><span>Любой код</span></a><a href="/open-source/"><span>Открытый код</span></a><a href="/closed-source/"><span>Закрытый код</span></a>
+        </div>
+      </div><div class="mobile-filter-dropdown-wrap">
+        <button type="button" class="mobile-filter-pill" aria-expanded="false" aria-haspopup="true" data-filter-dropdown-btn>
+          <span class="mobile-filter-pill-label">Цена</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mobile-filter-arrow" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mobile-filter-dropdown-menu align-right" hidden data-filter-dropdown-menu>
+          <a href="/apps/" class="active" aria-current="page"><span>Любая цена</span></a><a href="/free/"><span>Бесплатные</span></a>
+        </div>
+      </div></div><div class="catalog-shell"><aside class="catalog-sidebar" aria-label="Разделы и платформы">
+      <div class="sidebar-group">
+        <h2 class="sidebar-title">Каталог</h2>
+        <ul class="sidebar-list"><li><a class="sidebar-link" href="/apps/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Все клиенты</span></span><span class="sidebar-count">85</span></a></li><li><a class="sidebar-link" href="/open-source/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Открытый код</span></span><span class="sidebar-count">66</span></a></li><li><a class="sidebar-link" href="/free/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span>Бесплатные</span></span><span class="sidebar-count">77</span></a></li><li><a class="sidebar-link" href="/closed-source/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Закрытый код</span></span><span class="sidebar-count">17</span></a></li><li><a class="sidebar-link" href="/servers/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg><span>Серверы и панели</span></span><span class="sidebar-count">33</span></a></li><li><a class="sidebar-link" href="/subscription-tools/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Подписки</span></span><span class="sidebar-count">5</span></a></li><li><a class="sidebar-link" href="/protocols/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Протоколы</span></span><span class="sidebar-count">29</span></a></li><li><a class="sidebar-link" href="/cores/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg><span>Ядра</span></span><span class="sidebar-count">17</span></a></li></ul>
+      </div>
+      <div class="sidebar-group">
+        <h2 class="sidebar-title">Платформы</h2>
+        <ul class="sidebar-list"><li><a class="sidebar-link" href="/platform/android/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>Android</span></span><span class="sidebar-count">31</span></a></li><li><a class="sidebar-link" href="/platform/ios/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>iOS</span></span><span class="sidebar-count">21</span></a></li><li><a class="sidebar-link" href="/platform/windows/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Windows</span></span><span class="sidebar-count">40</span></a></li><li><a class="sidebar-link" href="/platform/macos/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>macOS</span></span><span class="sidebar-count">43</span></a></li><li><a class="sidebar-link" href="/platform/linux/" aria-current="page"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>Linux</span></span><span class="sidebar-count">37</span></a></li><li><a class="sidebar-link" href="/platform/openwrt/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6.01 17H6"/><path d="M10.01 17H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg><span>OpenWrt</span></span><span class="sidebar-count">15</span></a></li><li><a class="sidebar-link" href="/platform/asuswrt-merlin/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6.01 17H6"/><path d="M10.01 17H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg><span>AsusWRT-Merlin</span></span><span class="sidebar-count">1</span></a></li><li><a class="sidebar-link" href="/platform/tvos/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg><span>tvOS</span></span><span class="sidebar-count">8</span></a></li><li><a class="sidebar-link" href="/routers/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6.01 17H6"/><path d="M10.01 17H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg><span>Роутеры</span></span></a></li><li><a class="sidebar-link" href="/devices/steam-deck/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg><span>Steam Deck</span></span></a></li></ul>
+      </div>
+    </aside><div class="catalog-main">
+      <div class="page-intro">
+        <h1>Клиенты для Linux</h1>
+        <p>Найдено приложений: 37.</p>
+      </div>
+      <div class="card-grid"><article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="xray" data-license="closed-source" data-free="free" data-rank="0" data-pop="49954" data-name="happ proxy" data-search="happ proxy  happ-proxy xray android ios windows macos linux xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/happ-proxy-20261214-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/happ-proxy/">Happ Proxy</a></h3>
+          <span class="card-version">4.8.17</span>
+        </div>
+        
+        <p class="card-summary">Кроссплатформенный клиент на базе Xray-core для управления узлами. Поддерживает разные протоколы, подписки и гибкую маршрутизацию по правилам.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/happ-proxy/releases/">Версии</a>
+        <a href="/apps/happ-proxy/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="sing-box" data-license="restricted" data-free="free" data-rank="1" data-pop="37354" data-name="hiddify" data-search="hiddify hiddify next hiddify sing-box android ios windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/hiddify-20260916-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/hiddify/">Hiddify</a></h3>
+          <span class="card-version">v5.9.15</span>
+        </div>
+        <p class="card-alias">Hiddify Next</p>
+        <p class="card-summary">Кроссплатформенный клиент на базе sing-box с удалённой конфигурацией, автоматическим выбором узла, режимом TUN и автообновлением подписок. Код приложения и ядра опубликован. Лицензия ограничивает коммерческое использование и содержит другие условия.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-amber">Огр. лицензия</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 35.3k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/hiddify/releases/">Версии</a>
+        <a href="/apps/hiddify/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="3" data-pop="123303" data-name="v2rayn" data-search="v2rayn  v2rayn xray / sing-box windows macos linux sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/v2rayn-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/v2rayn/">v2rayN</a></h3>
+          <span class="card-version">7.25.6</span>
+        </div>
+        
+        <p class="card-summary">Прокси-клиент для Windows, Linux и macOS с поддержкой нескольких ядер. Позволяет управлять подписками, узлами и правилами маршрутизации.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 123k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/v2rayn/releases/">Версии</a>
+        <a href="/apps/v2rayn/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,windows,macos,linux" data-cores="concord" data-license="open-source" data-free="free" data-rank="5" data-pop="71660" data-name="flclash" data-search="flclash  flclash concord android windows macos linux concord">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/flclash-20261219-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/flclash/">FlClash</a></h3>
+          <span class="card-version">v0.9.6</span>
+        </div>
+        
+        <p class="card-summary">Кроссплатформенный клиент с открытым кодом на базе Concord. Поддерживает конфигурации Clash, подписки, маршрутизацию по правилам, интеллектуальные группы прокси, режим TUN и резервное копирование с восстановлением через WebDAV.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Concord</span><span class="pill">Android</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 71.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/flclash/releases/">Версии</a>
+        <a href="/apps/flclash/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="6" data-pop="166171" data-name="clash verge rev" data-search="clash verge rev  clash-verge-rev mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clash-verge-rev.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clash-verge-rev/">Clash Verge Rev</a></h3>
+          <span class="card-version">v2.6.0</span>
+        </div>
+        
+        <p class="card-summary">Настольный клиент Mihomo на базе Tauri 2. Поддерживает управление конфигурациями и их расширение, системный прокси, режим TUN и переключение ядер.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 166k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clash-verge-rev/releases/">Версии</a>
+        <a href="/apps/clash-verge-rev/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="8" data-pop="9114" data-name="throne" data-search="throne  throne sing-box / xray windows macos linux sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/throne.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/throne/">Throne</a></h3>
+          <span class="card-version">1.4.7</span>
+        </div>
+        
+        <p class="card-summary">Кроссплатформенный преемник Nekoray. Поддерживает ядра sing-box и Xray, подписки, маршрутизацию и несколько форматов описания узлов.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 9.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/throne/releases/">Версии</a>
+        <a href="/apps/throne/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux,tvos" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="10" data-pop="18159" data-name="karing" data-search="karing  karing sing-box android ios windows macos linux tvos sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/karing-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/karing/">Karing</a></h3>
+          <span class="card-version">v1.2.28.3100</span>
+        </div>
+        
+        <p class="card-summary">Графический клиент на Flutter с ядром sing-box. Импортирует подписки Clash, V2Ray и sing-box. Можно выбрать готовые маршруты или настроить свои.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+2</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 16.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/karing/releases/">Версии</a>
+        <a href="/apps/karing/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="11" data-pop="27644" data-name="clash party" data-search="clash party  clash-party mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clash-party.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clash-party/">Clash Party</a></h3>
+          <span class="card-version">v2.0.6</span>
+        </div>
+        
+        <p class="card-summary">Графический клиент Mihomo для настольных систем. Поддерживает TUN, переопределение настроек, резервное копирование через WebDAV, Sub-Store и выбор ядра Smart.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 27.6k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clash-party/releases/">Версии</a>
+        <a href="/apps/clash-party/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="" data-license="open-source" data-free="free" data-rank="14" data-pop="12346" data-name="outline" data-search="outline outline app outline outline sdk / shadowsocks android ios windows macos linux">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/outline-20261031-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/outline/">Outline</a></h3>
+          
+        </div>
+        <p class="card-alias">Outline App</p>
+        <p class="card-summary">Официальный клиент Outline с открытым исходным кодом для Android, iOS, Windows, macOS и Linux. Для подключения к серверу Outline нужен собственный ключ доступа.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 9.3k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/outline/releases/">Версии</a>
+        <a href="/apps/outline/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux,openwrt,tvos" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="15" data-pop="41540" data-name="sing-box" data-search="sing-box официальное ядро и клиент sing-box sing-box android ios windows macos linux openwrt tvos sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/sing-box-20261219-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/sing-box/">sing-box</a></h3>
+          <span class="card-version">v1.14.10</span>
+        </div>
+        <p class="card-alias">Официальное ядро и клиент</p>
+        <p class="card-summary">Официальная прокси-платформа sing-box с графическими клиентами. Поддерживает входящие и исходящие подключения по разным протоколам, DNS и маршрутизацию по правилам. В OpenWrt ядро устанавливается как пакет и работает в виде службы.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+3</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 41.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/sing-box/releases/">Версии</a>
+        <a href="/apps/sing-box/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="45861" data-name="geph" data-search="geph miwutong geph geph5 android ios windows macos linux">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/geph-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/geph/">Geph</a></h3>
+          
+        </div>
+        <p class="card-alias">Miwutong</p>
+        <p class="card-summary">Кроссплатформенный клиент, работающий через сеть Geph, обеспечивает локальные прокси-сервисы HTTP/SOCKS и режим VPN для системы.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 513 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/geph/releases/">Версии</a>
+        <a href="/apps/geph/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="20509" data-name="lantern" data-search="lantern  lantern lantern android ios windows macos linux">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/lantern-20261211-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/lantern/">Lantern</a></h3>
+          <span class="card-version">v11.0.1</span>
+        </div>
+        
+        <p class="card-summary">Lantern предоставляет доступ к сети на разных платформах. Бесплатным тарифом можно пользоваться сразу. Подписка Pro снимает лимит трафика, поддерживает несколько устройств и даёт дополнительные возможности.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 17.3k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/lantern/releases/">Версии</a>
+        <a href="/apps/lantern/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux,openwrt" data-cores="xray,v2ray" data-license="open-source" data-free="free" data-rank="9999" data-pop="15985" data-name="v2raya" data-search="v2raya  v2raya v2ray / xray windows macos linux openwrt xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/v2raya-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/v2raya/">v2rayA</a></h3>
+          <span class="card-version">v2.5.18</span>
+        </div>
+        
+        <p class="card-summary">Веб-интерфейсный клиент для управления V2Ray / Xray, поддерживает прозрачный перехват трафика на Linux и OpenWrt, а также системный прозрачный режим на Windows и macOS.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill pill-blue">V2Ray</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 16.0k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/v2raya/releases/">Версии</a>
+        <a href="/apps/v2raya/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="15150" data-name="nekoray" data-search="nekoray  nekoray sing-box windows linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nekoray-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nekoray/">Nekoray</a></h3>
+          <span class="card-version">4.0.1</span>
+        </div>
+        
+        <p class="card-summary">На основе Qt и sing-box, программное обеспечение для управления настройками прокси для Windows/Linux, поддерживает стандартные подписки, настройку исходящих подключений и настройку ядра.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Windows</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 15.2k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/nekoray/releases/">Версии</a>
+        <a href="/apps/nekoray/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="linux,openwrt" data-cores="sing-box,mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="13759" data-name="shellcrash" data-search="shellcrash  shellcrash mihomo / sing-box linux openwrt sing-box mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/shellcrash-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/shellcrash/">ShellCrash</a></h3>
+          <span class="card-version">1.9.4</span>
+        </div>
+        
+        <p class="card-summary">Инструмент управления прокси-сервером на основе скриптов Shell для Linux/роутеров, поддерживающий ядра Mihomo и sing-box, а также прозрачный перехват трафика.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Linux</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 13.8k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/shellcrash/releases/">Версии</a>
+        <a href="/apps/shellcrash/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo,clash-rs" data-license="open-source" data-free="free" data-rank="9999" data-pop="13399" data-name="clash nyanpasu" data-search="clash nyanpasu  clash-nyanpasu mihomo / clash premium / clash-rs (стабильная версия) windows macos linux mihomo clash-rs">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clash-nyanpasu.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clash-nyanpasu/">Clash Nyanpasu</a></h3>
+          <span class="card-version">v2.0.1</span>
+        </div>
+        
+        <p class="card-summary">Приложение для работы с сетевыми подключениями на основе Tauri, стабильная версия поддерживает переключение ядер: Clash Premium, Mihomo и clash-rs, включает улучшенную настройку, управление поставщиками и настройку тем.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill pill-blue">clash-rs</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 13.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clash-nyanpasu/releases/">Версии</a>
+        <a href="/apps/clash-nyanpasu/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="12294" data-name="clash mi" data-search="clash mi  clash-mi mihomo android ios windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clash-mi-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clash-mi/">Clash Mi</a></h3>
+          <span class="card-version">v1.0.34.2003</span>
+        </div>
+        
+        <p class="card-summary">Графический клиент для нескольких платформ на основе Flutter и Mihomo, поддерживает конфигурацию на языке YAML, импорт подписок и встроенный Zashboard.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 11.3k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clash-mi/releases/">Версии</a>
+        <a href="/apps/clash-mi/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="8249" data-name="gui.for.singbox" data-search="gui.for.singbox  gui-for-singbox sing-box windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/gui-for-singbox-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/gui-for-singbox/">GUI.for.SingBox</a></h3>
+          <span class="card-version">v1.29.0</span>
+        </div>
+        
+        <p class="card-summary">Многоплатформенное приложение для рабочего стола на основе Wails, Go и Vue 3, предоставляющее графическую панель управления для sing-box.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 8.2k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/gui-for-singbox/releases/">Версии</a>
+        <a href="/apps/gui-for-singbox/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="8155" data-name="sparkle" data-search="sparkle  sparkle mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/sparkle.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/sparkle/">Sparkle</a></h3>
+          <span class="card-version">1.26.11</span>
+        </div>
+        
+        <p class="card-summary">Десктопный клиент Mihomo на основе Electron, поддерживающий TUN, перезапись конфигураций, WebDAV-резервирование и Sub-Store.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 8.2k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/sparkle/releases/">Версии</a>
+        <a href="/apps/sparkle/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="linux" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="6561" data-name="dae" data-search="dae  dae dae linux">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/dae-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/dae/">dae</a></h3>
+          <span class="card-version">v2.1.3</span>
+        </div>
+        
+        <p class="card-summary">Инструмент прозрачного прокси-сервиса для Linux, использующий eBPF для перехвата и маршрутизации трафика на уровне ядра, обработка протоколов осуществляется в пользовательском пространстве.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 6.6k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/dae/releases/">Версии</a>
+        <a href="/apps/dae/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="6060" data-name="bettbox" data-search="bettbox  bettbox mihomo android windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/bettbox-20260916-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/bettbox/">Bettbox</a></h3>
+          <span class="card-version">v1.20.5</span>
+        </div>
+        
+        <p class="card-summary">Многоплатформенный клиент Mihomo, перестроенный на основе ранних версий FlClash, предоставляет подписки, маршрутизацию по правилам, интеллектуальное включение/выключение и управление режимом сна для Android.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 6.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/bettbox/releases/">Версии</a>
+        <a href="/apps/bettbox/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="2849" data-name="gui.for.clash" data-search="gui.for.clash  gui-for-clash mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/gui-for-clash-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/gui-for-clash/">GUI.for.Clash</a></h3>
+          <span class="card-version">v1.29.0</span>
+        </div>
+        
+        <p class="card-summary">Графический клиент для Clash на основе Wails, предоставляющий интерфейс для настройки и управления работой Mihomo.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.8k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/gui-for-clash/releases/">Версии</a>
+        <a href="/apps/gui-for-clash/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux,android,openwrt" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="2669" data-name="aether" data-search="aether cloudflare warp / masque aether aether / warp windows macos linux android openwrt">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/aether-20261025-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/aether/">Aether</a></h3>
+          <span class="card-version">v2.5.0</span>
+        </div>
+        <p class="card-alias">Cloudflare WARP / MASQUE</p>
+        <p class="card-summary">Командный клиент WARP на основе Rust, поддерживающий MASQUE, WireGuard, автоматическое обнаружение конечных точек и вложенные туннели, предоставляет локальный прокси SOCKS5.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span><span class="pill">Android</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/aether/releases/">Версии</a>
+        <a href="/apps/aether/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="linux,openwrt" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="2031" data-name="daed" data-search="daed  daed dae linux openwrt">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/daed-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/daed/">daed</a></h3>
+          <span class="card-version">v2.1.1</span>
+        </div>
+        
+        <p class="card-summary">Web-панель управления dae, позволяющая управлять настройками и состоянием работы; прозрачный прокси-перехват обеспечивается dae, поддерживается установка на Linux и OpenWrt.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">Linux</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.0k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/daed/releases/">Версии</a>
+        <a href="/apps/daed/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,windows,macos,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="1984" data-name="husi" data-search="husi husi husi sing-box android windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/husi.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/husi/">Husi</a></h3>
+          <span class="card-version">v2.4.12</span>
+        </div>
+        <p class="card-alias">Husi</p>
+        <p class="card-summary">Открытый многоплатформенный инструмент для прокси-сервисов, основанный на ядре sing-box, поддерживает настройку наборов прокси и плагины различных протоколов, а также поддерживает сборки для Android и стационарных платформ.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.0k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/husi/releases/">Версии</a>
+        <a href="/apps/husi/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux,android" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="1934" data-name="usque" data-search="usque  usque usque（rust masque） windows macos linux android">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/usque-20261215-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/usque/">Usque</a></h3>
+          <span class="card-version">v0.4.0</span>
+        </div>
+        
+        <p class="card-summary">Usque — это неофициальный клиент, совместимый с Cloudflare WARP. Может перехватывать трафик через системный VPN или предоставлять локальные прокси-сервисы HTTP или SOCKS5 для определённых приложений. Поддерживает маршрутизацию по доменам и IP-сегментам, переключение конечных точек WARP и просмотр реального трафика. На Android также можно выбирать VPN по приложению.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.9k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/usque/releases/">Версии</a>
+        <a href="/apps/usque/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="1684" data-name="flclashx" data-search="flclashx  flclashx mihomo android windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/flclashx-20260916-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/flclashx/">FlClashX</a></h3>
+          <span class="card-version">v0.5.12</span>
+        </div>
+        
+        <p class="card-summary">Сообщество FlClash, на базе многоплатформенного клиента Mihomo с добавлением изменений для Android 120Hz, очистки конфигураций и других улучшений.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/flclashx/releases/">Версии</a>
+        <a href="/apps/flclashx/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="1542" data-name="nekobox for pc" data-search="nekobox for pc nyamebox nekobox-for-pc sing-box windows linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nekobox-for-pc-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nekobox-for-pc/">NekoBox for PC</a></h3>
+          <span class="card-version">5.11.28.3</span>
+        </div>
+        <p class="card-alias">NyameBox</p>
+        <p class="card-summary">Приложение для управления прозрачным перехватом трафика на основе Qt и sing-box, поддерживает Windows и Linux, импорт подписок и различные протоколы узлов.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Windows</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.5k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/nekobox-for-pc/releases/">Версии</a>
+        <a href="/apps/nekobox-for-pc/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="1440" data-name="diodos desktop" data-search="diodos desktop ранее flyclash desktop flyclash mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/flyclash-20261020-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/flyclash/">Diodos Desktop</a></h3>
+          <span class="card-version">v0.3.7</span>
+        </div>
+        <p class="card-alias">Ранее FlyClash Desktop</p>
+        <p class="card-summary">Прокси-клиент на базе Mihomo и Tauri для Windows, macOS и Linux. Поддерживает управление подписками, системный прокси, TUN, редактирование конфигураций, диагностику сети и настройку карточек на главной панели. До 20 октября 2026 г. приложение Diodos Desktop называлось FlyClash Desktop. Автор проекта — GtxFury. 6 октября 2026 г. в канале проекта объявили об уходе прежнего разработчика и передаче прав на проект, разработки и поддержки Devi766. В каталоге указаны оба участника.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/flyclash/releases/">Версии</a>
+        <a href="/apps/flyclash/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="1391" data-name="tomoon" data-search="tomoon  tomoon mihomo linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/tomoon-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/tomoon/">ToMoon</a></h3>
+          <span class="card-version">v0.2.8</span>
+        </div>
+        
+        <p class="card-summary">Расширение прокси для Steam Deck Decky, обеспечивающее управление подписками, прокси-трафиком для игр с использованием FAKE-IP и веб-панели для браузера.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/tomoon/releases/">Версии</a>
+        <a href="/apps/tomoon/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="1224" data-name="pandora box" data-search="pandora box  pandora-box mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/pandora-box.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/pandora-box/">Pandora Box</a></h3>
+          <span class="card-version">v1.0.27</span>
+        </div>
+        
+        <p class="card-summary">Многоплатформенный клиент Mihomo для рабочего стола, поддерживает управление подписками, автоматическую группировку правил, различные протоколы и режим TUN.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.2k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/pandora-box/releases/">Версии</a>
+        <a href="/apps/pandora-box/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="1152" data-name="stelliberty" data-search="stelliberty  stelliberty mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/stelliberty.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/stelliberty/">Stelliberty</a></h3>
+          <span class="card-version">v2.0.42</span>
+        </div>
+        
+        <p class="card-summary">Стандартный клиент для рабочих станций, совместимый с Windows, Linux и macOS, поддерживает импорт подписок в формате Clash или Base64 и возможность включения системного прокси.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.2k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/stelliberty/releases/">Версии</a>
+        <a href="/apps/stelliberty/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="1071" data-name="onexray" data-search="onexray  onexray xray android ios windows macos linux xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/onexray-20261015-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/onexray/">OneXray</a></h3>
+          <span class="card-version">v26.12.3</span>
+        </div>
+        
+        <p class="card-summary">Многофункциональный клиент Xray-core для собственных узлов и подписок, поддерживает различные режимы конфигурации, маршрутизацию правил, импорт и резервное копирование.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 939 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/onexray/releases/">Версии</a>
+        <a href="/apps/onexray/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,windows,macos,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="1036" data-name="singcast" data-search="singcast ранее clash for flutter singcast sing-box android windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/singcast-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/singcast/">SingCast</a></h3>
+          <span class="card-version">v1.3.2</span>
+        </div>
+        <p class="card-alias">Ранее Clash for Flutter</p>
+        <p class="card-summary">Открытый мультиплатформенный клиент-прокси, разработанный на основе Clash для Flutter, использует модифицированное ядро sing-box и преобразует подписки Clash, sing-box и V2Ray в конфигурацию sing-box.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.0k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/singcast/releases/">Версии</a>
+        <a href="/apps/singcast/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="923" data-name="sing-box windows" data-search="sing-box windows  sing-box-windows sing-box windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/sing-box-windows-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/sing-box-windows/">Sing-Box Windows</a></h3>
+          <span class="card-version">v2.5.0</span>
+        </div>
+        
+        <p class="card-summary">Десктопное приложение sing-box на основе Tauri 2, поддерживает подключения различных форматов подписок, системные прокси, TUN, мониторинг состояния и управление ядром.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 923 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/sing-box-windows/releases/">Версии</a>
+        <a href="/apps/sing-box-windows/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="linux,windows,macos" data-cores="sing-box,mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="723" data-name="clashtui" data-search="clashtui  clashtui mihomo / sing-box linux windows macos sing-box mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clashtui-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clashtui/">ClashTui</a></h3>
+          <span class="card-version">v0.3.1</span>
+        </div>
+        
+        <p class="card-summary">Инструмент управления клиентскими агентами, позволяющий управлять Mihomo и sing-box, подписками, узлами, подключениями и службами systemd.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Linux</span><span class="pill">Windows</span><span class="pill">macOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 723 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clashtui/releases/">Версии</a>
+        <a href="/apps/clashtui/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="698" data-name="onebox" data-search="onebox  onebox sing-box windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/onebox-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/onebox/">OneBox</a></h3>
+          <span class="card-version">v1.4.43</span>
+        </div>
+        
+        <p class="card-summary">Платформенный клиент для рабочих станций на основе sing-box, с поддержкой импорта подписок, режима маршрутизации и функции запуска/остановки одним кликом, что упрощает сложную ручную настройку.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 698 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/onebox/releases/">Версии</a>
+        <a href="/apps/onebox/">Подробнее →</a>
+      </span>
+    </div>
+  </article></div></div></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

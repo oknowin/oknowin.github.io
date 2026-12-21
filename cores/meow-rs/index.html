@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>meow-rs — описание ядра и совместимые клиенты — Окно</title>
+  <meta name="description" content="meow-rs — совместимое с Mihomo ядро на Rust для клиентов серии meow. Разработчик — Max Lv. Ядро сохраняет модель правил, подписок и групп прокси Clash/Mihomo и добавляет диагностику цепочек dialer-proxy, постоянный журнал logbook, REST API и прозрачный перехват через TUN/TProxy. Согласно README, ядро работает только на клиенте (client-only) и не предоставляет серверных функций.">
+  
+  <link rel="canonical" href="https://okno.win/cores/meow-rs/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="meow-rs — описание ядра и совместимые клиенты — Окно">
+  <meta property="og:description" content="meow-rs — совместимое с Mihomo ядро на Rust для клиентов серии meow. Разработчик — Max Lv. Ядро сохраняет модель правил, подписок и групп прокси Clash/Mihomo и добавляет диагностику цепочек dialer-proxy, постоянный журнал logbook, REST API и прозрачный перехват через TUN/TProxy. Согласно README, ядро работает только на клиенте (client-only) и не предоставляет серверных функций.">
+  <meta property="og:url" content="https://okno.win/cores/meow-rs/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"meow-rs","description":"meow-rs — совместимое с Mihomo ядро на Rust для клиентов серии meow. Разработчик — Max Lv. Ядро сохраняет модель правил, подписок и групп прокси Clash/Mihomo и добавляет диагностику цепочек dialer-proxy, постоянный журнал logbook, REST API и прозрачный перехват через TUN/TProxy. Согласно README, ядро работает только на клиенте (client-only) и не предоставляет серверных функций.","inLanguage":"ru","url":"https://okno.win/cores/meow-rs/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Ядра","item":"https://okno.win/cores/"},{"@type":"ListItem","position":3,"name":"meow-rs","item":"https://okno.win/cores/meow-rs/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/cores/" aria-label="Ядра"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Ядра</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/" aria-current="page">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/cores/">Ядра</a><span aria-hidden="true">/</span><span>meow-rs</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>meow-rs</h1>
+        <p>meow-rs — совместимое с Mihomo ядро на Rust для клиентов серии meow. Разработчик — Max Lv. Ядро сохраняет модель правил, подписок и групп прокси Clash/Mihomo и добавляет диагностику цепочек dialer-proxy, постоянный журнал logbook, REST API и прозрачный перехват через TUN/TProxy. Согласно README, ядро работает только на клиенте (client-only) и не предоставляет серверных функций.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/meow-rs/meow-rs" rel="noopener noreferrer" target="_blank">Репозиторий на GitHub ↗</a></div>
+      </section>
+      <div class="prose"><h2>История развития</h2>
+<p>В хронологию включены только события, связанные с этим ядром и подтверждённые независимыми источниками. История релизов приведена ниже в разделе «Версии и частота выпусков».</p>
+<ol><li>21 февраля 2026 года Max Lv инициировал развитие ядра правил meow-rs на языке Rust для оптимизации маршрутизации на мобильных устройствах с низким энергопотреблением → Старший разработчик раннего ядра Shadowsocks Max Lv (madeye) официально выпустил чисто на Rust-реализованное высокопроизводительное ядро правил meow-rs. Это ядро полностью совместимо с системами конфигурации и правилами Mihomo (Clash Meta), благодаря нулевому использованию GC и высокой энергоэффективности, на уровне ядра преодолело жесткое ограничение по памяти, накладываемое iOS и HarmonyOS NEXT и их sandbox-архитектурой, для процессов расширения сети. <a href="https://github.com/meow-rs/meow-rs" rel="noopener noreferrer" target="_blank">Официальный репозиторий meow-rs</a></li></ol>
+<h2>Версии и цикл релизов</h2>
+<h3>Текущая стабильная версия</h3>
+<p><strong>v0.29.0</strong> · Официальный выпуск 2026-11-05</p>
+<p>Номер версии, дата и текст изменений определяются в соответствии с записью релиза; приложения, использующие этот ядро, могут продолжать работать с другими версиями.</p>
+<h2>Возможности ядра</h2>
+<p>Полный обзор способности проверки по официальным документам и выпускам; работа каждой системы описана ниже в разделе «Описание ядра».</p>
+<h3>Протоколы прокси</h3>
+<ul><li><a href="/protocols/shadowsocks/">Shadowsocks</a></li><li><a href="/protocols/trojan/">Trojan</a></li><li><a href="/protocols/hysteria-2/">Hysteria 2</a></li><li><a href="/protocols/vless/">VLESS</a></li><li><a href="/protocols/vmess/">VMess</a></li><li><a href="/protocols/http-connect/">HTTP</a></li><li><a href="/protocols/socks5/">SOCKS5</a></li><li><a href="/protocols/snell/">Snell</a></li><li><a href="/protocols/anytls/">AnyTLS</a></li><li>DIRECT / REJECT</li></ul>
+<h3>Правила и группы политик</h3>
+<ul><li>DOMAIN / IP-CIDR</li><li>GEOIP / GEOSITE</li><li>RULE-SET</li><li>Сопоставление по процессу и пути</li><li>Selector</li><li>URLTest</li><li>Fallback</li><li>LoadBalance</li><li>Relay</li></ul>
+<h3>DNS и прозрачное проксирование</h3>
+<ul><li>DNS snooping</li><li>Fake-IP</li><li>TUN / Wintun</li><li>Linux nftables</li><li>macOS pf</li><li>REST API</li></ul>
+<h3>Платформа</h3>
+<ul><li>Android</li><li>iOS</li><li>iPadOS</li><li>Apple TV</li></ul>
+<h2>Описание ядра</h2>
+<p>В данном разделе подробно объясняются реальные механизмы каждой из функций; краткое содержание — в разделе «Матрица функций ядра» выше.</p>
+<h3>Совместимо с правилами Mihomo, но не является сборкой Go Mihomo</h3>
+<p>meow-rs — реализация концепций YAML-правил, proxy-provider, rule-provider и групп стратегий Mihomo/Clash Meta на языке Rust; в README указаны свои протоколы, API и директории баз данных. Приложение может использовать часть подписок и правил, однако доступность полей остается под контролем версии meow-rs.</p>
+<h3>dialer-proxy решает вопрос доставки до узла</h3>
+<p>dialer-proxy позволяет узлу устанавливать свой upstream-соединение через другой прокси или группу политик. meow-rs будет повторно проверять соединение при прохождении проверки работоспособности, но при недоступности целевого узла, и будет фиксировать фактическое количество прыжков по маршруту; UDP передаётся по маршруту только тогда, когда входной прокси способен к пересылке, и не будет использоваться для поддержания соединения, чтобы обойти прокси и установить прямое соединение.</p>
+<h3>DNS, TUN и прозрачный перехват трафика</h3>
+<p>В рассматриваемой версии доступны DNS-сервер, анализ DNS-трафика (DNS snooping), настройки Fake-IP и прозрачное проксирование через TUN или системный брандмауэр. В Windows для TUN нужны Wintun и повышенные права. В Linux используется nftables, в macOS — pf. От выполнения этих условий зависит, попадёт ли системный трафик в механизм обработки правил.</p>
+<h3>Восстановление соединений и журналы потока в v0.29.0</h3>
+<p>v0.29.0 добавляет входящие TCP-подключения с keepalive и опциональным tcp-idle-timeout для освобождения «мёртвых» соединений без FIN/RST; также введена возможность сохранения журнала трафика по дате, хосту, приложению, политике и меткам интерфейса на 62 дня. tcp-idle-timeout по умолчанию отключён, функцию нельзя реализовать таким образом, чтобы она автоматически меняла поведение существующих соединений.</p>
+<h3>Граничный клиент и доставка</h3>
+<p>meow-rs README содержит список приложений meow для Android, iOS, iPadOS и Apple TV, и ясно указывает, что ядро — это клиент-ориентированное решение; сервер, панель управления и пакеты для распространения разрабатываются в отдельных проектах. Лицензия MIT распространяется только на данный репозиторий и не может использоваться для вывода лицензионных условий для downstream-приложений или встроенных других компонентов.</p>
+<h2>Обновления версий</h2>
+<p>Сведений о новых релизах пока нет.</p></div>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

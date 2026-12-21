@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прокси-клиенты для OpenWrt — Окно</title>
+  <meta name="description" content="Подборка из 15 прокси-клиентов для OpenWrt с поддержкой VLESS Reality, Xray, sing-box и mihomo.">
+  
+  <link rel="canonical" href="https://okno.win/platform/openwrt/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Прокси-клиенты для OpenWrt — Окно">
+  <meta property="og:description" content="Подборка из 15 прокси-клиентов для OpenWrt с поддержкой VLESS Reality, Xray, sing-box и mihomo.">
+  <meta property="og:url" content="https://okno.win/platform/openwrt/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Клиенты","item":"https://okno.win/apps/"},{"@type":"ListItem","position":3,"name":"OpenWrt","item":"https://okno.win/platform/openwrt/"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/" aria-current="page">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+      <div class="mobile-filter-bar" data-mobile-filter-bar aria-label="Фильтры каталога"><div class="mobile-filter-dropdown-wrap">
+        <button type="button" class="mobile-filter-pill active" aria-expanded="false" aria-haspopup="true" data-filter-dropdown-btn>
+          <span class="mobile-filter-pill-label">OpenWrt</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mobile-filter-arrow" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mobile-filter-dropdown-menu" hidden data-filter-dropdown-menu>
+          <a href="/apps/"><span>Все платформы</span></a><a href="/platform/android/"><span>Android</span></a><a href="/platform/ios/"><span>iOS</span></a><a href="/platform/windows/"><span>Windows</span></a><a href="/platform/macos/"><span>macOS</span></a><a href="/platform/linux/"><span>Linux</span></a><a href="/platform/openwrt/" class="active" aria-current="page"><span>OpenWrt</span></a><a href="/platform/asuswrt-merlin/"><span>AsusWRT-Merlin</span></a><a href="/platform/tvos/"><span>tvOS</span></a><a href="/routers/"><span>Роутеры</span></a><a href="/devices/steam-deck/"><span>Steam Deck</span></a>
+        </div>
+      </div><div class="mobile-filter-dropdown-wrap">
+        <button type="button" class="mobile-filter-pill" aria-expanded="false" aria-haspopup="true" data-filter-dropdown-btn>
+          <span class="mobile-filter-pill-label">Ядро</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mobile-filter-arrow" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mobile-filter-dropdown-menu" hidden data-filter-dropdown-menu>
+          <a href="/apps/" class="active" aria-current="page"><span>Все ядра</span></a><a href="/core/xray/"><span>Xray</span></a><a href="/core/sing-box/"><span>sing-box</span></a><a href="/core/mihomo/"><span>mihomo</span></a><a href="/core/v2ray/"><span>V2Ray</span></a><a href="/core/clash-rs/"><span>clash-rs</span></a><a href="/core/native/"><span>Своё ядро</span></a><a href="/core/shoes/"><span>shoes</span></a><a href="/core/concord/"><span>Concord</span></a><a href="/core/meow-rs/"><span>meow-rs</span></a>
+        </div>
+      </div><div class="mobile-filter-dropdown-wrap">
+        <button type="button" class="mobile-filter-pill" aria-expanded="false" aria-haspopup="true" data-filter-dropdown-btn>
+          <span class="mobile-filter-pill-label">Код</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mobile-filter-arrow" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mobile-filter-dropdown-menu align-right" hidden data-filter-dropdown-menu>
+          <a href="/apps/" class="active" aria-current="page"><span>Любой код</span></a><a href="/open-source/"><span>Открытый код</span></a><a href="/closed-source/"><span>Закрытый код</span></a>
+        </div>
+      </div><div class="mobile-filter-dropdown-wrap">
+        <button type="button" class="mobile-filter-pill" aria-expanded="false" aria-haspopup="true" data-filter-dropdown-btn>
+          <span class="mobile-filter-pill-label">Цена</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mobile-filter-arrow" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mobile-filter-dropdown-menu align-right" hidden data-filter-dropdown-menu>
+          <a href="/apps/" class="active" aria-current="page"><span>Любая цена</span></a><a href="/free/"><span>Бесплатные</span></a>
+        </div>
+      </div></div><div class="catalog-shell"><aside class="catalog-sidebar" aria-label="Разделы и платформы">
+      <div class="sidebar-group">
+        <h2 class="sidebar-title">Каталог</h2>
+        <ul class="sidebar-list"><li><a class="sidebar-link" href="/apps/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Все клиенты</span></span><span class="sidebar-count">85</span></a></li><li><a class="sidebar-link" href="/open-source/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Открытый код</span></span><span class="sidebar-count">66</span></a></li><li><a class="sidebar-link" href="/free/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span>Бесплатные</span></span><span class="sidebar-count">77</span></a></li><li><a class="sidebar-link" href="/closed-source/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Закрытый код</span></span><span class="sidebar-count">17</span></a></li><li><a class="sidebar-link" href="/servers/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg><span>Серверы и панели</span></span><span class="sidebar-count">33</span></a></li><li><a class="sidebar-link" href="/subscription-tools/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Подписки</span></span><span class="sidebar-count">5</span></a></li><li><a class="sidebar-link" href="/protocols/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Протоколы</span></span><span class="sidebar-count">29</span></a></li><li><a class="sidebar-link" href="/cores/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg><span>Ядра</span></span><span class="sidebar-count">17</span></a></li></ul>
+      </div>
+      <div class="sidebar-group">
+        <h2 class="sidebar-title">Платформы</h2>
+        <ul class="sidebar-list"><li><a class="sidebar-link" href="/platform/android/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>Android</span></span><span class="sidebar-count">31</span></a></li><li><a class="sidebar-link" href="/platform/ios/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>iOS</span></span><span class="sidebar-count">21</span></a></li><li><a class="sidebar-link" href="/platform/windows/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Windows</span></span><span class="sidebar-count">40</span></a></li><li><a class="sidebar-link" href="/platform/macos/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>macOS</span></span><span class="sidebar-count">43</span></a></li><li><a class="sidebar-link" href="/platform/linux/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>Linux</span></span><span class="sidebar-count">37</span></a></li><li><a class="sidebar-link" href="/platform/openwrt/" aria-current="page"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6.01 17H6"/><path d="M10.01 17H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg><span>OpenWrt</span></span><span class="sidebar-count">15</span></a></li><li><a class="sidebar-link" href="/platform/asuswrt-merlin/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6.01 17H6"/><path d="M10.01 17H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg><span>AsusWRT-Merlin</span></span><span class="sidebar-count">1</span></a></li><li><a class="sidebar-link" href="/platform/tvos/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg><span>tvOS</span></span><span class="sidebar-count">8</span></a></li><li><a class="sidebar-link" href="/routers/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6.01 17H6"/><path d="M10.01 17H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg><span>Роутеры</span></span></a></li><li><a class="sidebar-link" href="/devices/steam-deck/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg><span>Steam Deck</span></span></a></li></ul>
+      </div>
+    </aside><div class="catalog-main">
+      <div class="page-intro">
+        <h1>Клиенты для OpenWrt</h1>
+        <p>Найдено приложений: 15.</p>
+      </div>
+      <div class="card-grid"><article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux,openwrt,tvos" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="15" data-pop="41540" data-name="sing-box" data-search="sing-box официальное ядро и клиент sing-box sing-box android ios windows macos linux openwrt tvos sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/sing-box-20261219-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/sing-box/">sing-box</a></h3>
+          <span class="card-version">v1.14.10</span>
+        </div>
+        <p class="card-alias">Официальное ядро и клиент</p>
+        <p class="card-summary">Официальная прокси-платформа sing-box с графическими клиентами. Поддерживает входящие и исходящие подключения по разным протоколам, DNS и маршрутизацию по правилам. В OpenWrt ядро устанавливается как пакет и работает в виде службы.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+3</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 41.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/sing-box/releases/">Версии</a>
+        <a href="/apps/sing-box/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="28613" data-name="openclash" data-search="openclash  openclash mihomo openwrt mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/openclash-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/openclash/">OpenClash</a></h3>
+          <span class="card-version">v0.48.002</span>
+        </div>
+        
+        <p class="card-summary">Клиент для маршрутизации Clash / Mihomo, разработанный специально для роутеров на базе OpenWrt, с панелью управления на основе LuCI, поддерживает управление подписками, перезапись конфигурационных файлов, прозрачный перехват трафика и маршрутизацию по правилам.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 28.6k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/openclash/releases/">Версии</a>
+        <a href="/apps/openclash/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux,openwrt" data-cores="xray,v2ray" data-license="open-source" data-free="free" data-rank="9999" data-pop="15985" data-name="v2raya" data-search="v2raya  v2raya v2ray / xray windows macos linux openwrt xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/v2raya-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/v2raya/">v2rayA</a></h3>
+          <span class="card-version">v2.5.18</span>
+        </div>
+        
+        <p class="card-summary">Веб-интерфейсный клиент для управления V2Ray / Xray, поддерживает прозрачный перехват трафика на Linux и OpenWrt, а также системный прозрачный режим на Windows и macOS.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill pill-blue">V2Ray</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 16.0k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/v2raya/releases/">Версии</a>
+        <a href="/apps/v2raya/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="linux,openwrt" data-cores="sing-box,mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="13759" data-name="shellcrash" data-search="shellcrash  shellcrash mihomo / sing-box linux openwrt sing-box mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/shellcrash-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/shellcrash/">ShellCrash</a></h3>
+          <span class="card-version">1.9.4</span>
+        </div>
+        
+        <p class="card-summary">Инструмент управления прокси-сервером на основе скриптов Shell для Linux/роутеров, поддерживающий ядра Mihomo и sing-box, а также прозрачный перехват трафика.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Linux</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 13.8k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/shellcrash/releases/">Версии</a>
+        <a href="/apps/shellcrash/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="12139" data-name="immortalwrt" data-search="immortalwrt  immortalwrt  openwrt">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/immortalwrt-20261215-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/immortalwrt/">ImmortalWrt</a></h3>
+          <span class="card-version">25.12.2</span>
+        </div>
+        
+        <p class="card-summary">Прошивка для роутеров с открытым исходным кодом на базе OpenWrt. Поддерживает дополнительные модели устройств и пакеты. Настройки по умолчанию и локализация адаптированы для пользователей материкового Китая.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 12.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/immortalwrt/releases/">Версии</a>
+        <a href="/apps/immortalwrt/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="10093" data-name="passwall" data-search="passwall  passwall xray / sing-box openwrt sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/passwall-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/passwall/">PassWall</a></h3>
+          <span class="card-version">26.12.13-1</span>
+        </div>
+        
+        <p class="card-summary">Модуль управления прокси для LuCI OpenWrt, поддерживающий ядра Xray и sing-box, обеспечивает функции подписок, маршрутизации по правилам, прозрачного перехвата трафика и настройки DNS.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 10.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/passwall/releases/">Версии</a>
+        <a href="/apps/passwall/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="5612" data-name="nikki" data-search="nikki  nikki mihomo openwrt mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nikki-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nikki/">Nikki</a></h3>
+          <span class="card-version">v1.27.0</span>
+        </div>
+        
+        <p class="card-summary">Пакет прозрачного прокси-программного обеспечения на основе Mihomo для OpenWrt с интерфейсом управления LuCI, использующим firewall4 и nftables, поддерживает настройку и маршрутизацию правил.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 5.6k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/nikki/releases/">Версии</a>
+        <a href="/apps/nikki/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box,xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="3892" data-name="passwall2" data-search="passwall2 passwall 2 passwall2 xray / sing-box openwrt sing-box xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/passwall2-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/passwall2/">PassWall2</a></h3>
+          <span class="card-version">26.12.1-1</span>
+        </div>
+        <p class="card-alias">PassWall 2</p>
+        <p class="card-summary">Модуль управления прокси на основе OpenWrt LuCI, независимый от PassWall, поддерживает ядра Xray и sing-box, обеспечивает управление подписками, маршрутизацию по правилам, прозрачный перехват трафика и контроль доступа по устройствам.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">Xray</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 3.9k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/passwall2/releases/">Версии</a>
+        <a href="/apps/passwall2/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box" data-license="closed-source" data-free="free" data-rank="9999" data-pop="3111" data-name="open-box" data-search="open-box  open-box sing-box openwrt sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/open-box.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/open-box/">Open-Box</a></h3>
+          <span class="card-version">v0.1.520</span>
+        </div>
+        
+        <p class="card-summary">Инструмент управления sing-box для OpenWrt, предоставляющий независимую веб-панель, пошаговую настройку, управление подписками, настройку DNS и маршрутизации по правилам, а также поддержку состояния через LuCI и возможность восстановления прямого подключения.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 3.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/open-box/releases/">Версии</a>
+        <a href="/apps/open-box/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux,android,openwrt" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="2669" data-name="aether" data-search="aether cloudflare warp / masque aether aether / warp windows macos linux android openwrt">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/aether-20261025-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/aether/">Aether</a></h3>
+          <span class="card-version">v2.5.0</span>
+        </div>
+        <p class="card-alias">Cloudflare WARP / MASQUE</p>
+        <p class="card-summary">Командный клиент WARP на основе Rust, поддерживающий MASQUE, WireGuard, автоматическое обнаружение конечных точек и вложенные туннели, предоставляет локальный прокси SOCKS5.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span><span class="pill">Android</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/aether/releases/">Версии</a>
+        <a href="/apps/aether/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="linux,openwrt" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="2031" data-name="daed" data-search="daed  daed dae linux openwrt">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/daed-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/daed/">daed</a></h3>
+          <span class="card-version">v2.1.1</span>
+        </div>
+        
+        <p class="card-summary">Web-панель управления dae, позволяющая управлять настройками и состоянием работы; прозрачный прокси-перехват обеспечивается dae, поддерживается установка на Linux и OpenWrt.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">Linux</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.0k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/daed/releases/">Версии</a>
+        <a href="/apps/daed/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="1133" data-name="homeproxy" data-search="homeproxy  homeproxy sing-box openwrt sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/homeproxy-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/homeproxy/">HomeProxy</a></h3>
+          
+        </div>
+        
+        <p class="card-summary">Модуль управления на основе панели управления sing-box, разработанный ImmortalWrt, обеспечивает настройку узлов, маршрутизацию трафика, управление DNS и прозрачный перехват трафика.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/homeproxy/releases/">Версии</a>
+        <a href="/apps/homeproxy/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="860" data-name="momo" data-search="momo openwrt-momo momo sing-box openwrt sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/momo-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/momo/">Momo</a></h3>
+          <span class="card-version">v1.2.2</span>
+        </div>
+        <p class="card-alias">OpenWrt-momo</p>
+        <p class="card-summary">Пакет прозрачного прокси-программного обеспечения на основе sing-box и интерфейс управления LuCI для OpenWrt, поддерживает режимы Redirect, TPROXY и TUN, IPv4/IPv6, контроль доступа, редактирование конфигурации и планирование перезапуска.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 860 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/momo/releases/">Версии</a>
+        <a href="/apps/momo/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box,mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="193" data-name="nekobox for openwrt" data-search="nekobox for openwrt  nekobox-for-openwrt mihomo / sing-box openwrt sing-box mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nekobox-for-openwrt-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nekobox-for-openwrt/">NekoBox for OpenWrt</a></h3>
+          <span class="card-version">2.0.9</span>
+        </div>
+        
+        <p class="card-summary">Модуль управления прокси на основе PHP и Shell для OpenWrt, позволяющий настраивать Mihomo и sing-box, а также предоставляющий функции управления подписками и правилами.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 193 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/nekobox-for-openwrt/releases/">Версии</a>
+        <a href="/apps/nekobox-for-openwrt/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="11" data-name="luci-app-sing" data-search="luci-app-sing  luci-app-sing sing-box openwrt sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/luci-app-sing-20260928-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/luci-app-sing/">luci-app-sing</a></h3>
+          <span class="card-version">1.2-3</span>
+        </div>
+        
+        <p class="card-summary">Лёгкий плагин для панели управления sing-box OpenWrt, обеспечивающий редактирование, проверку, загрузку и скачивание конфигурации в формате JSON, обновление ядра и управление сервисами.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 11 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/luci-app-sing/releases/">Версии</a>
+        <a href="/apps/luci-app-sing/">Подробнее →</a>
+      </span>
+    </div>
+  </article></div></div></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прокси-клиенты для iOS — Окно</title>
+  <meta name="description" content="Подборка из 21 прокси-клиентов для iOS с поддержкой VLESS Reality, Xray, sing-box и mihomo.">
+  
+  <link rel="canonical" href="https://okno.win/platform/ios/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Прокси-клиенты для iOS — Окно">
+  <meta property="og:description" content="Подборка из 21 прокси-клиентов для iOS с поддержкой VLESS Reality, Xray, sing-box и mihomo.">
+  <meta property="og:url" content="https://okno.win/platform/ios/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Клиенты","item":"https://okno.win/apps/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://okno.win/platform/ios/"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/" aria-current="page">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+      <div class="mobile-filter-bar" data-mobile-filter-bar aria-label="Фильтры каталога"><div class="mobile-filter-dropdown-wrap">
+        <button type="button" class="mobile-filter-pill active" aria-expanded="false" aria-haspopup="true" data-filter-dropdown-btn>
+          <span class="mobile-filter-pill-label">iOS</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mobile-filter-arrow" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mobile-filter-dropdown-menu" hidden data-filter-dropdown-menu>
+          <a href="/apps/"><span>Все платформы</span></a><a href="/platform/android/"><span>Android</span></a><a href="/platform/ios/" class="active" aria-current="page"><span>iOS</span></a><a href="/platform/windows/"><span>Windows</span></a><a href="/platform/macos/"><span>macOS</span></a><a href="/platform/linux/"><span>Linux</span></a><a href="/platform/openwrt/"><span>OpenWrt</span></a><a href="/platform/asuswrt-merlin/"><span>AsusWRT-Merlin</span></a><a href="/platform/tvos/"><span>tvOS</span></a><a href="/routers/"><span>Роутеры</span></a><a href="/devices/steam-deck/"><span>Steam Deck</span></a>
+        </div>
+      </div><div class="mobile-filter-dropdown-wrap">
+        <button type="button" class="mobile-filter-pill" aria-expanded="false" aria-haspopup="true" data-filter-dropdown-btn>
+          <span class="mobile-filter-pill-label">Ядро</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mobile-filter-arrow" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mobile-filter-dropdown-menu" hidden data-filter-dropdown-menu>
+          <a href="/apps/" class="active" aria-current="page"><span>Все ядра</span></a><a href="/core/xray/"><span>Xray</span></a><a href="/core/sing-box/"><span>sing-box</span></a><a href="/core/mihomo/"><span>mihomo</span></a><a href="/core/v2ray/"><span>V2Ray</span></a><a href="/core/clash-rs/"><span>clash-rs</span></a><a href="/core/native/"><span>Своё ядро</span></a><a href="/core/shoes/"><span>shoes</span></a><a href="/core/concord/"><span>Concord</span></a><a href="/core/meow-rs/"><span>meow-rs</span></a>
+        </div>
+      </div><div class="mobile-filter-dropdown-wrap">
+        <button type="button" class="mobile-filter-pill" aria-expanded="false" aria-haspopup="true" data-filter-dropdown-btn>
+          <span class="mobile-filter-pill-label">Код</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mobile-filter-arrow" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mobile-filter-dropdown-menu align-right" hidden data-filter-dropdown-menu>
+          <a href="/apps/" class="active" aria-current="page"><span>Любой код</span></a><a href="/open-source/"><span>Открытый код</span></a><a href="/closed-source/"><span>Закрытый код</span></a>
+        </div>
+      </div><div class="mobile-filter-dropdown-wrap">
+        <button type="button" class="mobile-filter-pill" aria-expanded="false" aria-haspopup="true" data-filter-dropdown-btn>
+          <span class="mobile-filter-pill-label">Цена</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mobile-filter-arrow" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mobile-filter-dropdown-menu align-right" hidden data-filter-dropdown-menu>
+          <a href="/apps/" class="active" aria-current="page"><span>Любая цена</span></a><a href="/free/"><span>Бесплатные</span></a>
+        </div>
+      </div></div><div class="catalog-shell"><aside class="catalog-sidebar" aria-label="Разделы и платформы">
+      <div class="sidebar-group">
+        <h2 class="sidebar-title">Каталог</h2>
+        <ul class="sidebar-list"><li><a class="sidebar-link" href="/apps/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Все клиенты</span></span><span class="sidebar-count">85</span></a></li><li><a class="sidebar-link" href="/open-source/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Открытый код</span></span><span class="sidebar-count">66</span></a></li><li><a class="sidebar-link" href="/free/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span>Бесплатные</span></span><span class="sidebar-count">77</span></a></li><li><a class="sidebar-link" href="/closed-source/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Закрытый код</span></span><span class="sidebar-count">17</span></a></li><li><a class="sidebar-link" href="/servers/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg><span>Серверы и панели</span></span><span class="sidebar-count">33</span></a></li><li><a class="sidebar-link" href="/subscription-tools/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Подписки</span></span><span class="sidebar-count">5</span></a></li><li><a class="sidebar-link" href="/protocols/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Протоколы</span></span><span class="sidebar-count">29</span></a></li><li><a class="sidebar-link" href="/cores/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg><span>Ядра</span></span><span class="sidebar-count">17</span></a></li></ul>
+      </div>
+      <div class="sidebar-group">
+        <h2 class="sidebar-title">Платформы</h2>
+        <ul class="sidebar-list"><li><a class="sidebar-link" href="/platform/android/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>Android</span></span><span class="sidebar-count">31</span></a></li><li><a class="sidebar-link" href="/platform/ios/" aria-current="page"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>iOS</span></span><span class="sidebar-count">21</span></a></li><li><a class="sidebar-link" href="/platform/windows/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Windows</span></span><span class="sidebar-count">40</span></a></li><li><a class="sidebar-link" href="/platform/macos/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>macOS</span></span><span class="sidebar-count">43</span></a></li><li><a class="sidebar-link" href="/platform/linux/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>Linux</span></span><span class="sidebar-count">37</span></a></li><li><a class="sidebar-link" href="/platform/openwrt/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6.01 17H6"/><path d="M10.01 17H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg><span>OpenWrt</span></span><span class="sidebar-count">15</span></a></li><li><a class="sidebar-link" href="/platform/asuswrt-merlin/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6.01 17H6"/><path d="M10.01 17H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg><span>AsusWRT-Merlin</span></span><span class="sidebar-count">1</span></a></li><li><a class="sidebar-link" href="/platform/tvos/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg><span>tvOS</span></span><span class="sidebar-count">8</span></a></li><li><a class="sidebar-link" href="/routers/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6.01 17H6"/><path d="M10.01 17H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg><span>Роутеры</span></span></a></li><li><a class="sidebar-link" href="/devices/steam-deck/"><span class="sidebar-link-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg><span>Steam Deck</span></span></a></li></ul>
+      </div>
+    </aside><div class="catalog-main">
+      <div class="page-intro">
+        <h1>Клиенты для iOS</h1>
+        <p>Найдено приложений: 21.</p>
+      </div>
+      <div class="card-grid"><article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="xray" data-license="closed-source" data-free="free" data-rank="0" data-pop="49954" data-name="happ proxy" data-search="happ proxy  happ-proxy xray android ios windows macos linux xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/happ-proxy-20261214-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/happ-proxy/">Happ Proxy</a></h3>
+          <span class="card-version">4.8.17</span>
+        </div>
+        
+        <p class="card-summary">Кроссплатформенный клиент на базе Xray-core для управления узлами. Поддерживает разные протоколы, подписки и гибкую маршрутизацию по правилам.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/happ-proxy/releases/">Версии</a>
+        <a href="/apps/happ-proxy/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="sing-box" data-license="restricted" data-free="free" data-rank="1" data-pop="37354" data-name="hiddify" data-search="hiddify hiddify next hiddify sing-box android ios windows macos linux sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/hiddify-20260916-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/hiddify/">Hiddify</a></h3>
+          <span class="card-version">v5.9.15</span>
+        </div>
+        <p class="card-alias">Hiddify Next</p>
+        <p class="card-summary">Кроссплатформенный клиент на базе sing-box с удалённой конфигурацией, автоматическим выбором узла, режимом TUN и автообновлением подписок. Код приложения и ядра опубликован. Лицензия ограничивает коммерческое использование и содержит другие условия.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-amber">Огр. лицензия</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 35.3k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/hiddify/releases/">Версии</a>
+        <a href="/apps/hiddify/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios" data-cores="native" data-license="closed-source" data-free="free" data-rank="9" data-pop="4318" data-name="streisand" data-search="streisand  streisand собственная разработка ios native">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/streisand-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/streisand/">Streisand</a></h3>
+          <span class="card-version">1.7.1</span>
+        </div>
+        
+        <p class="card-summary">Прокси-клиент для iOS с поддержкой современных протоколов, настройки DNS, импорта подписок и маршрутизации по правилам.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Своё ядро</span><span class="pill">iOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.2k</span>
+      <span class="card-links">
+        <a href="/apps/streisand/releases/">Версии</a>
+        <a href="/apps/streisand/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux,tvos" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="10" data-pop="18159" data-name="karing" data-search="karing  karing sing-box android ios windows macos linux tvos sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/karing-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/karing/">Karing</a></h3>
+          <span class="card-version">v1.2.28.3100</span>
+        </div>
+        
+        <p class="card-summary">Графический клиент на Flutter с ядром sing-box. Импортирует подписки Clash, V2Ray и sing-box. Можно выбрать готовые маршруты или настроить свои.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+2</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 16.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/karing/releases/">Версии</a>
+        <a href="/apps/karing/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios,macos,tvos" data-cores="native" data-license="closed-source" data-free="paid" data-rank="12" data-pop="25028" data-name="shadowrocket" data-search="shadowrocket «маленькая ракета» shadowrocket собственная разработка ios macos tvos native">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/shadowrocket-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/shadowrocket/">Shadowrocket</a></h3>
+          <span class="card-version">2.2.93</span>
+        </div>
+        <p class="card-alias">«Маленькая ракета»</p>
+        <p class="card-summary">Прокси для iPhone, iPad и Mac с Apple Silicon. Направляет трафик по правилам для доменов, IP-адресов и GeoIP и ведёт журнал запросов HTTP, HTTPS и DNS.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-amber">от US$2.99</span><span class="pill pill-blue">Своё ядро</span><span class="pill">iOS</span><span class="pill">macOS</span><span class="pill">tvOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 12.5k</span>
+      <span class="card-links">
+        <a href="/apps/shadowrocket/releases/">Версии</a>
+        <a href="/apps/shadowrocket/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios,macos" data-cores="native" data-license="closed-source" data-free="free" data-rank="13" data-pop="198876" data-name="v2box" data-search="v2box  v2box собственная разработка ios macos native">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/v2box-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/v2box/">V2Box</a></h3>
+          <span class="card-version">10.2.1</span>
+        </div>
+        
+        <p class="card-summary">Прокси-клиент для iOS и Mac с Apple Silicon. Поддерживает VLESS, VMess, Trojan, Shadowsocks, SSH, Hysteria2 и WireGuard. Позволяет настраивать DNS и маршрутизацию по правилам.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Своё ядро</span><span class="pill">iOS</span><span class="pill">macOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 99.4k</span>
+      <span class="card-links">
+        <a href="/apps/v2box/releases/">Версии</a>
+        <a href="/apps/v2box/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="" data-license="open-source" data-free="free" data-rank="14" data-pop="12346" data-name="outline" data-search="outline outline app outline outline sdk / shadowsocks android ios windows macos linux">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/outline-20261031-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/outline/">Outline</a></h3>
+          
+        </div>
+        <p class="card-alias">Outline App</p>
+        <p class="card-summary">Официальный клиент Outline с открытым исходным кодом для Android, iOS, Windows, macOS и Linux. Для подключения к серверу Outline нужен собственный ключ доступа.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 9.3k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/outline/releases/">Версии</a>
+        <a href="/apps/outline/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux,openwrt,tvos" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="15" data-pop="41540" data-name="sing-box" data-search="sing-box официальное ядро и клиент sing-box sing-box android ios windows macos linux openwrt tvos sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/sing-box-20261219-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/sing-box/">sing-box</a></h3>
+          <span class="card-version">v1.14.10</span>
+        </div>
+        <p class="card-alias">Официальное ядро и клиент</p>
+        <p class="card-summary">Официальная прокси-платформа sing-box с графическими клиентами. Поддерживает входящие и исходящие подключения по разным протоколам, DNS и маршрутизацию по правилам. В OpenWrt ядро устанавливается как пакет и работает в виде службы.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+3</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 41.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/sing-box/releases/">Версии</a>
+        <a href="/apps/sing-box/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="45861" data-name="geph" data-search="geph miwutong geph geph5 android ios windows macos linux">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/geph-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/geph/">Geph</a></h3>
+          
+        </div>
+        <p class="card-alias">Miwutong</p>
+        <p class="card-summary">Кроссплатформенный клиент, работающий через сеть Geph, обеспечивает локальные прокси-сервисы HTTP/SOCKS и режим VPN для системы.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 513 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/geph/releases/">Версии</a>
+        <a href="/apps/geph/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="20509" data-name="lantern" data-search="lantern  lantern lantern android ios windows macos linux">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/lantern-20261211-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/lantern/">Lantern</a></h3>
+          <span class="card-version">v11.0.1</span>
+        </div>
+        
+        <p class="card-summary">Lantern предоставляет доступ к сети на разных платформах. Бесплатным тарифом можно пользоваться сразу. Подписка Pro снимает лимит трафика, поддерживает несколько устройств и даёт дополнительные возможности.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 17.3k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/lantern/releases/">Версии</a>
+        <a href="/apps/lantern/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios,android,windows" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="17658" data-name="psiphon" data-search="psiphon  psiphon psiphon tunnel core ios android windows">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/psiphon-20261211-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/psiphon/">Psiphon</a></h3>
+          <span class="card-version">2.5.18</span>
+        </div>
+        
+        <p class="card-summary">Клиент подключается к сети Psiphon. На официальном сайте доступны ссылки для Android и устройств Apple, а также загрузка версии Windows Legacy.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">iOS</span><span class="pill">Android</span><span class="pill">Windows</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 8.8k</span>
+      <span class="card-links">
+        <a href="/apps/psiphon/releases/">Версии</a>
+        <a href="/apps/psiphon/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios" data-cores="native" data-license="closed-source" data-free="free" data-rank="9999" data-pop="13002" data-name="potatso" data-search="potatso  potatso собственная разработка ios native">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/potatso-20261108-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/potatso/">Potatso</a></h3>
+          <span class="card-version">3.6.0</span>
+        </div>
+        
+        <p class="card-summary">Инструмент для работы с сетевыми прокси-сервисами на iOS, поддерживающий добавление прокси-сервисов Shadowsocks, ShadowsocksR, SOCKS и HTTP(S), а также предоставляет возможность настройки DNS и умной маршрутизации.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Своё ядро</span><span class="pill">iOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 6.5k</span>
+      <span class="card-links">
+        <a href="/apps/potatso/releases/">Версии</a>
+        <a href="/apps/potatso/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="12294" data-name="clash mi" data-search="clash mi  clash-mi mihomo android ios windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clash-mi-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clash-mi/">Clash Mi</a></h3>
+          <span class="card-version">v1.0.34.2003</span>
+        </div>
+        
+        <p class="card-summary">Графический клиент для нескольких платформ на основе Flutter и Mihomo, поддерживает конфигурацию на языке YAML, импорт подписок и встроенный Zashboard.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 11.3k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clash-mi/releases/">Версии</a>
+        <a href="/apps/clash-mi/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios,macos,tvos" data-cores="native" data-license="closed-source" data-free="paid" data-rank="9999" data-pop="3342" data-name="quantumult x" data-search="quantumult x quan x quantumult-x собственная разработка ios macos tvos native">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/quantumult-x-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/quantumult-x/">Quantumult X</a></h3>
+          <span class="card-version">1.9.1</span>
+        </div>
+        <p class="card-alias">Quan X</p>
+        <p class="card-summary">Средство для работы с сетью, совместимое с iOS и устройствами Mac, поддерживает запись трафика, MITM, переопределение запросов, маршрутизацию и настройку DNS.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-amber">от US$9.99</span><span class="pill pill-blue">Своё ядро</span><span class="pill">iOS</span><span class="pill">macOS</span><span class="pill">tvOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.7k</span>
+      <span class="card-links">
+        <a href="/apps/quantumult-x/releases/">Версии</a>
+        <a href="/apps/quantumult-x/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios,tvos" data-cores="" data-license="open-source" data-free="free" data-rank="9999" data-pop="2700" data-name="anywhere" data-search="anywhere  anywhere нативная реализация на swift и c ios tvos">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/anywhere-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/anywhere/">Anywhere</a></h3>
+          <span class="card-version">3.0</span>
+        </div>
+        
+        <p class="card-summary">Оригинальная реализация на Swift/C клиент для платформы Apple, включающий собственный стек протоколов, маршрутизацию правил, фейковый IP DNS и возможности наблюдения за данными, поддерживает протоколы Nowhere, Sudoku и другие.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill">iOS</span><span class="pill">tvOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.6k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/anywhere/releases/">Версии</a>
+        <a href="/apps/anywhere/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios,tvos" data-cores="native" data-license="closed-source" data-free="paid" data-rank="9999" data-pop="2586" data-name="stash" data-search="stash  stash собственная разработка ios tvos native">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/stash-20261116-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/stash/">Stash</a></h3>
+          <span class="card-version">5.1.0</span>
+        </div>
+        
+        <p class="card-summary">Инструменты для правиловой прокси-автоматизации и отладки сети, совместимые с устройствами iPhone, iPad и Apple TV, поддерживают конфигурацию Clash в формате YAML, маршрутизацию трафика, отслеживание HTTP-пакетов, переопределение и выполнение скриптов.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-amber">от US$5.99</span><span class="pill pill-blue">Своё ядро</span><span class="pill">iOS</span><span class="pill">tvOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.3k</span>
+      <span class="card-links">
+        <a href="/apps/stash/releases/">Версии</a>
+        <a href="/apps/stash/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios,macos,tvos" data-cores="native" data-license="closed-source" data-free="paid" data-rank="9999" data-pop="2104" data-name="surge" data-search="surge  surge собственная разработка ios macos tvos native">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/surge-20261119-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/surge/">Surge</a></h3>
+          <span class="card-version">6.1.0</span>
+        </div>
+        
+        <p class="card-summary">Специализированный сетевой инструмент для профессиональных пользователей платформы Apple, объединяющий прозрачный перехват трафика, маршрутизацию правил, изменение запросов, анализ пакетов и расширение скриптами.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-amber">От 49,99 долл. США · Скачать бесплатно</span><span class="pill pill-blue">Своё ядро</span><span class="pill">iOS</span><span class="pill">macOS</span><span class="pill">tvOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.1k</span>
+      <span class="card-links">
+        <a href="/apps/surge/releases/">Версии</a>
+        <a href="/apps/surge/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios,macos,tvos" data-cores="native" data-license="closed-source" data-free="paid" data-rank="9999" data-pop="1074" data-name="loon" data-search="loon  loon собственная разработка ios macos tvos native">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/loon-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/loon/">Loon</a></h3>
+          <span class="card-version">3.5.4</span>
+        </div>
+        
+        <p class="card-summary">Инструмент для отладки сети и прокси для iOS, поддерживающий узлы с несколькими протоколами, детальную маршрутизацию, запись трафика, MITM, скрипты и настройку DNS.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-amber">от US$7.99</span><span class="pill pill-blue">Своё ядро</span><span class="pill">iOS</span><span class="pill">macOS</span><span class="pill">tvOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 537</span>
+      <span class="card-links">
+        <a href="/apps/loon/releases/">Версии</a>
+        <a href="/apps/loon/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="1071" data-name="onexray" data-search="onexray  onexray xray android ios windows macos linux xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/onexray-20261015-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/onexray/">OneXray</a></h3>
+          <span class="card-version">v26.12.3</span>
+        </div>
+        
+        <p class="card-summary">Многофункциональный клиент Xray-core для собственных узлов и подписок, поддерживает различные режимы конфигурации, маршрутизацию правил, импорт и резервное копирование.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Xray</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 939 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/onexray/releases/">Версии</a>
+        <a href="/apps/onexray/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios,macos" data-cores="sing-box" data-license="open-source" data-free="free" data-rank="9999" data-pop="54" data-name="sing-box for apple" data-search="sing-box for apple  sing-box-for-apple sing-box ios macos sing-box">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/sing-box-for-apple-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/sing-box-for-apple/">Sing-box for Apple</a></h3>
+          <span class="card-version">2.1.3</span>
+        </div>
+        
+        <p class="card-summary">Ветвь сообщества для платформы Apple, основанная на Sing-box VT, включает правила GeoX, функции MitM и маршрутизации; версия для iOS требует TrollStore.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill">iOS</span><span class="pill">macOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 54 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/sing-box-for-apple/releases/">Версии</a>
+        <a href="/apps/sing-box-for-apple/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="ios,macos" data-cores="native" data-license="closed-source" data-free="free" data-rank="9999" data-pop="0" data-name="foxray" data-search="foxray  foxray собственная разработка ios macos native">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/foxray-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/foxray/">FoXray</a></h3>
+          
+        </div>
+        
+        <p class="card-summary">Клиент для платформы Apple Xray; репозиторий GitHub недоступен, текущее состояние поддержки не может быть подтверждено.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">Своё ядро</span><span class="pill">iOS</span><span class="pill">macOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">2 платф.</span>
+      <span class="card-links">
+        
+        <a href="/apps/foxray/">Подробнее →</a>
+      </span>
+    </div>
+  </article></div></div></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

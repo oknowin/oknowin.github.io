@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hysteria 2 — разбор протокола — Окно</title>
+  <meta name="description" content="Связи с высокой задержкой и потерей пакетов, а также приложения, требующие одновременной пересылки TCP и UDP.">
+  
+  <link rel="canonical" href="https://okno.win/protocols/hysteria-2/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Hysteria 2 — разбор протокола — Окно">
+  <meta property="og:description" content="Связи с высокой задержкой и потерей пакетов, а также приложения, требующие одновременной пересылки TCP и UDP.">
+  <meta property="og:url" content="https://okno.win/protocols/hysteria-2/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Hysteria 2","description":"Связи с высокой задержкой и потерей пакетов, а также приложения, требующие одновременной пересылки TCP и UDP.","inLanguage":"ru","url":"https://okno.win/protocols/hysteria-2/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Протоколы","item":"https://okno.win/protocols/"},{"@type":"ListItem","position":3,"name":"Hysteria 2","item":"https://okno.win/protocols/hysteria-2/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/protocols/" aria-label="Протоколы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Протоколы</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/" aria-current="page">Протоколы</a><a href="/cores/">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/protocols/">Протоколы</a><span aria-hidden="true">/</span><span>Hysteria 2</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>Hysteria 2</h1>
+        <p>Связи с высокой задержкой и потерей пакетов, а также приложения, требующие одновременной пересылки TCP и UDP.</p>
+      </section>
+      <div class="prose"><h2>История создания и задачи</h2>
+<p>На основе опыта использования Hysteria 1 можно отметить, что первоначальный подход, основанный на стандартном QUIC, приводил к чрезмерно жестким характеристикам handshake, что легко вызывал целенаправленное ограничение скорости UDP со стороны некоторых операторов (UDP QoS throttling). Кроме того, первое поколение не обладало возможностью активной имитации (возврата) для маскировки, как, например, у Trojan. В ответ команда HyNetworks решила полностью переписать исходный код, начав с уровня протокола, и создать новую, улучшенную версию протокола, сочетающую сильную устойчивость к блокировкам, маскировку и адаптивный интеллектуальный контроль потока.</p>
+<h2>Принцип работы протокола и защита от обнаружения</h2>
+<p>Протокол основан на стандартном QUIC, но был глубоко адаптирован: на этапе обмена ключами происходит взаимодействие с TLS 1.3, аналогичное работе с реальными HTTPS-сайтами, что устраняет характерную фиксированную версию; внедрена активная система отступления на основе HTTP-кодов ответа, неавторизованные соединения автоматически маскируются под легитимные веб-страницы; перестроен алгоритм управления перегрузкой (адаптивный контроль потока, эволюционировавший от BBR), обеспечивая полную загрузку канала при высоких потерях пакетов в слабых сетях, одновременно снижая вероятность ограничения скорости со стороны операторов; встроен поддержки маскировки потоков Salamander и интеллектуального прыжка портов (Port Hopping), разрушая отпечатки фрагментарных UDP-потоков.</p>
+<h2>Текущее состояние и выбор протокола</h2>
+<p>После официального релиза осенью 2023 года быстро стал одним из самых популярных высокопроизводительных протоколов. На данный момент современные клиенты для всех платформ, включая sing-box, Mihomo, Shadowrocket, v2rayN, Clash Verge и другие, уже встроили поддержку этого протокола. Это решение стало предпочтительным вариантом для ускорения работы в условиях слабой сети, высокого задержки и низкого качества VPS.</p>
+<h2>Область применения и клиенты</h2>
+<h3>Когда подходит</h3>
+<p>Связи с высокой задержкой и потерей пакетов, а также приложения, требующие одновременной пересылки TCP и UDP.</p>
+<h3>Клиенты и ядра</h3>
+<p>Официальный реализм Hysteria, а также реализации, совместимые с sing-box, Mihomo и другими.</p>
+<h2>Условия использования и ограничения</h2>
+<h3>Требования</h3>
+<p>Оценка производится в соответствии с обычной конфигурацией QUIC / UDP, требует пропускания UDP от клиента до сервера.</p>
+<h3>Ограничения</h3>
+<p>При блокировке или ограничении скорости UDP преимущества могут исчезнуть. Параметры пропускной способности и управления перегрузкой должны соответствовать каналу. Специальные транспорты, такие как Mimic, оцениваются отдельно.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

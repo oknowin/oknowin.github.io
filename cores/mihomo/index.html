@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mihomo — описание ядра и совместимые клиенты — Окно</title>
+  <meta name="description" content="Mihomo (ранее известный как Clash.Meta) — это открытый исходный код ядра маршрутизации, поддерживаемый MetaCubeX. Он продолжает подход к маршрутизации, заложенный ядром Dreamacro Clash. Mihomo использует YAML для объединения правил, групп политик, источников узлов и DNS: правила могут указывать на конкретный узел, группу политик или на прямое подключение к внешнему источнику; при указании на группу политик фактический маршрут выбирается из внутренних политик группы. Трафик, проходящий через TUN, также может проходить процесс маршрутизации.">
+  
+  <link rel="canonical" href="https://okno.win/cores/mihomo/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Mihomo — описание ядра и совместимые клиенты — Окно">
+  <meta property="og:description" content="Mihomo (ранее известный как Clash.Meta) — это открытый исходный код ядра маршрутизации, поддерживаемый MetaCubeX. Он продолжает подход к маршрутизации, заложенный ядром Dreamacro Clash. Mihomo использует YAML для объединения правил, групп политик, источников узлов и DNS: правила могут указывать на конкретный узел, группу политик или на прямое подключение к внешнему источнику; при указании на группу политик фактический маршрут выбирается из внутренних политик группы. Трафик, проходящий через TUN, также может проходить процесс маршрутизации.">
+  <meta property="og:url" content="https://okno.win/cores/mihomo/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Mihomo","description":"Mihomo (ранее известный как Clash.Meta) — это открытый исходный код ядра маршрутизации, поддерживаемый MetaCubeX. Он продолжает подход к маршрутизации, заложенный ядром Dreamacro Clash. Mihomo использует YAML для объединения правил, групп политик, источников узлов и DNS: правила могут указывать на конкретный узел, группу политик или на прямое подключение к внешнему источнику; при указании на группу политик фактический маршрут выбирается из внутренних политик группы. Трафик, проходящий через TUN, также может проходить процесс маршрутизации.","inLanguage":"ru","url":"https://okno.win/cores/mihomo/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Ядра","item":"https://okno.win/cores/"},{"@type":"ListItem","position":3,"name":"Mihomo","item":"https://okno.win/cores/mihomo/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/cores/" aria-label="Ядра"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Ядра</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/" aria-current="page">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/cores/">Ядра</a><span aria-hidden="true">/</span><span>Mihomo</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>Mihomo</h1>
+        <p>Mihomo (ранее известный как Clash.Meta) — это открытый исходный код ядра маршрутизации, поддерживаемый MetaCubeX. Он продолжает подход к маршрутизации, заложенный ядром Dreamacro Clash. Mihomo использует YAML для объединения правил, групп политик, источников узлов и DNS: правила могут указывать на конкретный узел, группу политик или на прямое подключение к внешнему источнику; при указании на группу политик фактический маршрут выбирается из внутренних политик группы. Трафик, проходящий через TUN, также может проходить процесс маршрутизации.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/MetaCubeX/mihomo/tree/Alpha" rel="noopener noreferrer" target="_blank">Репозиторий на GitHub ↗</a></div>
+      </section>
+      <div class="prose"><h2>История развития</h2>
+<p>В хронологию включены только события, связанные с этим ядром и подтверждённые независимыми источниками. История релизов приведена ниже в разделе «Версии и частота выпусков».</p>
+<ol><li>15 июня 2018 года Clash подтвердил передачу правил маршрутизации в многопротокольное ядро → архив Go-модуля сохранил журнал выпуска Clash v0.3.2. Проект определяет себя как «туннель на основе правил», одновременно поддерживая входящие соединения Shadowsocks, VMess и другие, а также рассматривает правила, группы политик, фейковый IP DNS и API управления как основные функции. <a href="https://pkg.go.dev/github.com/Dreamacro/clash" rel="noopener noreferrer" target="_blank">Модуль Go: архив руководства по Clash</a></li><li>21 декабря 2021 года в репозитории ядра MetaCubeX доступен самый ранний известный выпуск (v1.8.0) → репозиторий ядра MetaCubeX (позднее переименованный в mihomo) в журнале выпусков GitHub датирован 21 декабря 2021 года выпуском v1.8.0, в описании выпуска указано поддержка Rule-Set и исправление VLESS; время создания репозитория — 20 мая 2021 года (GitHub API). <a href="https://github.com/MetaCubeX/mihomo/releases/tag/v1.8.0" rel="noopener noreferrer" target="_blank">GitHub: журнал версий v1.8.0</a></li><li>3 ноября 2023 года был удалён оригинальный репозиторий ядра Clash → одновременно в отчёте указано, что репозиторий ядра Dreamacro/clash был удалён по китайскому времени 3 ноября 2023 года. В день до этого, 2 ноября, был удалён репозиторий, где публиковался клиент Clash for Windows; эти два репозитория относятся к клиенту и ядру прокси, каждый из которых независимо поддерживался и распространялся. <a href="https://github.com/net4people/bbs/issues/303" rel="noopener noreferrer" target="_blank">net4people/bbs: Обзор изменений в проекте ноября 2023 года</a></li><li>К концу ноября 2023 года Clash.Meta переименовался в mihomo → архивные снимки показывают, что страница репозитория MetaCubeX/Clash.Meta на 18 ноября 2023 года по-прежнему доступна под старым названием, а с 30 ноября 2023 года тот же адрес начал переадресовываться на mihomo; переименование произошло в этот период, после чего mihomo стал официальным названием ядра. <a href="https://web.archive.org/web/20231118181312/https://github.com/MetaCubeX/Clash.Meta" rel="noopener noreferrer" target="_blank">Wayback: 18 ноября 2023 года по-прежнему доступен через Clash.Meta</a></li><li>2 января 2024 года Mihomo выпустил версию v1.18.0 и закрепил своё положение в ядре эпохи Clash → Команда MetaCubeX выпустила версию Mihomo v1.18.0, официально закрепив позицию ядра в открытом источнике после закрытого и прекращённого обновления Clash. В этой версии объединены открытый код и ранее закрытая функция Premium TUN, что быстро было принято почти всеми основными графическими клиентами. <a href="https://github.com/MetaCubeX/mihomo/releases/tag/v1.18.0" rel="noopener noreferrer" target="_blank">GitHub: выпуск Mihomo v1.18.0 запись версий</a></li><li>9 декабря 2024 года Mihomo выпустил v1.19.0 → Mihomo 9 декабря 2024 года выпустил версию v1.19.0, что запустило текущую линейку версий v1.19; стабильные версии, представленные в нашем каталоге, будут периодически обновляться вместе с официальным выпуском этой линейки. <a href="https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.0" rel="noopener noreferrer" target="_blank">GitHub: Mihomo v1.19.0 журнал выпуска</a></li></ol>
+<h2>Версии и цикл релизов</h2>
+<h3>Текущая стабильная версия</h3>
+<p><strong>v1.19.34</strong> · Официальный выпуск 2026-11-11</p>
+<p>Номер версии, дата и текст изменений определяются в соответствии с записью релиза; приложения, использующие этот ядро, могут продолжать работать с другими версиями.</p>
+<h3>Ветка разработки Alpha</h3>
+<p>Официальный репозиторий одновременно поддерживает ветку Alpha-разработки, в которую вносятся новые функции и исправления, что позволяет обеспечивать более быстрый цикл сборки по сравнению с стабильной версией; в данном разделе не указаны сборки Alpha.</p>
+<h3>Последний выпуск</h3>
+<ul><li><a href="https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.31" rel="noopener noreferrer" target="_blank"><strong>v1.19.31</strong>2026-09-14</a></li></ul>
+<h2>Возможности ядра</h2>
+<p>Полный обзор способности проверки по официальным документам и выпускам; работа каждой системы описана ниже в разделе «Описание ядра».</p>
+<h3>Исходящие протоколы</h3>
+<ul><li><a href="/protocols/shadowsocks/">Shadowsocks</a></li><li>ShadowsocksR</li><li><a href="/protocols/vmess/">VMess</a></li><li><a href="/protocols/vless/">VLESS</a></li><li><a href="/protocols/trojan/">Trojan</a></li><li><a href="/protocols/hysteria/">Hysteria</a></li><li><a href="/protocols/hysteria-2/">Hysteria 2</a></li><li><a href="/protocols/tuic-v5/">TUIC</a></li><li><a href="/protocols/wireguard/">WireGuard</a></li><li><a href="/protocols/ssh/">SSH</a></li><li><a href="/protocols/socks5/">SOCKS5</a></li><li><a href="/protocols/http-connect/">HTTP</a></li><li><a href="/protocols/mieru/">Mieru</a></li><li><a href="/protocols/anytls/">AnyTLS</a></li><li><a href="/protocols/snell/">Snell</a></li><li><a href="/protocols/openvpn/">OpenVPN</a></li><li><a href="/protocols/masque/">MASQUE</a></li><li><a href="/protocols/shadowquic/">ShadowQUIC</a></li><li><a href="/protocols/trusttunnel/">TrustTunnel</a></li><li><a href="/protocols/sudoku/">Sudoku</a></li><li><a href="/protocols/tailscale/">Tailscale</a></li><li><a href="/protocols/zerotier/">ZeroTier</a></li><li><a href="/protocols/easytier/">EasyTier</a></li><li>DNS</li><li>DIRECT / REJECT</li></ul>
+<p>Типы исходящих прокси, проверенные по официальной документации; параметры передачи для различных протоколов на транспортном слое и их настройки — по официальной документации.</p>
+<h3>Типы входящих подключений</h3>
+<ul><li><a href="/protocols/http-connect/">HTTP</a></li><li><a href="/protocols/socks5/">SOCKS5</a></li><li>Mixed</li><li>TUN</li><li>Redirect</li><li>TPROXY</li><li>Tunnel</li><li><a href="/protocols/shadowsocks/">Shadowsocks</a></li><li><a href="/protocols/vmess/">VMess</a></li><li><a href="/protocols/vless/">VLESS</a></li><li><a href="/protocols/trojan/">Trojan</a></li><li><a href="/protocols/hysteria-2/">Hysteria 2</a></li><li>TUIC（v4 / v5）</li><li><a href="/protocols/anytls/">AnyTLS</a></li><li><a href="/protocols/mieru/">Mieru</a></li><li><a href="/protocols/snell/">Snell</a></li><li><a href="/protocols/shadowquic/">ShadowQUIC</a></li><li><a href="/protocols/sudoku/">Sudoku</a></li><li><a href="/protocols/trusttunnel/">TrustTunnel</a></li></ul>
+<p>Слушатели входящего подключения и входящие протоколы; трафик системы, перехватываемый через TUN, применяет те же правила маршрутизации.</p>
+<h3>Правила и DNS</h3>
+<ul><li>Правила семейства DOMAIN</li><li>GEOSITE</li><li>GEOIP / IP-CIDR / IP-ASN</li><li>RULE-SET</li><li>SUB-RULE</li><li>Логические правила И / ИЛИ / НЕ</li><li>Сопоставление по процессу</li><li>Fake-IP</li><li>DoH / DoT / DoQ</li><li>nameserver-policy</li><li>Записи hosts</li></ul>
+<p>Типы правил, форматы наборов правил и возможности DNS основаны на фиксированной версии официальных документов по настройке.</p>
+<h3>Платформы и способы установки</h3>
+<ul><li>Windows</li><li>macOS</li><li>Linux</li><li>Android</li><li>FreeBSD</li></ul>
+<p>Одноархивное распаковка; список ресурсов на странице выпуска v1.19.34 охватывает несколько операционных систем и архитектур, список ресурсов определяется на странице выпуска.</p>
+<h2>Описание ядра</h2>
+<p>В данном разделе подробно объясняются реальные механизмы каждой из функций; краткое содержание — в разделе «Матрица функций ядра» выше.</p>
+<h3>Разделение обязанностей по правилам домена и группам политик</h3>
+<p>В режиме rule правила из списка rules проверяются по порядку. В зависимости от домена, IP-адреса, процесса и других условий соединение передаётся узлу, группе политик или выходу DIRECT либо REJECT. Например, правило «DOMAIN-SUFFIX,example.com,Работа» направляет соединения с example.com и его поддоменами группе «Работа», которая сама выбирает узел. Замена узлов в группе не требует менять правило. Так в одной конфигурации можно разделить рабочий трафик, мультимедиа и прямые подключения.</p>
+<h3>Автоматическая маршрутизация, резервные маршруты и распределение нагрузки</h3>
+<p>select используется для ручного выбора узла или других стратегических групп; url-test выбирает узел на основе заданного адреса тестирования с учётом задержки, параметр tolerance (погрешность) позволяет снизить переключение при незначительных колебаниях задержки; fallback выбирает узел, находящийся ближе по списку и проверяемый на здоровье. При назначении соединения load-balance обеспечивает распределение по принципу round-robin (поворот), consistent-hashing (согласованная хеширование) и sticky-sessions (адгезивные сессии). Проверка здоровья отражает соединение и задержку по указанному адресу тестирования, реальная пропускная способность должна быть измерена отдельно; эти стратегии выбирают выходной узел, каждое соединение передаётся на узел, выбранный в рамках этой стратегии.</p>
+<h3>Подписки на узлы и наборы правил можно хранить отдельно</h3>
+<p>proxy-providers вводит список узлов, стратегические группы ссылаются на них через use, и могут фильтровать кандидатов по названию узла; rule-providers вводят условия совпадения, затем правила набора RULE-SET определяют, к какому выходу должны передаваться эти условия. Таким образом, возможность замены узлов, обновление правил авторами по доменам и настройка предпочтений пользователей по выходам могут вестись независимо. Набор правил делится по содержимому на domain, ipcidr и classical; бинарный формат правил MRS поддерживает только первые два типа, правила типа classical должны использоваться в соответствующем формате.</p>
+<h3>Разные протоколы используют одну и ту же стратегию, параметры узла сохраняются отдельно</h3>
+<p>Для исходящих подключений Shadowsocks, Trojan, VLESS, Hysteria 2 и TUIC можно использовать общие правила и группы политик, но параметры подключения различаются. В официальном примере VLESS/REALITY по TCP указаны UUID, Vision flow, имя сервера, открытый ключ и short-id. Обязателен client-fingerprint. У Hysteria 2 свои параметры пароля и транспорта. TUIC v4 использует token, а v5 — UUID и пароль. При импорте и конвертации сохраняйте параметры конкретного протокола и версии сервера. Пометки «поддерживает VLESS» или «поддерживает TUIC» не описывают всю конфигурацию.</p>
+<h3>Как сохранить информацию о доменах в случае использования Fake-IP?</h3>
+<p>В режиме Fake-IP встроенный DNS назначает доменам виртуальные адреса и хранит соответствия. В официальном примере используется пул 198.18.0.1/16. Когда приложение подключается к такому адресу, Mihomo восстанавливает доменное имя, проверяет правила и выбирает выход. Это позволяет применять доменные правила и при прозрачном перехвате трафика. Для доменов, которым нужен реальный IP-адрес, используйте fake-ip-filter в режиме blacklist. В режиме redir-host используются реальные результаты DNS и сопоставления адресов. Для Fake-IP необходимо обрабатывать и DNS-запросы, и соединения. Если приложение само шифрует запросы, потребуется отдельный способ определить домен.</p>
+<h3>Какой DNS использовать для домена, и через какой выходной канал происходит подключение DNS?</h3>
+<p>Параметр nameserver-policy выбирает DNS-сервер по домену или набору правил. Например, внутренние имена можно передать локальному DNS, а остальные — другой группе серверов. Поддерживаются DoH, DoT и другие транспорты. Чтобы выбирать выход для самих DNS-запросов по правилам маршрутизации, включите respect-rules. В этом случае документация требует задать proxy-server-nameserver для разрешения имён прокси-узлов. Параметр default-nameserver отвечает за имена самих DNS-серверов. При диагностике проверьте, кто разрешает домен приложения, куда направлен запрос и как разрешаются имена узлов и DNS-серверов.</p>
+<h3>От точки входа приложения-прокси до прозрачного перехвата TUN</h3>
+<p>mixed-port позволяет принимать запросы HTTP(S) и SOCKS на одном порту, что подходит для приложений, способных настроить адрес прокси. Чтобы неявно не настроенные потоки попадали в ядро, можно использовать виртуальный сетевой интерфейс TUN, совместно с настройкой auto-route для автоматической настройки маршрутов и функцией dns-hijack для перехвата потоков DNS. В Linux также предоставляется функция auto-redirect; route-address-set позволяет ограничить область перехвата с помощью набора правил по IP-адресам, а route-exclude-address-set — обходить потоки, соответствующие заданным правилам. Эти функции требуют работы с Linux, nftables, а также включены функции auto-route и auto-redirect. При установке на маршрутизаторе эти системные условия напрямую определяют, какие способы перехвата будут доступны.</p>
+<h3>Задачи панели управления и графического клиента</h3>
+<p>Параметр external-controller задаёт интерфейс управления, а external-ui — файлы веб-панели. В официальном README в качестве отдельной совместимой панели упоминается metacubexd. Для HTTP API можно настроить Bearer-аутентификацию с помощью secret. Доступ из локальной сети зависит от адреса прослушивания. Настольные и мобильные клиенты также отвечают за импорт подписок, интерфейс, разрешения и интеграцию с системным прокси или VPN. При выборе клиента проверяйте версию встроенного ядра и доступные настройки. Интерфейс клиента может предоставлять лишь часть возможностей Mihomo.</p>
+<h3>Новые функции и исправления версии 1.19.34</h3>
+<p>В v1.19.34 добавили поддержку нескольких пользователей в Shadowsocks listener, входящие и исходящие подключения Snell v6 и команду ss-password для генерации учётных данных. В примечаниях к выпуску также перечислены исправления правил TUN auto-route, работы TFO в новых версиях Go, переполнения при расчёте длины доменного имени в SOCKS и кэширования ответов HTTP CONNECT. Изменения затрагивают работу с несколькими пользователями, совместимость узлов, создание учётных данных, прозрачный перехват трафика и стабильность соединений. Из описания релиза не следует, что все клиенты на базе ядра уже получили эти изменения.</p>
+<h3>Источник, лицензии и имена в нижних уровнях</h3>
+<p>Источник кода Mihomo сопровождается текстом лицензии GPL v3, в README указано, что названия нижестоящих проектов, не имеющих отношения к MetaCubeX, не должны содержать слово «mihomo». При повторном использовании кода, распространении изменённой версии или названии нижестоящих проектов необходимо внимательно прочитать оба этих утверждения. Графические клиенты на основе Mihomo включают в себя собственный интерфейс и код интеграции с платформой, исходный код которых и их лицензии указаны отдельно на соответствующих страницах приложения.</p>
+<h2>Панели управления</h2>
+<p>Панели управления и инструменты, имеющие проверяемую связь с ядром; каждая связь указывает источник, порядок следования не учитывается.</p>
+<h3>metacubexd</h3>
+<p>Панель управления MetaCubeX, в README mihomo четко указано, что проект получает первоклассную поддержку.</p>
+<h3>Yacd-meta</h3>
+<p>Разветвление панели Yacd, поддерживаемое организацией MetaCubeX.</p>
+<h3>zashboard</h3>
+<p>Третья панель управления, подключающаяся через API Clash, руководство по настройке на примере конфигурации mihomo.</p></div>
+      <div class="section-head"><h2>Клиенты на ядре Mihomo (26)</h2></div>
+             <div class="card-grid"><article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="6" data-pop="166171" data-name="clash verge rev" data-search="clash verge rev  clash-verge-rev mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clash-verge-rev.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clash-verge-rev/">Clash Verge Rev</a></h3>
+          <span class="card-version">v2.6.0</span>
+        </div>
+        
+        <p class="card-summary">Настольный клиент Mihomo на базе Tauri 2. Поддерживает управление конфигурациями и их расширение, системный прокси, режим TUN и переключение ядер.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 166k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clash-verge-rev/releases/">Версии</a>
+        <a href="/apps/clash-verge-rev/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="11" data-pop="27644" data-name="clash party" data-search="clash party  clash-party mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clash-party.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clash-party/">Clash Party</a></h3>
+          <span class="card-version">v2.0.6</span>
+        </div>
+        
+        <p class="card-summary">Графический клиент Mihomo для настольных систем. Поддерживает TUN, переопределение настроек, резервное копирование через WebDAV, Sub-Store и выбор ядра Smart.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 27.6k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clash-party/releases/">Версии</a>
+        <a href="/apps/clash-party/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="51838" data-name="clash meta for android" data-search="clash meta for android cmfa clash-meta-for-android mihomo android mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clash-meta-for-android.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clash-meta-for-android/">Clash Meta for Android</a></h3>
+          <span class="card-version">v2.11.38</span>
+        </div>
+        <p class="card-alias">CMFA</p>
+        <p class="card-summary">Графический клиент Mihomo для Android, предоставленный MetaCubeX, работает преимущественно с правилами туннеля и конфигурацией Clash.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 51.8k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clash-meta-for-android/releases/">Версии</a>
+        <a href="/apps/clash-meta-for-android/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="28613" data-name="openclash" data-search="openclash  openclash mihomo openwrt mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/openclash-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/openclash/">OpenClash</a></h3>
+          <span class="card-version">v0.48.002</span>
+        </div>
+        
+        <p class="card-summary">Клиент для маршрутизации Clash / Mihomo, разработанный специально для роутеров на базе OpenWrt, с панелью управления на основе LuCI, поддерживает управление подписками, перезапись конфигурационных файлов, прозрачный перехват трафика и маршрутизацию по правилам.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 28.6k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/openclash/releases/">Версии</a>
+        <a href="/apps/openclash/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="linux,openwrt" data-cores="sing-box,mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="13759" data-name="shellcrash" data-search="shellcrash  shellcrash mihomo / sing-box linux openwrt sing-box mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/shellcrash-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/shellcrash/">ShellCrash</a></h3>
+          <span class="card-version">1.9.4</span>
+        </div>
+        
+        <p class="card-summary">Инструмент управления прокси-сервером на основе скриптов Shell для Linux/роутеров, поддерживающий ядра Mihomo и sing-box, а также прозрачный перехват трафика.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Linux</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 13.8k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/shellcrash/releases/">Версии</a>
+        <a href="/apps/shellcrash/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo,clash-rs" data-license="open-source" data-free="free" data-rank="9999" data-pop="13399" data-name="clash nyanpasu" data-search="clash nyanpasu  clash-nyanpasu mihomo / clash premium / clash-rs (стабильная версия) windows macos linux mihomo clash-rs">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clash-nyanpasu.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clash-nyanpasu/">Clash Nyanpasu</a></h3>
+          <span class="card-version">v2.0.1</span>
+        </div>
+        
+        <p class="card-summary">Приложение для работы с сетевыми подключениями на основе Tauri, стабильная версия поддерживает переключение ядер: Clash Premium, Mihomo и clash-rs, включает улучшенную настройку, управление поставщиками и настройку тем.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill pill-blue">clash-rs</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 13.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clash-nyanpasu/releases/">Версии</a>
+        <a href="/apps/clash-nyanpasu/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,ios,windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="12294" data-name="clash mi" data-search="clash mi  clash-mi mihomo android ios windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clash-mi-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clash-mi/">Clash Mi</a></h3>
+          <span class="card-version">v1.0.34.2003</span>
+        </div>
+        
+        <p class="card-summary">Графический клиент для нескольких платформ на основе Flutter и Mihomo, поддерживает конфигурацию на языке YAML, импорт подписок и встроенный Zashboard.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span><span class="pill">iOS</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">+1</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 11.3k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clash-mi/releases/">Версии</a>
+        <a href="/apps/clash-mi/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="8155" data-name="sparkle" data-search="sparkle  sparkle mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/sparkle.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/sparkle/">Sparkle</a></h3>
+          <span class="card-version">1.26.11</span>
+        </div>
+        
+        <p class="card-summary">Десктопный клиент Mihomo на основе Electron, поддерживающий TUN, перезапись конфигураций, WebDAV-резервирование и Sub-Store.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 8.2k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/sparkle/releases/">Версии</a>
+        <a href="/apps/sparkle/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="macos" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="6416" data-name="clashx meta" data-search="clashx meta  clashx-meta mihomo macos mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clashx-meta-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clashx-meta/">ClashX Meta</a></h3>
+          <span class="card-version">v1.4.48</span>
+        </div>
+        
+        <p class="card-summary">Меню приложения Mihomo для macOS, поддерживает настройку правил, системный прокси и различные типы популярных узлов прокси.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">macOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 6.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clashx-meta/releases/">Версии</a>
+        <a href="/apps/clashx-meta/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="macos" data-cores="mihomo" data-license="closed-source" data-free="free" data-rank="9999" data-pop="6358" data-name="clashmac" data-search="clashmac  clashmac mihomo macos mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clashmac-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clashmac/">ClashMac</a></h3>
+          <span class="card-version">27.1.9</span>
+        </div>
+        
+        <p class="card-summary">Нативный клиент Mihomo для macOS, реализованный с использованием SwiftUI, предоставляет функции настройки, управления узлами и системным прокси.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">macOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 6.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clashmac/releases/">Версии</a>
+        <a href="/apps/clashmac/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="6060" data-name="bettbox" data-search="bettbox  bettbox mihomo android windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/bettbox-20260916-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/bettbox/">Bettbox</a></h3>
+          <span class="card-version">v1.20.5</span>
+        </div>
+        
+        <p class="card-summary">Многоплатформенный клиент Mihomo, перестроенный на основе ранних версий FlClash, предоставляет подписки, маршрутизацию по правилам, интеллектуальное включение/выключение и управление режимом сна для Android.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 6.1k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/bettbox/releases/">Версии</a>
+        <a href="/apps/bettbox/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="5612" data-name="nikki" data-search="nikki  nikki mihomo openwrt mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nikki-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nikki/">Nikki</a></h3>
+          <span class="card-version">v1.27.0</span>
+        </div>
+        
+        <p class="card-summary">Пакет прозрачного прокси-программного обеспечения на основе Mihomo для OpenWrt с интерфейсом управления LuCI, использующим firewall4 и nftables, поддерживает настройку и маршрутизацию правил.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 5.6k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/nikki/releases/">Версии</a>
+        <a href="/apps/nikki/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="4944" data-name="clashn" data-search="clashn  clashn mihomo windows mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clashn-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clashn/">ClashN</a></h3>
+          <span class="card-version">2.22</span>
+        </div>
+        
+        <p class="card-summary">Графический клиент Mihomo для Windows, поддерживающий импорт конфигураций Clash и возможность преобразования подписок для получения части подписок V2Ray.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 4.9k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clashn/releases/">Версии</a>
+        <a href="/apps/clashn/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="2849" data-name="gui.for.clash" data-search="gui.for.clash  gui-for-clash mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/gui-for-clash-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/gui-for-clash/">GUI.for.Clash</a></h3>
+          <span class="card-version">v1.29.0</span>
+        </div>
+        
+        <p class="card-summary">Графический клиент для Clash на основе Wails, предоставляющий интерфейс для настройки и управления работой Mihomo.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.8k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/gui-for-clash/releases/">Версии</a>
+        <a href="/apps/gui-for-clash/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="mihomo" data-license="closed-source" data-free="free" data-rank="9999" data-pop="2015" data-name="diodos android" data-search="diodos android ранее flyclash android flyclash-android mihomo android mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/flyclash-android-20261023-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/flyclash-android/">Diodos Android</a></h3>
+          <span class="card-version">v0.2.3.0-Alpha</span>
+        </div>
+        <p class="card-alias">Ранее FlyClash Android</p>
+        <p class="card-summary">Android-клиент на основе Mihomo, поддерживающий управление подписками, перезапись скриптов, редактирование конфигураций, диагностику сети, настройку пользовательского дашборда и зашифрованную передачу данных в локальную сеть. Требуется Android 5.0 или новее, в настоящее время включены обычные Alpha (pbMeta) каналы. Бывшее название — FlyClash Android, 20 октября 2026 года переименовано в Diodos Android. Оригинальный автор — GtxFury; 6 октября 2026 года объявлено об отступлении оригинального поддерживателя, после чего поддержка передана Devi766, право собственности передано. Настояй сайт сохраняет ссылки на оригинального автора и нового поддерживателя.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill">Закрытый код</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 2.0k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/flyclash-android/releases/">Версии</a>
+        <a href="/apps/flyclash-android/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,mihomo,xray,v2ray" data-license="open-source" data-free="free" data-rank="9999" data-pop="1925" data-name="box4magisk" data-search="box4magisk  box4magisk mihomo / sing-box / v2ray / xray / clash и другие (ядро устанавливается отдельно) android sing-box mihomo xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/box4magisk-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/box4magisk/">Box4Magisk</a></h3>
+          <span class="card-version">v5.1</span>
+        </div>
+        
+        <p class="card-summary">Фреймворк прозрачного прокси-перехвата для Android, поддерживающий управление ядрами Mihomo, sing-box, V2Ray, Xray и другими; сам по себе фреймворк не включает бинарные файлы ядер, требуется установка отдельно.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.9k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/box4magisk/releases/">Версии</a>
+        <a href="/apps/box4magisk/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android,windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="1684" data-name="flclashx" data-search="flclashx  flclashx mihomo android windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/flclashx-20260916-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/flclashx/">FlClashX</a></h3>
+          <span class="card-version">v0.5.12</span>
+        </div>
+        
+        <p class="card-summary">Сообщество FlClash, на базе многоплатформенного клиента Mihomo с добавлением изменений для Android 120Hz, очистки конфигураций и других улучшений.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/flclashx/releases/">Версии</a>
+        <a href="/apps/flclashx/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="macos" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="1667" data-name="clashbar" data-search="clashbar  clashbar mihomo macos mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clashbar-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clashbar/">ClashBar</a></h3>
+          <span class="card-version">v0.3.6</span>
+        </div>
+        
+        <p class="card-summary">Нативный клиент Mihomo в строке меню macOS. Позволяет управлять конфигурациями, узлами, правилами, соединениями и системным прокси, а также просматривать журналы работы.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">macOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clashbar/releases/">Версии</a>
+        <a href="/apps/clashbar/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,mihomo,xray,v2ray" data-license="open-source" data-free="free" data-rank="9999" data-pop="1655" data-name="box for root" data-search="box for root box for android · форк boxproxy box-for-android mihomo / sing-box / xray / v2ray android sing-box mihomo xray v2ray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/box-for-android-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/box-for-android/">Box for Root</a></h3>
+          <span class="card-version">1.2.8</span>
+        </div>
+        <p class="card-alias">Box for Android · форк boxproxy</p>
+        <p class="card-summary">модуль прозрачного перехвата трафика для Android с правами root, поддерживает Magisk, KernelSU, APatch, обеспечивает единое управление ядром Mihomo, sing-box, Xray и другими, а также подписками и правилами маршрутизации.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.7k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/box-for-android/releases/">Версии</a>
+        <a href="/apps/box-for-android/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="1440" data-name="diodos desktop" data-search="diodos desktop ранее flyclash desktop flyclash mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/flyclash-20261020-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/flyclash/">Diodos Desktop</a></h3>
+          <span class="card-version">v0.3.7</span>
+        </div>
+        <p class="card-alias">Ранее FlyClash Desktop</p>
+        <p class="card-summary">Прокси-клиент на базе Mihomo и Tauri для Windows, macOS и Linux. Поддерживает управление подписками, системный прокси, TUN, редактирование конфигураций, диагностику сети и настройку карточек на главной панели. До 20 октября 2026 г. приложение Diodos Desktop называлось FlyClash Desktop. Автор проекта — GtxFury. 6 октября 2026 г. в канале проекта объявили об уходе прежнего разработчика и передаче прав на проект, разработки и поддержки Devi766. В каталоге указаны оба участника.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/flyclash/releases/">Версии</a>
+        <a href="/apps/flyclash/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="1391" data-name="tomoon" data-search="tomoon  tomoon mihomo linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/tomoon-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/tomoon/">ToMoon</a></h3>
+          <span class="card-version">v0.2.8</span>
+        </div>
+        
+        <p class="card-summary">Расширение прокси для Steam Deck Decky, обеспечивающее управление подписками, прокси-трафиком для игр с использованием FAKE-IP и веб-панели для браузера.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/tomoon/releases/">Версии</a>
+        <a href="/apps/tomoon/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="1224" data-name="pandora box" data-search="pandora box  pandora-box mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/pandora-box.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/pandora-box/">Pandora Box</a></h3>
+          <span class="card-version">v1.0.27</span>
+        </div>
+        
+        <p class="card-summary">Многоплатформенный клиент Mihomo для рабочего стола, поддерживает управление подписками, автоматическую группировку правил, различные протоколы и режим TUN.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.2k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/pandora-box/releases/">Версии</a>
+        <a href="/apps/pandora-box/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="1152" data-name="stelliberty" data-search="stelliberty  stelliberty mihomo windows macos linux mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/stelliberty.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/stelliberty/">Stelliberty</a></h3>
+          <span class="card-version">v2.0.42</span>
+        </div>
+        
+        <p class="card-summary">Стандартный клиент для рабочих станций, совместимый с Windows, Linux и macOS, поддерживает импорт подписок в формате Clash или Base64 и возможность включения системного прокси.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 1.2k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/stelliberty/releases/">Версии</a>
+        <a href="/apps/stelliberty/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="linux,windows,macos" data-cores="sing-box,mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="723" data-name="clashtui" data-search="clashtui  clashtui mihomo / sing-box linux windows macos sing-box mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clashtui-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clashtui/">ClashTui</a></h3>
+          <span class="card-version">v0.3.1</span>
+        </div>
+        
+        <p class="card-summary">Инструмент управления клиентскими агентами, позволяющий управлять Mihomo и sing-box, подписками, узлами, подключениями и службами systemd.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Linux</span><span class="pill">Windows</span><span class="pill">macOS</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 723 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clashtui/releases/">Версии</a>
+        <a href="/apps/clashtui/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="openwrt" data-cores="sing-box,mihomo" data-license="open-source" data-free="free" data-rank="9999" data-pop="193" data-name="nekobox for openwrt" data-search="nekobox for openwrt  nekobox-for-openwrt mihomo / sing-box openwrt sing-box mihomo">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nekobox-for-openwrt-20261011-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nekobox-for-openwrt/">NekoBox for OpenWrt</a></h3>
+          <span class="card-version">2.0.9</span>
+        </div>
+        
+        <p class="card-summary">Модуль управления прокси на основе PHP и Shell для OpenWrt, позволяющий настраивать Mihomo и sing-box, а также предоставляющий функции управления подписками и правилами.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">OpenWrt</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 193 GitHub</span>
+      <span class="card-links">
+        <a href="/apps/nekobox-for-openwrt/releases/">Версии</a>
+        <a href="/apps/nekobox-for-openwrt/">Подробнее →</a>
+      </span>
+    </div>
+  </article>
+<article class="card card-clickable" data-filter-item="app" data-platforms="android" data-cores="sing-box,mihomo,xray" data-license="open-source" data-free="free" data-rank="9999" data-pop="70" data-name="nekobox-next" data-search="nekobox-next  nekobox-next sing-box / xray / mihomo android sing-box mihomo xray">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/nekobox-next-20261127-v1.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/nekobox-next/">Nekobox-Next</a></h3>
+          <span class="card-version">v1.6.5</span>
+        </div>
+        
+        <p class="card-summary">Трехядерный клиент для Android на основе NekoBox для Android, интегрирующий sing-box, Xray и Mihomo, поддерживает импорт подписок, выбор ядра по протоколу, настройку маршрутизации, агентство по приложениям, а также два интерфейса: «жидкий стекло» и «классический».</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">sing-box</span><span class="pill pill-blue">mihomo</span><span class="pill">Android</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 70 GitHub</span>
+      <span class="card-links">
+        
+        <a href="/apps/nekobox-next/">Подробнее →</a>
+      </span>
+    </div>
+  </article></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

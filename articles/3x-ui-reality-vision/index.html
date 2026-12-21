@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Настройка собственного сервера в 3x-ui и подключение по VLESS + REALITY + Vision — Окно</title>
+  <meta name="description" content="Пошаговое руководство со скриншотами. Настроим цель REALITY и SNI, привяжем клиента к входящему подключению, укажем Vision в поле Flow и оставим остальные значения по умолчанию. Затем импортируем узел и проверим соединение.">
+  
+  <link rel="canonical" href="https://okno.win/articles/3x-ui-reality-vision/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Настройка собственного сервера в 3x-ui и подключение по VLESS + REALITY + Vision — Окно">
+  <meta property="og:description" content="Пошаговое руководство со скриншотами. Настроим цель REALITY и SNI, привяжем клиента к входящему подключению, укажем Vision в поле Flow и оставим остальные значения по умолчанию. Затем импортируем узел и проверим соединение.">
+  <meta property="og:url" content="https://okno.win/articles/3x-ui-reality-vision/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Настройка собственного сервера в 3x-ui и подключение по VLESS + REALITY + Vision","description":"Пошаговое руководство со скриншотами. Настроим цель REALITY и SNI, привяжем клиента к входящему подключению, укажем Vision в поле Flow и оставим остальные значения по умолчанию. Затем импортируем узел и проверим соединение.","datePublished":"2026-10-25","inLanguage":"ru","url":"https://okno.win/articles/3x-ui-reality-vision/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://okno.win/articles/"},{"@type":"ListItem","position":3,"name":"Настройка собственного сервера в 3x-ui и подключение по VLESS + REALITY + Vision","item":"https://okno.win/articles/3x-ui-reality-vision/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/articles/" aria-label="Руководства"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Руководства</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/" aria-current="page">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/articles/">Руководства</a><span aria-hidden="true">/</span><span>Настройка собственного сервера в 3x-ui и подключение по VLESS + REALITY + Vision</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>Настройка собственного сервера в 3x-ui и подключение по VLESS + REALITY + Vision</h1>
+        <p>Пошаговое руководство со скриншотами. Настроим цель REALITY и SNI, привяжем клиента к входящему подключению, укажем Vision в поле Flow и оставим остальные значения по умолчанию. Затем импортируем узел и проверим соединение.</p>
+        <div class="badge-row" style="margin-top:12px;"><span class="pill">Обновлено: 2026-10-25</span></div>
+      </section>
+      <div class="prose"><h2>1. Подготовка панели</h2>
+<p>Узнайте публичный IP-адрес VPS и войдите в уже установленную панель 3x-ui.</p>
+<p>Подключитесь по SSH к серверу Debian или Ubuntu. Скачайте и проверьте официальный скрипт, затем установите версию <code>v3.10.2</code>.</p>
+<pre><code>curl -fL https://raw.githubusercontent.com/MHSanaei/3x-ui/v3.10.2/install.sh -o /tmp/3x-ui-install.sh
+less /tmp/3x-ui-install.sh
+sudo bash /tmp/3x-ui-install.sh v3.10.2</code></pre>
+<p>Сохраните имя пользователя, пароль и путь к панели, которые выдал установщик. Запустите <code>sudo x-ui</code> и настройте HTTPS для панели через SSL Certificate Management или обратный прокси.</p>
+<h2>2. Создание входящего подключения VLESS</h2>
+<p>В меню слева выберите <strong>Входящие подключения → Добавить → Основные настройки</strong>. Оставьте значения по умолчанию.</p>
+<figure><img src="/articles/3x-ui-reality-vision/images/01-basic-settings.jpg" alt="Базовые настройки нового входящего подключения в 3x-ui. Оставьте значения по умолчанию." loading="lazy"></figure>
+<h2>3. Настройка REALITY</h2>
+<p>Откройте вкладку <strong>Безопасность</strong>, выберите <strong>Reality</strong> и заполните поля.</p>
+<div class="table-wrap"><table><tbody><tr><td>Цель</td><td><code>api.dingtalk.com:443</code></td></tr><tr><td>SNI</td><td>Введите <code>api.dingtalk.com</code> и нажмите Enter.</td></tr></tbody></table></div>
+<figure><img src="/articles/3x-ui-reality-vision/images/04-reality-target.jpg" alt="Вкладка «Безопасность». Выбран Reality, цель — api.dingtalk.com:443, SNI — api.dingtalk.com." loading="lazy"></figure>
+<p>Нажмите <strong>Создать</strong>.</p>
+<h2>4. Создание клиента и настройка Vision</h2>
+<p>В меню слева выберите <strong>Клиенты → Добавить клиента</strong>.</p>
+<ol><li>В разделе <strong>Основные → Связанные входящие подключения</strong> выберите созданное подключение. Его можно найти по номеру порта.</li><li>Откройте вкладку <strong>Учётные данные</strong> и в поле <strong>Flow</strong> выберите <code>xtls-rprx-vision</code>.</li><li>Нажмите <strong>Создать</strong>.</li></ol>
+<h2>5. Проверка доступности порта VLESS</h2>
+<p><strong>Убедитесь, что открыт именно тот TCP-порт, который указан для входящего подключения VLESS. Иначе подключиться к узлу не удастся.</strong></p>
+<ol><li>В 3x-ui откройте список <strong>Входящие подключения</strong> и найдите столбец <strong>Порт</strong>.</li><li>Проверьте брандмауэр сервера и группу безопасности облачного провайдера, если она используется. Они должны разрешать <strong>входящие TCP-соединения</strong> на этом порту.</li></ol>
+<figure><img src="/articles/3x-ui-reality-vision/images/05-inbound-port.png" alt="Список входящих подключений 3x-ui в светлой теме. Красной рамкой выделены столбец портов и номер нужного порта." loading="lazy"><figcaption>Красной рамкой выделен порт входящего подключения. Проверьте его номер в своей панели.</figcaption></figure>
+<p>Проверьте порт с устройства, с которого будете подключаться. В macOS и Linux можно использовать <code>nc</code>. Подставьте публичный IP-адрес VPS и номер порта входящего подключения вместо значений из примера.</p>
+<pre><code>nc -vz 203.0.113.10 НОМЕР_ПОРТА</code></pre>
+<p>Сообщение <code>succeeded</code> или <code>open</code> означает, что TCP-порт доступен. Если время ожидания истекло, проверьте адрес узла, брандмауэр и группу безопасности. Убедившись в доступности порта, <a href="#import">импортируйте настройки на устройство</a> и <a href="#verify">проверьте подключение через прокси</a>.</p>
+<h2>6. Импорт на устройство</h2>
+<ol><li>В списке <strong>Клиенты</strong> нажмите <strong>QR-код</strong>, раскройте ссылку для нужного входящего подключения и скопируйте её.</li><li>В v2rayN, v2rayNG или другом клиенте выберите <strong>Импорт из буфера обмена</strong>. Можно также отсканировать QR-код.</li><li>Если в поле <strong>Адрес</strong> после импорта указан не публичный IP-адрес VPS и не домен, который ведёт прямо на этот VPS, укажите публичный IP-адрес VPS. Порт должен совпадать с портом входящего подключения в панели.</li><li>Выберите этот узел и включите системный прокси или режим TUN/VPN.</li></ol>
+<p>Если адрес узла задан доменом, он должен указывать прямо на VPS. В Cloudflare выберите <strong>Только DNS (серое облако)</strong>. Значение <code>api.dingtalk.com</code> указывайте в поле SNI. Его нельзя использовать как адрес узла.</p>
+<p>Ссылки для подключения, QR-коды и адреса подписок содержат данные для доступа. Не публикуйте их.</p>
+<h2>7. Проверка подключения</h2>
+<ol><li>В разделе панели <strong>Состояние системы</strong> убедитесь, что отображается статус <strong>Xray запущен</strong>.</li><li>Направьте трафик браузера через узел и проверьте публичный IP-адрес. Убедитесь, что он совпадает с адресом VPS, а счётчик трафика клиента в панели растёт.</li></ol>
+<h3>Xray не запускается</h3>
+<p>Откройте <strong>Состояние системы → Журналы → Обновить</strong>. Если видите <code>empty "serverNames"</code>, вернитесь на вкладку <strong>Безопасность</strong> входящего подключения, заполните SNI, нажмите Enter и сохраните изменения.</p>
+<h3>Порт доступен, но прокси не работает</h3>
+<p>Обновите ядро клиента на устройстве и снова импортируйте ссылку. Проверьте, что в поле SNI указано <code>api.dingtalk.com</code>, а в поле Flow — <code>xtls-rprx-vision</code>.</p>
+<h2>Официальные материалы и сведения о проверке</h2>
+<ul><li><a href="https://github.com/MHSanaei/3x-ui/releases/tag/v3.10.2" rel="noopener noreferrer" target="_blank">3x-ui v3.10.2</a></li><li><a href="https://docs.sanaei.dev/docs/config/reality" rel="noopener noreferrer" target="_blank">Настройка REALITY в 3x-ui</a></li><li><a href="https://docs.sanaei.dev/docs/config/clients" rel="noopener noreferrer" target="_blank">Управление клиентами в 3x-ui</a></li><li><a href="https://xtls.github.io/config/transports/reality.html" rel="noopener noreferrer" target="_blank">Настройка REALITY в Xray</a></li></ul>
+<p><strong>Скриншоты.</strong> Снимки сделаны 25 октября 2026 г. в китайском интерфейсе 3x-ui v3.10.2 со светлой темой. На снимке настроек показано демонстрационное подключение до сохранения. На снимке списка входящих подключений порт обведён красной рамкой. В панели указана версия Xray-core v26.10.10.</p>
+<p><strong>Проверка.</strong> Значения по умолчанию проверены в Chrome. Сервер и клиент запускались локально на официальной версии Xray-core v26.10.21. С указанной в статье целью удалось установить соединение REALITY + Vision и выполнить HTTPS-запрос через прокси (200). С пустым SNI конфигурация не прошла проверку. Доступность VPS из внешней сети не проверялась.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trojan — описание ядра и совместимые клиенты — Окно</title>
+  <meta name="description" content="Trojan — это реализация прокси на языке C++, основанная на trojan-gfw. Прокси-авторизация интегрируется в стандартную форму TLS/HTTPS-сервиса, а при отсутствии аутентификации переключается на обычный веб-сервис. Он отвечает на вопрос: «Как сделать, чтобы подключения к прокси выглядели как HTTPS-сервис», и отдельно записан от реализации Trojan-Go на языке Go.">
+  
+  <link rel="canonical" href="https://okno.win/cores/trojan/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="Trojan — описание ядра и совместимые клиенты — Окно">
+  <meta property="og:description" content="Trojan — это реализация прокси на языке C++, основанная на trojan-gfw. Прокси-авторизация интегрируется в стандартную форму TLS/HTTPS-сервиса, а при отсутствии аутентификации переключается на обычный веб-сервис. Он отвечает на вопрос: «Как сделать, чтобы подключения к прокси выглядели как HTTPS-сервис», и отдельно записан от реализации Trojan-Go на языке Go.">
+  <meta property="og:url" content="https://okno.win/cores/trojan/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Trojan","description":"Trojan — это реализация прокси на языке C++, основанная на trojan-gfw. Прокси-авторизация интегрируется в стандартную форму TLS/HTTPS-сервиса, а при отсутствии аутентификации переключается на обычный веб-сервис. Он отвечает на вопрос: «Как сделать, чтобы подключения к прокси выглядели как HTTPS-сервис», и отдельно записан от реализации Trojan-Go на языке Go.","inLanguage":"ru","url":"https://okno.win/cores/trojan/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Ядра","item":"https://okno.win/cores/"},{"@type":"ListItem","position":3,"name":"Trojan","item":"https://okno.win/cores/trojan/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/cores/" aria-label="Ядра"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Ядра</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/" aria-current="page">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/cores/">Ядра</a><span aria-hidden="true">/</span><span>Trojan</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>Trojan</h1>
+        <p>Trojan — это реализация прокси на языке C++, основанная на trojan-gfw. Прокси-авторизация интегрируется в стандартную форму TLS/HTTPS-сервиса, а при отсутствии аутентификации переключается на обычный веб-сервис. Он отвечает на вопрос: «Как сделать, чтобы подключения к прокси выглядели как HTTPS-сервис», и отдельно записан от реализации Trojan-Go на языке Go.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/trojan-gfw/trojan" rel="noopener noreferrer" target="_blank">Репозиторий на GitHub ↗</a></div>
+      </section>
+      <div class="prose"><h2>Версии и цикл релизов</h2>
+<h3>Текущая стабильная версия</h3>
+<p><strong>v1.16.0</strong> · Официальный выпуск 2020-06-10</p>
+<p>Номер версии, дата и текст изменений определяются в соответствии с записью релиза; приложения, использующие этот ядро, могут продолжать работать с другими версиями.</p>
+<h2>Описание ядра</h2>
+<h3>Формат сервиса TLS и возврат аутентификации</h3>
+<p>Trojan передаёт трафик прокси внутри TLS. Если пароль прокси не прошёл проверку, соединение обслуживается как обычный запрос HTTPS. Поведение зависит от домена, сертификата, внешнего веб-сервера и резервного адреса. Само ядро не получает сертификаты и не настраивает обратный прокси за пользователя.</p>
+<h3>Это система проектирования, а не единственный формат подключения</h3>
+<p>Официальный README ясно указывает, что Trojan не является фиксированной программой или фиксированным протоколом, а представляет собой подход, имитирующий распространённые службы. Разные клиенты, серверы и совместимые реализации могут поддерживать различные расширения TCP, UDP, WebSocket или маршрутизации, и полные возможности нельзя определить из ссылки trojan://.</p>
+<h3>Сборка и зависимости</h3>
+<p>Оригинальная реализация на языке C++ зависит от CMake, Boost, OpenSSL и libmysqlclient; установочные пакеты, скрипты для выпуска и GUI-клиент являются отдельными проектами. При установке необходимо проверять версии TLS-библиотек, базы данных и пакетов платформы, а не считать одноклавишные скрипты сторонних разработчиков частью официального ядра.</p>
+<h3>Последний официальный выпуск</h3>
+<p>Последняя официальная версия GitHub — v1.16.0, выпущена 10 июня 2020 года; данный временной ряд указывает на то, что версия устарела, однако это не означает, что все клиенты Trojan, работающие на основе этой версии, прекратили поддержку.</p>
+<h2>Обновления версий</h2>
+<p>Сведений о новых релизах пока нет.</p></div>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>clash-rs — описание ядра и совместимые клиенты — Окно</title>
+  <meta name="description" content="clash-rs — это ядро-прокси, написанное на Rust, с правилами-ориентированной архитектурой, использующей концепцию настройки в формате YAML, похожую на Mihomo, при этом сохраняя собственные реализации протоколов, функциональные переключатели и интерфейсы управления. Подходит для сценариев, требующих TUN/TPROXY, удалённых узлов и загрузки наборов правил, а также для использования в настольных и маршрутизационных средах, где важна доставка на основе Rust; режим совместимости не означает полной идентичности всех полей с Mihomo.">
+  
+  <link rel="canonical" href="https://okno.win/cores/clash-rs/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="clash-rs — описание ядра и совместимые клиенты — Окно">
+  <meta property="og:description" content="clash-rs — это ядро-прокси, написанное на Rust, с правилами-ориентированной архитектурой, использующей концепцию настройки в формате YAML, похожую на Mihomo, при этом сохраняя собственные реализации протоколов, функциональные переключатели и интерфейсы управления. Подходит для сценариев, требующих TUN/TPROXY, удалённых узлов и загрузки наборов правил, а также для использования в настольных и маршрутизационных средах, где важна доставка на основе Rust; режим совместимости не означает полной идентичности всех полей с Mihomo.">
+  <meta property="og:url" content="https://okno.win/cores/clash-rs/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"clash-rs","description":"clash-rs — это ядро-прокси, написанное на Rust, с правилами-ориентированной архитектурой, использующей концепцию настройки в формате YAML, похожую на Mihomo, при этом сохраняя собственные реализации протоколов, функциональные переключатели и интерфейсы управления. Подходит для сценариев, требующих TUN/TPROXY, удалённых узлов и загрузки наборов правил, а также для использования в настольных и маршрутизационных средах, где важна доставка на основе Rust; режим совместимости не означает полной идентичности всех полей с Mihomo.","inLanguage":"ru","url":"https://okno.win/cores/clash-rs/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Ядра","item":"https://okno.win/cores/"},{"@type":"ListItem","position":3,"name":"clash-rs","item":"https://okno.win/cores/clash-rs/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/cores/" aria-label="Ядра"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Ядра</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/" aria-current="page">Ядра</a><a href="/servers/">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/cores/">Ядра</a><span aria-hidden="true">/</span><span>clash-rs</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <h1>clash-rs</h1>
+        <p>clash-rs — это ядро-прокси, написанное на Rust, с правилами-ориентированной архитектурой, использующей концепцию настройки в формате YAML, похожую на Mihomo, при этом сохраняя собственные реализации протоколов, функциональные переключатели и интерфейсы управления. Подходит для сценариев, требующих TUN/TPROXY, удалённых узлов и загрузки наборов правил, а также для использования в настольных и маршрутизационных средах, где важна доставка на основе Rust; режим совместимости не означает полной идентичности всех полей с Mihomo.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Watfaq-legacy/clash-rs" rel="noopener noreferrer" target="_blank">Репозиторий на GitHub ↗</a></div>
+      </section>
+      <div class="prose"><h2>Версии и цикл релизов</h2>
+<h3>Текущая стабильная версия</h3>
+<p><strong>v0.10.10</strong> · Официальный выпуск 2026-10-05</p>
+<p>Номер версии, дата и текст изменений определяются в соответствии с записью релиза; приложения, использующие этот ядро, могут продолжать работать с другими версиями.</p>
+<h2>Возможности ядра</h2>
+<p>Полный обзор способности проверки по официальным документам и выпускам; работа каждой системы описана ниже в разделе «Описание ядра».</p>
+<h3>Типы входящих подключений</h3>
+<ul><li><a href="/protocols/http-connect/">HTTP</a></li><li><a href="/protocols/socks5/">SOCKS5</a></li><li>Mixed</li><li>TUN</li><li>TPROXY</li><li>Redirect</li><li><a href="/protocols/shadowsocks/">Shadowsocks</a></li><li><a href="/protocols/anytls/">AnyTLS</a></li><li>Tunnel</li></ul>
+<h3>Типы исходящих подключений</h3>
+<ul><li><a href="/protocols/shadowsocks/">Shadowsocks</a></li><li><a href="/protocols/socks5/">SOCKS5</a></li><li><a href="/protocols/anytls/">AnyTLS</a></li><li><a href="/protocols/trojan/">Trojan</a></li><li><a href="/protocols/vmess/">VMess</a></li><li><a href="/protocols/vless/">VLESS</a></li><li><a href="/protocols/wireguard/">WireGuard</a></li><li><a href="/protocols/hysteria-2/">Hysteria 2</a></li><li><a href="/protocols/tuic-v5/">TUIC</a></li><li><a href="/protocols/shadowquic/">ShadowQUIC</a></li><li><a href="/protocols/ssh/">SSH</a></li><li><a href="/protocols/tailscale/">Tailscale</a></li></ul>
+<h3>Правила и DNS</h3>
+<ul><li>Правила по домену / IP / GeoIP</li><li>Защита от подмены DNS</li><li>UDP / TCP DNS</li><li>DoH / DoT</li><li>Загрузка правил из удалённого источника</li><li>Загрузка узлов из удалённого источника</li></ul>
+<h3>Платформа</h3>
+<ul><li>Linux</li><li>macOS</li><li>Windows</li><li>iOS FFI</li></ul>
+<h2>Описание ядра</h2>
+<p>В данном разделе подробно объясняются реальные механизмы каждой из функций; краткое содержание — в разделе «Матрица функций ядра» выше.</p>
+<h3>Обработка подключений на основе правил</h3>
+<p>clash-rs сопоставляет правила по условиям, таким как исходный/целевой IP-адрес, домен и GeoIP, и передаёт соединение в группу прокси или в direct/reject. Далее, удалённый proxy loader и rule loader могут обновлять узлы и правила, однако семантика конфигурации определяется собственной реализацией на языке Rust в clash-rs, и не следует считать его заменой бинарного варианта оригинального Clash из-за использования интерфейса GUI и YAML-файлов.</p>
+<h3>Фактические границы входящего и исходящего подключений</h3>
+<p>Официальная фиксированная версия в списке приводит входящие подключения HTTP, SOCKS5, Mixed, Shadowsocks, AnyTLS, Redir, TProxy, TUN и Tunnel, а также исходящие подключения VLESS, VMess, Trojan, Hysteria2, TUIC, ShadowQUIC, SSH, Tor и Tailscale. Некоторые протоколы ограничены функциональностью Cargo feature или plus-сборки, поэтому матрица возможностей указана в документации с условными обозначениями.</p>
+<h3>DNS и прозрачный перехват трафика</h3>
+<p>Ядро обеспечивает локальную защиту от загрязнения DNS, поддерживает запросы к upstream-серверам по протоколам UDP, TCP, DoH, DoT и может работать как локальный DNS-сервер; TUN, Redir и Linux TProxy отвечают за направление трафика без настройки прокси в маршрутизацию. Для Windows TUN требуется совпадение архитектуры wintun.dll и права администратора, для Linux TProxy/Redir также необходимы соответствующие условия ядра и фаервола.</p>
+<h3>v0.10.10 и форма доставки</h3>
+<p>На момент проверки стабильная версия clash-rs — v0.10.10. В примечаниях к выпуску отмечено только изменение номера версии. Предложения из issue и изменения в ветке разработки не отнесены к стабильным возможностям. Доступны готовые пакеты, Docker-образы и сборка из исходного кода на Rust. Для iOS можно создать xcframework через FFI.</p>
+<h2>Обновления версий</h2>
+<p>Сведений о новых релизах пока нет.</p></div>
+      <div class="section-head"><h2>Клиенты на ядре clash-rs (1)</h2></div>
+             <div class="card-grid"><article class="card card-clickable" data-filter-item="app" data-platforms="windows,macos,linux" data-cores="mihomo,clash-rs" data-license="open-source" data-free="free" data-rank="9999" data-pop="13399" data-name="clash nyanpasu" data-search="clash nyanpasu  clash-nyanpasu mihomo / clash premium / clash-rs (стабильная версия) windows macos linux mihomo clash-rs">
+    <div class="app-card-main">
+      <img class="app-icon" src="/app-icons/clash-nyanpasu.webp" alt="" width="52" height="52" loading="lazy">
+      <div class="app-meta">
+        <div class="app-title-row">
+          <h3 class="card-title"><a class="card-stretch-link" href="/apps/clash-nyanpasu/">Clash Nyanpasu</a></h3>
+          <span class="card-version">v2.0.1</span>
+        </div>
+        
+        <p class="card-summary">Приложение для работы с сетевыми подключениями на основе Tauri, стабильная версия поддерживает переключение ядер: Clash Premium, Mihomo и clash-rs, включает улучшенную настройку, управление поставщиками и настройку тем.</p>
+      </div>
+    </div>
+    <div class="badge-row"><span class="pill pill-green">Open Source</span><span class="pill pill-green">Бесплатно</span><span class="pill pill-blue">mihomo</span><span class="pill pill-blue">clash-rs</span><span class="pill">Windows</span><span class="pill">macOS</span><span class="pill">Linux</span></div>
+    <div class="card-footer">
+      <span class="card-stat">★ 13.4k GitHub</span>
+      <span class="card-links">
+        <a href="/apps/clash-nyanpasu/releases/">Версии</a>
+        <a href="/apps/clash-nyanpasu/">Подробнее →</a>
+      </span>
+    </div>
+  </article></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

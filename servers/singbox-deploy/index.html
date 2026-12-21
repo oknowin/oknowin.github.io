@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>singbox-deploy — серверная панель и развёртывание — Окно</title>
+  <meta name="description" content="Скрипт многосреднего развертывания sing-box для Linux VPS, предоставляющий меню управления через командную строку sb, генерацию ссылок на узлы, а также настройку входящего подключения VLESS Reality, перенаправляющего трафик на локальный узел Shadowsocks.">
+  
+  <link rel="canonical" href="https://okno.win/servers/singbox-deploy/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="singbox-deploy — серверная панель и развёртывание — Окно">
+  <meta property="og:description" content="Скрипт многосреднего развертывания sing-box для Linux VPS, предоставляющий меню управления через командную строку sb, генерацию ссылок на узлы, а также настройку входящего подключения VLESS Reality, перенаправляющего трафик на локальный узел Shadowsocks.">
+  <meta property="og:url" content="https://okno.win/servers/singbox-deploy/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Серверы","item":"https://okno.win/servers/"},{"@type":"ListItem","position":3,"name":"singbox-deploy","item":"https://okno.win/servers/singbox-deploy/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/servers/" aria-label="Серверы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Серверы</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/">Ядра</a><a href="/servers/" aria-current="page">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/servers/">Серверы</a><span aria-hidden="true">/</span><span>singbox-deploy</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <div class="app-card-main" style="margin-bottom:10px;">
+          <img class="app-icon" src="/server-icons/singbox-deploy-20261105-v1.webp" alt="" width="52" height="52">
+          <div class="app-meta">
+            <h1>singbox-deploy</h1>
+            <p>Скрипт многосреднего развертывания sing-box для Linux VPS, предоставляющий меню управления через командную строку sb, генерацию ссылок на узлы, а также настройку входящего подключения VLESS Reality, перенаправляющего трафик на локальный узел Shadowsocks.</p>
+          </div>
+        </div>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/caigouzi121380/singbox-deploy#readme" rel="noopener noreferrer" target="_blank">Официальный репозиторий ↗</a></div>
+      </section>
+      <div class="prose"><div class="table-wrap"><table class="meta-table"><tbody><tr><th>Тип приложения</th><td>Сервер · Скрипт развёртывания</td></tr><tr><th>Связанное ядро</th><td>sing-box</td></tr><tr><th>GitHub Star</th><td>739</td></tr><tr><th>Среда выполнения</th><td>Linux</td></tr></tbody></table></div>
+<h2>Информация о версиях</h2>
+<div class="table-wrap"><table class="meta-table"><tbody><tr><th>Снимок исходного кода</th><td><a href="https://github.com/caigouzi121380/singbox-deploy/tree/12afab3a68a1d6b27dc9332be89bde3dc30099f3" rel="noopener noreferrer" target="_blank">12afab3</a></td></tr><tr><th>Дата коммита</th><td>26 июля 2026 г.</td></tr></tbody></table></div>
+<h2>Описание</h2>
+<p>О проекте</p>
+<p>Скрипт многосреднего развертывания sing-box для Linux VPS, предоставляющий меню управления через командную строку sb, генерацию ссылок на узлы, а также настройку входящего подключения VLESS Reality, перенаправляющего трафик на локальный узел Shadowsocks.</p>
+<p>Основным входным файлом является install-singbox-yyds.sh. Репозиторий не выпустил официальный Release или метку версии; отслеживается копия из ветки main. Версия скрипта и версия ядра sing-box проверяются отдельно. Ядро sing-box получается через официальный установщик sing-box или пакет Alpine. Иконка берётся из открытого профиля владельца репозитория.</p>
+<ul><li><a href="https://github.com/caigouzi121380" rel="noopener noreferrer" target="_blank"><strong>caigouzi121380</strong> Владелец репозитория и исполнитель скриптов · GitHub-аккаунт</a></li></ul>
+<h2>Основные возможности</h2>
+<p>Возможности</p>
+<ul><li>Расположение Shadowsocks, Hysteria 2, TUIC, VLESS Reality и AnyTLS Reality для выбора</li><li>Случайное генерирование ключей, паролей и портов, поддержка настройки SNI для Reality и IP/DDNS для подключения</li><li>sb меню для просмотра ссылок узлов, сброса портов и управления сервисами системы</li><li>Скрипт установки маршрутизации VLESS Reality для входящего подключения, перенаправленного на узел с подключением Shadowsocks:</li><li>Alpine / OpenRC и Debian, Ubuntu, CentOS, RHEL, Fedora / systemd ветви установки</li></ul>
+<h2>Исходный код и источники</h2>
+<p>Источники и ограничения</p>
+<p>Проверены официальное описание, исходный код и материалы для сборки. Независимая сборка, проверка развёртывания и аудит безопасности не проводились. Сервер, домен и другие расходы оплачиваются отдельно.</p>
+<ul><li><a href="https://github.com/caigouzi121380/singbox-deploy/blob/12afab3a68a1d6b27dc9332be89bde3dc30099f3/README.md" rel="noopener noreferrer" target="_blank"><strong>Функция фиксированного снимка и инструкция по установке</strong> · github.com</a></li><li><a href="https://github.com/caigouzi121380/singbox-deploy/blob/12afab3a68a1d6b27dc9332be89bde3dc30099f3/install-singbox-yyds.sh" rel="noopener noreferrer" target="_blank"><strong>Основной скрипт, настройки протоколов и реализация прокси-переадресации</strong> · github.com</a></li><li><a href="https://github.com/caigouzi121380/singbox-deploy/tree/12afab3a68a1d6b27dc9332be89bde3dc30099f3" rel="noopener noreferrer" target="_blank"><strong>Границы публичного скриптового файла и информации о лицензии</strong> · github.com</a></li><li><a href="https://github.com/caigouzi121380" rel="noopener noreferrer" target="_blank"><strong>Открытый аккаунт для поддержки репозитория</strong> · github.com</a></li></ul></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

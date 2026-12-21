@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>v2ray-wss — серверная панель и развёртывание — Окно</title>
+  <meta name="description" content="Скрипт многосреднего развертывания для Linux VPS, устанавливающий V2Ray + Nginx WebSocket TLS, Xray Reality, Hysteria 2, Shadowsocks и Caddy как прямой HTTPS-прокси.">
+  
+  <link rel="canonical" href="https://okno.win/servers/v2ray-wss/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Окно">
+  <meta property="og:title" content="v2ray-wss — серверная панель и развёртывание — Окно">
+  <meta property="og:description" content="Скрипт многосреднего развертывания для Linux VPS, устанавливающий V2Ray + Nginx WebSocket TLS, Xray Reality, Hysteria 2, Shadowsocks и Caddy как прямой HTTPS-прокси.">
+  <meta property="og:url" content="https://okno.win/servers/v2ray-wss/">
+  <script>(function(){try{var t=localStorage.getItem("okno-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else{document.documentElement.dataset.theme="light";}}catch(e){}})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://okno.win/"},{"@type":"ListItem","position":2,"name":"Серверы","item":"https://okno.win/servers/"},{"@type":"ListItem","position":3,"name":"v2ray-wss","item":"https://okno.win/servers/v2ray-wss/"}]}</script>
+</head>
+<body class="detail-view">
+  <header class="site-header topbar-detail">
+    <div class="container topbar-inner">
+      <div class="topbar-leading">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+          <span>Окно</span>
+        </a>
+        <a class="topbar-back-btn" href="/servers/" aria-label="Серверы"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Серверы</span></a>
+      </div>
+      <nav class="site-sections" aria-label="Основные разделы">
+        <a href="/apps/">Клиенты</a><a href="/protocols/">Протоколы</a><a href="/cores/">Ядра</a><a href="/servers/" aria-current="page">Серверы</a><a href="/articles/">Руководства</a><a href="/about/">О проекте</a>
+      </nav>
+      <div class="topbar-end">
+        <form class="topbar-search" action="/apps/" method="get" role="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="sr-only">Поиск приложений</span>
+          <input type="search" name="q" placeholder="Поиск..." aria-label="Поиск клиентов">
+          <kbd class="search-shortcut" title="Нажмите ⌘K или /">⌘K</kbd>
+        </form>
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Переключить тему" title="Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/servers/">Серверы</a><span aria-hidden="true">/</span><span>v2ray-wss</span></nav>
+      
+      <section class="glass-panel detail-hero">
+        <div class="app-card-main" style="margin-bottom:10px;">
+          <img class="app-icon" src="/server-icons/v2ray-wss-20261117-v1.webp" alt="" width="52" height="52">
+          <div class="app-meta">
+            <h1>v2ray-wss</h1>
+            <p>Скрипт многосреднего развертывания для Linux VPS, устанавливающий V2Ray + Nginx WebSocket TLS, Xray Reality, Hysteria 2, Shadowsocks и Caddy как прямой HTTPS-прокси.</p>
+          </div>
+        </div>
+        <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/yeahwu/v2ray-wss#readme" rel="noopener noreferrer" target="_blank">Официальный репозиторий ↗</a></div>
+      </section>
+      <div class="prose"><div class="table-wrap"><table class="meta-table"><tbody><tr><th>Тип приложения</th><td>Сервер · Скрипт развёртывания</td></tr><tr><th>Связанное ядро</th><td>V2Ray / Xray / Hysteria 2 / shadowsocks-rust / shadowsocks-libev</td></tr><tr><th>GitHub Star</th><td>3,788</td></tr><tr><th>Среда выполнения</th><td>Linux（Debian / Ubuntu / CentOS）</td></tr></tbody></table></div>
+<h2>Информация о версиях</h2>
+<div class="table-wrap"><table class="meta-table"><tbody><tr><th>Снимок исходного кода</th><td><a href="https://github.com/yeahwu/v2ray-wss/tree/04108ed9a725f9ebcebe9e5c53c3fcc7b5e4733e" rel="noopener noreferrer" target="_blank">04108ed</a></td></tr><tr><th>Дата коммита</th><td>18 декабря 2026 г.</td></tr></tbody></table></div>
+<h2>Описание</h2>
+<p>О проекте</p>
+<p>Скрипт многосреднего развертывания для Linux VPS, устанавливающий V2Ray + Nginx WebSocket TLS, Xray Reality, Hysteria 2, Shadowsocks и Caddy как прямой HTTPS-прокси.</p>
+<p>Репозиторий открытый Bash-скрипт и workflow по сборке Caddy, скрипты можно сразу использовать, стоимость сервера и сетевых услуг оплачивается отдельно. Установка V2Ray, Xray, Hysteria 2 и Shadowsocks осуществляется через соответствующие точки установки; HTTPS реализована с помощью модуля forwardproxy Caddy, что не подразумевает использование NaïveProxy. Основной бранч отслеживает снимки коммитов, v-monthly относится только к компоненту Caddy. Иконки — это шрифты, созданные самим сайтом.</p>
+<ul><li><a href="https://github.com/yeahwu" rel="noopener noreferrer" target="_blank"><strong>yeahwu</strong> Владелец репозитория и исполнитель скриптов · GitHub-аккаунт</a></li></ul>
+<h2>Основные возможности</h2>
+<p>Возможности</p>
+<ul><li>Развертывание V2Ray с VMess через WebSocket и TLS в Nginx</li><li>Xray VLESS Reality / Vision установка и параметры клиента</li><li>Сценарий автономной установки Hysteria 2, Shadowsocks-rust и shadowsocks-libev</li><li>Модуль forwardproxy для Caddy обеспечивает прямой прокси-сервер с поддержкой HTTPS</li><li>Настройка клиента: вывод и параметры TCP, скрипт помощи маршрутизации nftables</li></ul>
+<h2>Исходный код и источники</h2>
+<p>Источники и ограничения</p>
+<p>Проверены официальное описание, исходный код и материалы для сборки. Независимая сборка, проверка развёртывания и аудит безопасности не проводились. Сервер, домен и другие расходы оплачиваются отдельно.</p>
+<ul><li><a href="https://github.com/yeahwu/v2ray-wss/blob/f8488345fd28aba10fee923904968b225c63cee9/README.md" rel="noopener noreferrer" target="_blank"><strong>Функции проекта, требования к системе и доменным именам</strong> · github.com</a></li><li><a href="https://github.com/yeahwu/v2ray-wss/blob/f8488345fd28aba10fee923904968b225c63cee9/tcp-wss.sh" rel="noopener noreferrer" target="_blank"><strong>Меню, настройка V2Ray и TLS в Nginx</strong> · github.com</a></li><li><a href="https://github.com/yeahwu/v2ray-wss/blob/f8488345fd28aba10fee923904968b225c63cee9/reality.sh" rel="noopener noreferrer" target="_blank"><strong>Расположение Xray Reality</strong> · github.com</a></li><li><a href="https://github.com/yeahwu/v2ray-wss/blob/f8488345fd28aba10fee923904968b225c63cee9/hy2.sh" rel="noopener noreferrer" target="_blank"><strong>Установка Hysteria 2</strong> · github.com</a></li><li><a href="https://github.com/yeahwu/v2ray-wss/blob/f8488345fd28aba10fee923904968b225c63cee9/ss-rust.sh" rel="noopener noreferrer" target="_blank"><strong>Установка и диагностика архитектуры Shadowsocks-rust</strong> · github.com</a></li><li><a href="https://github.com/yeahwu/v2ray-wss/blob/f8488345fd28aba10fee923904968b225c63cee9/ss-libev.sh" rel="noopener noreferrer" target="_blank"><strong>установка shadowsocks-libev</strong> · github.com</a></li><li><a href="https://github.com/yeahwu/v2ray-wss/blob/f8488345fd28aba10fee923904968b225c63cee9/https.sh" rel="noopener noreferrer" target="_blank"><strong>Caddy HTTPS-прямой прокси</strong> · github.com</a></li><li><a href="https://github.com/yeahwu/v2ray-wss/blob/f8488345fd28aba10fee923904968b225c63cee9/.github/workflows/build_caddy.yml" rel="noopener noreferrer" target="_blank"><strong>Сборка компонентов Caddy и перемещение меток</strong> · github.com</a></li><li><a href="https://github.com/yeahwu/v2ray-wss/blob/f8488345fd28aba10fee923904968b225c63cee9/nft_forward.sh" rel="noopener noreferrer" target="_blank"><strong>Влияние портов перенаправления на существующие правила фаервола</strong> · github.com</a></li><li><a href="https://github.com/yeahwu/v2ray-wss/blob/f8488345fd28aba10fee923904968b225c63cee9/LICENSE" rel="noopener noreferrer" target="_blank"><strong>Лицензия Apache-2.0</strong> · github.com</a></li></ul></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Окно (okno.win) — справочник прокси-клиентов, ядер и протоколов.</div>
+      <div class="footer-links">
+        <a href="/protocols/">Протоколы</a>
+        <a href="/servers/">Серверы</a>
+        <a href="/subscription-tools/">Подписки</a>
+        <a href="/routers/">Роутеры</a>
+        <a href="/about/">О проекте</a>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+      </div>
+    </div>
+  </footer>
+  <nav class="mobile-site-tabs" aria-label="Основные разделы"><a href="/apps/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Клиенты</span></a><a href="/protocols/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Протоколы</span></a><a href="/cores/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Ядра</span></a><a href="/servers/" aria-current="page"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></span><span>Серверы</span></a><a href="/articles/"><span class="mobile-site-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>Гайды</span></a></nav>
+  <script src="/assets/theme.js" defer></script>
+</body>
+</html>

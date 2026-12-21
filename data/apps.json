@@ -1,0 +1,1637 @@
+[
+  {
+    "slug": "happ-proxy",
+    "route": "/apps/happ-proxy/",
+    "releasesRoute": "/apps/happ-proxy/releases/",
+    "name": "Happ Proxy",
+    "description": "Кроссплатформенный клиент на базе Xray-core для управления узлами. Поддерживает разные протоколы, подписки и гибкую маршрутизацию по правилам.",
+    "icon": "/app-icons/happ-proxy-20261214-v1.webp",
+    "platforms": [
+      "android",
+      "ios",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "xray"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": true,
+    "stars": 2386,
+    "latestVersion": "4.8.17"
+  },
+  {
+    "slug": "hiddify",
+    "route": "/apps/hiddify/",
+    "releasesRoute": "/apps/hiddify/releases/",
+    "name": "Hiddify",
+    "description": "Кроссплатформенный клиент на базе sing-box с удалённой конфигурацией, автоматическим выбором узла, режимом TUN и автообновлением подписок. Код приложения и ядра опубликован. Лицензия ограничивает коммерческое использование и содержит другие условия.",
+    "icon": "/app-icons/hiddify-20260916-v1.webp",
+    "platforms": [
+      "android",
+      "ios",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "restricted",
+    "isFree": true,
+    "stars": 35252,
+    "latestVersion": "v5.9.15"
+  },
+  {
+    "slug": "v2rayng",
+    "route": "/apps/v2rayng/",
+    "releasesRoute": "/apps/v2rayng/releases/",
+    "name": "v2rayNG",
+    "description": "Графический клиент V2Ray для Android. Импортирует настройки узлов и использует базы GeoIP и GeoSite для маршрутизации.",
+    "icon": "/app-icons/v2rayng-20260916-v1.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [
+      "xray",
+      "v2ray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 68112,
+    "latestVersion": "2.3.15"
+  },
+  {
+    "slug": "v2rayn",
+    "route": "/apps/v2rayn/",
+    "releasesRoute": "/apps/v2rayn/releases/",
+    "name": "v2rayN",
+    "description": "Прокси-клиент для Windows, Linux и macOS с поддержкой нескольких ядер. Позволяет управлять подписками, узлами и правилами маршрутизации.",
+    "icon": "/app-icons/v2rayn-20261011-v1.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "sing-box",
+      "xray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 123303,
+    "latestVersion": "7.25.6"
+  },
+  {
+    "slug": "goodbyedpi",
+    "route": "/apps/goodbyedpi/",
+    "releasesRoute": "/apps/goodbyedpi/releases/",
+    "name": "GoodbyeDPI",
+    "description": "Инструмент для обхода DPI в Windows. С помощью WinDivert изменяет характеристики пакетов TCP, HTTP и TLS, что помогает при некоторых блокировках и подмене DNS. Не предоставляет прокси-узлов, подписок, VPN-туннелей или зашифрованного выхода в сеть.",
+    "icon": "/app-icons/goodbyedpi-20261113-v1.webp",
+    "platforms": [
+      "windows"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 28936,
+    "latestVersion": "0.2.2"
+  },
+  {
+    "slug": "flclash",
+    "route": "/apps/flclash/",
+    "releasesRoute": "/apps/flclash/releases/",
+    "name": "FlClash",
+    "description": "Кроссплатформенный клиент с открытым кодом на базе Concord. Поддерживает конфигурации Clash, подписки, маршрутизацию по правилам, интеллектуальные группы прокси, режим TUN и резервное копирование с восстановлением через WebDAV.",
+    "icon": "/app-icons/flclash-20261219-v1.webp",
+    "platforms": [
+      "android",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "concord"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 71660,
+    "latestVersion": "v0.9.6"
+  },
+  {
+    "slug": "clash-verge-rev",
+    "route": "/apps/clash-verge-rev/",
+    "releasesRoute": "/apps/clash-verge-rev/releases/",
+    "name": "Clash Verge Rev",
+    "description": "Настольный клиент Mihomo на базе Tauri 2. Поддерживает управление конфигурациями и их расширение, системный прокси, режим TUN и переключение ядер.",
+    "icon": "/app-icons/clash-verge-rev.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 166171,
+    "latestVersion": "v2.6.0"
+  },
+  {
+    "slug": "nekobox-for-android",
+    "route": "/apps/nekobox-for-android/",
+    "releasesRoute": "/apps/nekobox-for-android/releases/",
+    "name": "NekoBox for Android",
+    "description": "Универсальный прокси-клиент для Android на базе sing-box. Распознаёт популярные форматы подписок. Поддержку некоторых протоколов можно расширить плагинами.",
+    "icon": "/app-icons/nekobox-for-android.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 23749,
+    "latestVersion": "1.4.2"
+  },
+  {
+    "slug": "throne",
+    "route": "/apps/throne/",
+    "releasesRoute": "/apps/throne/releases/",
+    "name": "Throne",
+    "description": "Кроссплатформенный преемник Nekoray. Поддерживает ядра sing-box и Xray, подписки, маршрутизацию и несколько форматов описания узлов.",
+    "icon": "/app-icons/throne.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "sing-box",
+      "xray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 9114,
+    "latestVersion": "1.4.7"
+  },
+  {
+    "slug": "streisand",
+    "route": "/apps/streisand/",
+    "releasesRoute": "/apps/streisand/releases/",
+    "name": "Streisand",
+    "description": "Прокси-клиент для iOS с поддержкой современных протоколов, настройки DNS, импорта подписок и маршрутизации по правилам.",
+    "icon": "/app-icons/streisand-20261011-v1.webp",
+    "platforms": [
+      "ios"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": true,
+    "stars": 0,
+    "latestVersion": "1.7.1"
+  },
+  {
+    "slug": "karing",
+    "route": "/apps/karing/",
+    "releasesRoute": "/apps/karing/releases/",
+    "name": "Karing",
+    "description": "Графический клиент на Flutter с ядром sing-box. Импортирует подписки Clash, V2Ray и sing-box. Можно выбрать готовые маршруты или настроить свои.",
+    "icon": "/app-icons/karing-20261011-v1.webp",
+    "platforms": [
+      "android",
+      "ios",
+      "windows",
+      "macos",
+      "linux",
+      "tvos"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 16721,
+    "latestVersion": "v1.2.28.3100"
+  },
+  {
+    "slug": "clash-party",
+    "route": "/apps/clash-party/",
+    "releasesRoute": "/apps/clash-party/releases/",
+    "name": "Clash Party",
+    "description": "Графический клиент Mihomo для настольных систем. Поддерживает TUN, переопределение настроек, резервное копирование через WebDAV, Sub-Store и выбор ядра Smart.",
+    "icon": "/app-icons/clash-party.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 27644,
+    "latestVersion": "v2.0.6"
+  },
+  {
+    "slug": "shadowrocket",
+    "route": "/apps/shadowrocket/",
+    "releasesRoute": "/apps/shadowrocket/releases/",
+    "name": "Shadowrocket",
+    "description": "Прокси для iPhone, iPad и Mac с Apple Silicon. Направляет трафик по правилам для доменов, IP-адресов и GeoIP и ведёт журнал запросов HTTP, HTTPS и DNS.",
+    "icon": "/app-icons/shadowrocket-20261011-v1.webp",
+    "platforms": [
+      "ios",
+      "macos",
+      "tvos"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": false,
+    "stars": 0,
+    "latestVersion": "2.2.93"
+  },
+  {
+    "slug": "v2box",
+    "route": "/apps/v2box/",
+    "releasesRoute": "/apps/v2box/releases/",
+    "name": "V2Box",
+    "description": "Прокси-клиент для iOS и Mac с Apple Silicon. Поддерживает VLESS, VMess, Trojan, Shadowsocks, SSH, Hysteria2 и WireGuard. Позволяет настраивать DNS и маршрутизацию по правилам.",
+    "icon": "/app-icons/v2box-20261011-v1.webp",
+    "platforms": [
+      "ios",
+      "macos"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": true,
+    "stars": 0,
+    "latestVersion": "10.2.1"
+  },
+  {
+    "slug": "outline",
+    "route": "/apps/outline/",
+    "releasesRoute": "/apps/outline/releases/",
+    "name": "Outline",
+    "description": "Официальный клиент Outline с открытым исходным кодом для Android, iOS, Windows, macOS и Linux. Для подключения к серверу Outline нужен собственный ключ доступа.",
+    "icon": "/app-icons/outline-20261031-v1.webp",
+    "platforms": [
+      "android",
+      "ios",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 9310,
+    "latestVersion": null
+  },
+  {
+    "slug": "sing-box",
+    "route": "/apps/sing-box/",
+    "releasesRoute": "/apps/sing-box/releases/",
+    "name": "sing-box",
+    "description": "Официальная прокси-платформа sing-box с графическими клиентами. Поддерживает входящие и исходящие подключения по разным протоколам, DNS и маршрутизацию по правилам. В OpenWrt ядро устанавливается как пакет и работает в виде службы.",
+    "icon": "/app-icons/sing-box-20261219-v1.webp",
+    "platforms": [
+      "android",
+      "ios",
+      "windows",
+      "macos",
+      "linux",
+      "openwrt",
+      "tvos"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 41124,
+    "latestVersion": "v1.14.10"
+  },
+  {
+    "slug": "clash-meta-for-android",
+    "route": "/apps/clash-meta-for-android/",
+    "releasesRoute": "/apps/clash-meta-for-android/releases/",
+    "name": "Clash Meta for Android",
+    "description": "Графический клиент Mihomo для Android, предоставленный MetaCubeX, работает преимущественно с правилами туннеля и конфигурацией Clash.",
+    "icon": "/app-icons/clash-meta-for-android.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 51838,
+    "latestVersion": "v2.11.38"
+  },
+  {
+    "slug": "geph",
+    "route": "/apps/geph/",
+    "releasesRoute": "/apps/geph/releases/",
+    "name": "Geph",
+    "description": "Кроссплатформенный клиент, работающий через сеть Geph, обеспечивает локальные прокси-сервисы HTTP/SOCKS и режим VPN для системы.",
+    "icon": "/app-icons/geph-20261011-v1.webp",
+    "platforms": [
+      "android",
+      "ios",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 513,
+    "latestVersion": null
+  },
+  {
+    "slug": "shadowsocks-android",
+    "route": "/apps/shadowsocks-android/",
+    "releasesRoute": "/apps/shadowsocks-android/releases/",
+    "name": "Shadowsocks Android",
+    "description": "Официальные клиенты Android и ChromeOS для Shadowsocks, использующие shadowsocks-rust, с поддержкой подключения к системному VPN.",
+    "icon": "/app-icons/shadowsocks-android.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 36898,
+    "latestVersion": "v5.3.5-nightly"
+  },
+  {
+    "slug": "openclash",
+    "route": "/apps/openclash/",
+    "releasesRoute": "/apps/openclash/releases/",
+    "name": "OpenClash",
+    "description": "Клиент для маршрутизации Clash / Mihomo, разработанный специально для роутеров на базе OpenWrt, с панелью управления на основе LuCI, поддерживает управление подписками, перезапись конфигурационных файлов, прозрачный перехват трафика и маршрутизацию по правилам.",
+    "icon": "/app-icons/openclash-20261011-v1.webp",
+    "platforms": [
+      "openwrt"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 28613,
+    "latestVersion": "v0.48.002"
+  },
+  {
+    "slug": "lantern",
+    "route": "/apps/lantern/",
+    "releasesRoute": "/apps/lantern/releases/",
+    "name": "Lantern",
+    "description": "Lantern предоставляет доступ к сети на разных платформах. Бесплатным тарифом можно пользоваться сразу. Подписка Pro снимает лимит трафика, поддерживает несколько устройств и даёт дополнительные возможности.",
+    "icon": "/app-icons/lantern-20261211-v1.webp",
+    "platforms": [
+      "android",
+      "ios",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 17255,
+    "latestVersion": "v11.0.1"
+  },
+  {
+    "slug": "v2rayu",
+    "route": "/apps/v2rayu/",
+    "releasesRoute": "/apps/v2rayu/releases/",
+    "name": "V2rayU",
+    "description": "Клиент V2Ray для macOS, разработанный на Swift, поддерживает подписки, QR-коды, буфер обмена и ручную импортацию узлов различных типов.",
+    "icon": "/app-icons/v2rayu.webp",
+    "platforms": [
+      "macos"
+    ],
+    "cores": [
+      "xray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 20207,
+    "latestVersion": "v5.4.1"
+  },
+  {
+    "slug": "netch",
+    "route": "/apps/netch/",
+    "releasesRoute": "/apps/netch/releases/",
+    "name": "Netch",
+    "description": "Программное обеспечение для Windows, позволяющее по процессу перехватывать трафик TCP/UDP и управлять различными конфигурациями прокси; точные функции зависят от версии пакета.",
+    "icon": "/app-icons/netch-20261011-v1.webp",
+    "platforms": [
+      "windows"
+    ],
+    "cores": [
+      "v2ray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 18008,
+    "latestVersion": "2.2.0"
+  },
+  {
+    "slug": "psiphon",
+    "route": "/apps/psiphon/",
+    "releasesRoute": "/apps/psiphon/releases/",
+    "name": "Psiphon",
+    "description": "Клиент подключается к сети Psiphon. На официальном сайте доступны ссылки для Android и устройств Apple, а также загрузка версии Windows Legacy.",
+    "icon": "/app-icons/psiphon-20261211-v1.webp",
+    "platforms": [
+      "ios",
+      "android",
+      "windows"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 0,
+    "latestVersion": "2.5.18"
+  },
+  {
+    "slug": "v2raya",
+    "route": "/apps/v2raya/",
+    "releasesRoute": "/apps/v2raya/releases/",
+    "name": "v2rayA",
+    "description": "Веб-интерфейсный клиент для управления V2Ray / Xray, поддерживает прозрачный перехват трафика на Linux и OpenWrt, а также системный прозрачный режим на Windows и macOS.",
+    "icon": "/app-icons/v2raya-20261011-v1.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux",
+      "openwrt"
+    ],
+    "cores": [
+      "xray",
+      "v2ray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 15985,
+    "latestVersion": "v2.5.18"
+  },
+  {
+    "slug": "nekoray",
+    "route": "/apps/nekoray/",
+    "releasesRoute": "/apps/nekoray/releases/",
+    "name": "Nekoray",
+    "description": "На основе Qt и sing-box, программное обеспечение для управления настройками прокси для Windows/Linux, поддерживает стандартные подписки, настройку исходящих подключений и настройку ядра.",
+    "icon": "/app-icons/nekoray-20261011-v1.webp",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 15150,
+    "latestVersion": "4.0.1"
+  },
+  {
+    "slug": "fancyss",
+    "route": "/apps/fancyss/",
+    "releasesRoute": "/apps/fancyss/releases/",
+    "name": "FancySS",
+    "description": "Приложение для программного центра от ASUS/Meilin, обеспечивающее поддержку подписок на узлы, маршрутизацию DNS, контроль доступа и прозрачный перехват трафика.",
+    "icon": "/app-icons/fancyss-20261011-v1.webp",
+    "platforms": [
+      "asuswrt-merlin"
+    ],
+    "cores": [
+      "xray",
+      "v2ray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 13887,
+    "latestVersion": null
+  },
+  {
+    "slug": "shellcrash",
+    "route": "/apps/shellcrash/",
+    "releasesRoute": "/apps/shellcrash/releases/",
+    "name": "ShellCrash",
+    "description": "Инструмент управления прокси-сервером на основе скриптов Shell для Linux/роутеров, поддерживающий ядра Mihomo и sing-box, а также прозрачный перехват трафика.",
+    "icon": "/app-icons/shellcrash-20261011-v1.webp",
+    "platforms": [
+      "linux",
+      "openwrt"
+    ],
+    "cores": [
+      "sing-box",
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 13759,
+    "latestVersion": "1.9.4"
+  },
+  {
+    "slug": "clash-nyanpasu",
+    "route": "/apps/clash-nyanpasu/",
+    "releasesRoute": "/apps/clash-nyanpasu/releases/",
+    "name": "Clash Nyanpasu",
+    "description": "Приложение для работы с сетевыми подключениями на основе Tauri, стабильная версия поддерживает переключение ядер: Clash Premium, Mihomo и clash-rs, включает улучшенную настройку, управление поставщиками и настройку тем.",
+    "icon": "/app-icons/clash-nyanpasu.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "mihomo",
+      "clash-rs"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 13399,
+    "latestVersion": "v2.0.1"
+  },
+  {
+    "slug": "potatso",
+    "route": "/apps/potatso/",
+    "releasesRoute": "/apps/potatso/releases/",
+    "name": "Potatso",
+    "description": "Инструмент для работы с сетевыми прокси-сервисами на iOS, поддерживающий добавление прокси-сервисов Shadowsocks, ShadowsocksR, SOCKS и HTTP(S), а также предоставляет возможность настройки DNS и умной маршрутизации.",
+    "icon": "/app-icons/potatso-20261108-v1.webp",
+    "platforms": [
+      "ios"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": true,
+    "stars": 0,
+    "latestVersion": "3.6.0"
+  },
+  {
+    "slug": "clash-mi",
+    "route": "/apps/clash-mi/",
+    "releasesRoute": "/apps/clash-mi/releases/",
+    "name": "Clash Mi",
+    "description": "Графический клиент для нескольких платформ на основе Flutter и Mihomo, поддерживает конфигурацию на языке YAML, импорт подписок и встроенный Zashboard.",
+    "icon": "/app-icons/clash-mi-20261011-v1.webp",
+    "platforms": [
+      "android",
+      "ios",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 11280,
+    "latestVersion": "v1.0.34.2003"
+  },
+  {
+    "slug": "immortalwrt",
+    "route": "/apps/immortalwrt/",
+    "releasesRoute": "/apps/immortalwrt/releases/",
+    "name": "ImmortalWrt",
+    "description": "Прошивка для роутеров с открытым исходным кодом на базе OpenWrt. Поддерживает дополнительные модели устройств и пакеты. Настройки по умолчанию и локализация адаптированы для пользователей материкового Китая.",
+    "icon": "/app-icons/immortalwrt-20261215-v1.webp",
+    "platforms": [
+      "openwrt"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 12139,
+    "latestVersion": "25.12.2"
+  },
+  {
+    "slug": "passwall",
+    "route": "/apps/passwall/",
+    "releasesRoute": "/apps/passwall/releases/",
+    "name": "PassWall",
+    "description": "Модуль управления прокси для LuCI OpenWrt, поддерживающий ядра Xray и sing-box, обеспечивает функции подписок, маршрутизации по правилам, прозрачного перехвата трафика и настройки DNS.",
+    "icon": "/app-icons/passwall-20261011-v1.webp",
+    "platforms": [
+      "openwrt"
+    ],
+    "cores": [
+      "sing-box",
+      "xray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 10093,
+    "latestVersion": "26.12.13-1"
+  },
+  {
+    "slug": "surfboard",
+    "route": "/apps/surfboard/",
+    "releasesRoute": "/apps/surfboard/releases/",
+    "name": "Surfboard",
+    "description": "Android-приложение для работы с конфигурацией Surge, обладающее основными функциями маршрутизации по правилам, группами политик и управлением подписками.",
+    "icon": "/app-icons/surfboard.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": true,
+    "stars": 8789,
+    "latestVersion": "mobile-2.37.0"
+  },
+  {
+    "slug": "gui-for-singbox",
+    "route": "/apps/gui-for-singbox/",
+    "releasesRoute": "/apps/gui-for-singbox/releases/",
+    "name": "GUI.for.SingBox",
+    "description": "Многоплатформенное приложение для рабочего стола на основе Wails, Go и Vue 3, предоставляющее графическую панель управления для sing-box.",
+    "icon": "/app-icons/gui-for-singbox-20261011-v1.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 8249,
+    "latestVersion": "v1.29.0"
+  },
+  {
+    "slug": "sparkle",
+    "route": "/apps/sparkle/",
+    "releasesRoute": "/apps/sparkle/releases/",
+    "name": "Sparkle",
+    "description": "Десктопный клиент Mihomo на основе Electron, поддерживающий TUN, перезапись конфигураций, WebDAV-резервирование и Sub-Store.",
+    "icon": "/app-icons/sparkle.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 8155,
+    "latestVersion": "1.26.11"
+  },
+  {
+    "slug": "dae",
+    "route": "/apps/dae/",
+    "releasesRoute": "/apps/dae/releases/",
+    "name": "dae",
+    "description": "Инструмент прозрачного прокси-сервиса для Linux, использующий eBPF для перехвата и маршрутизации трафика на уровне ядра, обработка протоколов осуществляется в пользовательском пространстве.",
+    "icon": "/app-icons/dae-20261011-v1.webp",
+    "platforms": [
+      "linux"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 6561,
+    "latestVersion": "v2.1.3"
+  },
+  {
+    "slug": "clashx-meta",
+    "route": "/apps/clashx-meta/",
+    "releasesRoute": "/apps/clashx-meta/releases/",
+    "name": "ClashX Meta",
+    "description": "Меню приложения Mihomo для macOS, поддерживает настройку правил, системный прокси и различные типы популярных узлов прокси.",
+    "icon": "/app-icons/clashx-meta-20261011-v1.webp",
+    "platforms": [
+      "macos"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 6416,
+    "latestVersion": "v1.4.48"
+  },
+  {
+    "slug": "clashmac",
+    "route": "/apps/clashmac/",
+    "releasesRoute": "/apps/clashmac/releases/",
+    "name": "ClashMac",
+    "description": "Нативный клиент Mihomo для macOS, реализованный с использованием SwiftUI, предоставляет функции настройки, управления узлами и системным прокси.",
+    "icon": "/app-icons/clashmac-20261011-v1.webp",
+    "platforms": [
+      "macos"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": true,
+    "stars": 6358,
+    "latestVersion": "27.1.9"
+  },
+  {
+    "slug": "bettbox",
+    "route": "/apps/bettbox/",
+    "releasesRoute": "/apps/bettbox/releases/",
+    "name": "Bettbox",
+    "description": "Многоплатформенный клиент Mihomo, перестроенный на основе ранних версий FlClash, предоставляет подписки, маршрутизацию по правилам, интеллектуальное включение/выключение и управление режимом сна для Android.",
+    "icon": "/app-icons/bettbox-20260916-v1.webp",
+    "platforms": [
+      "android",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 6060,
+    "latestVersion": "v1.20.5"
+  },
+  {
+    "slug": "nikki",
+    "route": "/apps/nikki/",
+    "releasesRoute": "/apps/nikki/releases/",
+    "name": "Nikki",
+    "description": "Пакет прозрачного прокси-программного обеспечения на основе Mihomo для OpenWrt с интерфейсом управления LuCI, использующим firewall4 и nftables, поддерживает настройку и маршрутизацию правил.",
+    "icon": "/app-icons/nikki-20261011-v1.webp",
+    "platforms": [
+      "openwrt"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 5612,
+    "latestVersion": "v1.27.0"
+  },
+  {
+    "slug": "clashn",
+    "route": "/apps/clashn/",
+    "releasesRoute": "/apps/clashn/releases/",
+    "name": "ClashN",
+    "description": "Графический клиент Mihomo для Windows, поддерживающий импорт конфигураций Clash и возможность преобразования подписок для получения части подписок V2Ray.",
+    "icon": "/app-icons/clashn-20261011-v1.webp",
+    "platforms": [
+      "windows"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 4944,
+    "latestVersion": "2.22"
+  },
+  {
+    "slug": "passwall2",
+    "route": "/apps/passwall2/",
+    "releasesRoute": "/apps/passwall2/releases/",
+    "name": "PassWall2",
+    "description": "Модуль управления прокси на основе OpenWrt LuCI, независимый от PassWall, поддерживает ядра Xray и sing-box, обеспечивает управление подписками, маршрутизацию по правилам, прозрачный перехват трафика и контроль доступа по устройствам.",
+    "icon": "/app-icons/passwall2-20261011-v1.webp",
+    "platforms": [
+      "openwrt"
+    ],
+    "cores": [
+      "sing-box",
+      "xray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 3892,
+    "latestVersion": "26.12.1-1"
+  },
+  {
+    "slug": "quantumult-x",
+    "route": "/apps/quantumult-x/",
+    "releasesRoute": "/apps/quantumult-x/releases/",
+    "name": "Quantumult X",
+    "description": "Средство для работы с сетью, совместимое с iOS и устройствами Mac, поддерживает запись трафика, MITM, переопределение запросов, маршрутизацию и настройку DNS.",
+    "icon": "/app-icons/quantumult-x-20261011-v1.webp",
+    "platforms": [
+      "ios",
+      "macos",
+      "tvos"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": false,
+    "stars": 0,
+    "latestVersion": "1.9.1"
+  },
+  {
+    "slug": "open-box",
+    "route": "/apps/open-box/",
+    "releasesRoute": "/apps/open-box/releases/",
+    "name": "Open-Box",
+    "description": "Инструмент управления sing-box для OpenWrt, предоставляющий независимую веб-панель, пошаговую настройку, управление подписками, настройку DNS и маршрутизации по правилам, а также поддержку состояния через LuCI и возможность восстановления прямого подключения.",
+    "icon": "/app-icons/open-box.webp",
+    "platforms": [
+      "openwrt"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": true,
+    "stars": 3111,
+    "latestVersion": "v0.1.520"
+  },
+  {
+    "slug": "exclave",
+    "route": "/apps/exclave/",
+    "releasesRoute": "/apps/exclave/releases/",
+    "name": "Exclave",
+    "description": "Android-клиент с поддержкой нескольких протоколов, основанный на exclave-core (производный от V2Fly), поддерживает подписки, группы политик, маршрутизацию, цепочки прокси и плагины протоколов.",
+    "icon": "/app-icons/exclave.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 3045,
+    "latestVersion": "0.17.85"
+  },
+  {
+    "slug": "gui-for-clash",
+    "route": "/apps/gui-for-clash/",
+    "releasesRoute": "/apps/gui-for-clash/releases/",
+    "name": "GUI.for.Clash",
+    "description": "Графический клиент для Clash на основе Wails, предоставляющий интерфейс для настройки и управления работой Mihomo.",
+    "icon": "/app-icons/gui-for-clash-20261011-v1.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 2849,
+    "latestVersion": "v1.29.0"
+  },
+  {
+    "slug": "anywhere",
+    "route": "/apps/anywhere/",
+    "releasesRoute": "/apps/anywhere/releases/",
+    "name": "Anywhere",
+    "description": "Оригинальная реализация на Swift/C клиент для платформы Apple, включающий собственный стек протоколов, маршрутизацию правил, фейковый IP DNS и возможности наблюдения за данными, поддерживает протоколы Nowhere, Sudoku и другие.",
+    "icon": "/app-icons/anywhere-20261011-v1.webp",
+    "platforms": [
+      "ios",
+      "tvos"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 2556,
+    "latestVersion": "3.0"
+  },
+  {
+    "slug": "aether",
+    "route": "/apps/aether/",
+    "releasesRoute": "/apps/aether/releases/",
+    "name": "Aether",
+    "description": "Командный клиент WARP на основе Rust, поддерживающий MASQUE, WireGuard, автоматическое обнаружение конечных точек и вложенные туннели, предоставляет локальный прокси SOCKS5.",
+    "icon": "/app-icons/aether-20261025-v1.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux",
+      "android",
+      "openwrt"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 2669,
+    "latestVersion": "v2.5.0"
+  },
+  {
+    "slug": "stash",
+    "route": "/apps/stash/",
+    "releasesRoute": "/apps/stash/releases/",
+    "name": "Stash",
+    "description": "Инструменты для правиловой прокси-автоматизации и отладки сети, совместимые с устройствами iPhone, iPad и Apple TV, поддерживают конфигурацию Clash в формате YAML, маршрутизацию трафика, отслеживание HTTP-пакетов, переопределение и выполнение скриптов.",
+    "icon": "/app-icons/stash-20261116-v1.webp",
+    "platforms": [
+      "ios",
+      "tvos"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": false,
+    "stars": 0,
+    "latestVersion": "5.1.0"
+  },
+  {
+    "slug": "box-for-root",
+    "route": "/apps/box-for-root/",
+    "releasesRoute": "/apps/box-for-root/releases/",
+    "name": "Box for Root",
+    "description": "Модуль прозрачного прокси-перехвата для Root Android, работающий через Magisk, KernelSU или APatch для управления ядром Clash, sing-box, V2Ray, Xray и другими.",
+    "icon": "/app-icons/box-for-root-20261011-v1.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [
+      "sing-box",
+      "xray",
+      "v2ray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 2551,
+    "latestVersion": "v1.10.2"
+  },
+  {
+    "slug": "surge",
+    "route": "/apps/surge/",
+    "releasesRoute": "/apps/surge/releases/",
+    "name": "Surge",
+    "description": "Специализированный сетевой инструмент для профессиональных пользователей платформы Apple, объединяющий прозрачный перехват трафика, маршрутизацию правил, изменение запросов, анализ пакетов и расширение скриптами.",
+    "icon": "/app-icons/surge-20261119-v1.webp",
+    "platforms": [
+      "ios",
+      "macos",
+      "tvos"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": false,
+    "stars": 0,
+    "latestVersion": "6.1.0"
+  },
+  {
+    "slug": "daed",
+    "route": "/apps/daed/",
+    "releasesRoute": "/apps/daed/releases/",
+    "name": "daed",
+    "description": "Web-панель управления dae, позволяющая управлять настройками и состоянием работы; прозрачный прокси-перехват обеспечивается dae, поддерживается установка на Linux и OpenWrt.",
+    "icon": "/app-icons/daed-20261011-v1.webp",
+    "platforms": [
+      "linux",
+      "openwrt"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 2031,
+    "latestVersion": "v2.1.1"
+  },
+  {
+    "slug": "flyclash-android",
+    "route": "/apps/flyclash-android/",
+    "releasesRoute": "/apps/flyclash-android/releases/",
+    "name": "Diodos Android",
+    "description": "Android-клиент на основе Mihomo, поддерживающий управление подписками, перезапись скриптов, редактирование конфигураций, диагностику сети, настройку пользовательского дашборда и зашифрованную передачу данных в локальную сеть. Требуется Android 5.0 или новее, в настоящее время включены обычные Alpha (pbMeta) каналы. Бывшее название — FlyClash Android, 20 октября 2026 года переименовано в Diodos Android. Оригинальный автор — GtxFury; 6 октября 2026 года объявлено об отступлении оригинального поддерживателя, после чего поддержка передана Devi766, право собственности передано. Настояй сайт сохраняет ссылки на оригинального автора и нового поддерживателя.",
+    "icon": "/app-icons/flyclash-android-20261023-v1.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": true,
+    "stars": 2015,
+    "latestVersion": "v0.2.3.0-Alpha"
+  },
+  {
+    "slug": "husi",
+    "route": "/apps/husi/",
+    "releasesRoute": "/apps/husi/releases/",
+    "name": "Husi",
+    "description": "Открытый многоплатформенный инструмент для прокси-сервисов, основанный на ядре sing-box, поддерживает настройку наборов прокси и плагины различных протоколов, а также поддерживает сборки для Android и стационарных платформ.",
+    "icon": "/app-icons/husi.webp",
+    "platforms": [
+      "android",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1984,
+    "latestVersion": "v2.4.12"
+  },
+  {
+    "slug": "usque",
+    "route": "/apps/usque/",
+    "releasesRoute": "/apps/usque/releases/",
+    "name": "Usque",
+    "description": "Usque — это неофициальный клиент, совместимый с Cloudflare WARP. Может перехватывать трафик через системный VPN или предоставлять локальные прокси-сервисы HTTP или SOCKS5 для определённых приложений. Поддерживает маршрутизацию по доменам и IP-сегментам, переключение конечных точек WARP и просмотр реального трафика. На Android также можно выбирать VPN по приложению.",
+    "icon": "/app-icons/usque-20261215-v1.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux",
+      "android"
+    ],
+    "cores": [],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1934,
+    "latestVersion": "v0.4.0"
+  },
+  {
+    "slug": "box4magisk",
+    "route": "/apps/box4magisk/",
+    "releasesRoute": "/apps/box4magisk/releases/",
+    "name": "Box4Magisk",
+    "description": "Фреймворк прозрачного прокси-перехвата для Android, поддерживающий управление ядрами Mihomo, sing-box, V2Ray, Xray и другими; сам по себе фреймворк не включает бинарные файлы ядер, требуется установка отдельно.",
+    "icon": "/app-icons/box4magisk-20261011-v1.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [
+      "sing-box",
+      "mihomo",
+      "xray",
+      "v2ray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1925,
+    "latestVersion": "v5.1"
+  },
+  {
+    "slug": "flclashx",
+    "route": "/apps/flclashx/",
+    "releasesRoute": "/apps/flclashx/releases/",
+    "name": "FlClashX",
+    "description": "Сообщество FlClash, на базе многоплатформенного клиента Mihomo с добавлением изменений для Android 120Hz, очистки конфигураций и других улучшений.",
+    "icon": "/app-icons/flclashx-20260916-v1.webp",
+    "platforms": [
+      "android",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1684,
+    "latestVersion": "v0.5.12"
+  },
+  {
+    "slug": "clashbar",
+    "route": "/apps/clashbar/",
+    "releasesRoute": "/apps/clashbar/releases/",
+    "name": "ClashBar",
+    "description": "Нативный клиент Mihomo в строке меню macOS. Позволяет управлять конфигурациями, узлами, правилами, соединениями и системным прокси, а также просматривать журналы работы.",
+    "icon": "/app-icons/clashbar-20261011-v1.webp",
+    "platforms": [
+      "macos"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1667,
+    "latestVersion": "v0.3.6"
+  },
+  {
+    "slug": "box-for-android",
+    "route": "/apps/box-for-android/",
+    "releasesRoute": "/apps/box-for-android/releases/",
+    "name": "Box for Root",
+    "description": "модуль прозрачного перехвата трафика для Android с правами root, поддерживает Magisk, KernelSU, APatch, обеспечивает единое управление ядром Mihomo, sing-box, Xray и другими, а также подписками и правилами маршрутизации.",
+    "icon": "/app-icons/box-for-android-20261011-v1.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [
+      "sing-box",
+      "mihomo",
+      "xray",
+      "v2ray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1655,
+    "latestVersion": "1.2.8"
+  },
+  {
+    "slug": "nekobox-for-pc",
+    "route": "/apps/nekobox-for-pc/",
+    "releasesRoute": "/apps/nekobox-for-pc/releases/",
+    "name": "NekoBox for PC",
+    "description": "Приложение для управления прозрачным перехватом трафика на основе Qt и sing-box, поддерживает Windows и Linux, импорт подписок и различные протоколы узлов.",
+    "icon": "/app-icons/nekobox-for-pc-20261011-v1.webp",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1542,
+    "latestVersion": "5.11.28.3"
+  },
+  {
+    "slug": "flyclash",
+    "route": "/apps/flyclash/",
+    "releasesRoute": "/apps/flyclash/releases/",
+    "name": "Diodos Desktop",
+    "description": "Прокси-клиент на базе Mihomo и Tauri для Windows, macOS и Linux. Поддерживает управление подписками, системный прокси, TUN, редактирование конфигураций, диагностику сети и настройку карточек на главной панели. До 20 октября 2026 г. приложение Diodos Desktop называлось FlyClash Desktop. Автор проекта — GtxFury. 6 октября 2026 г. в канале проекта объявили об уходе прежнего разработчика и передаче прав на проект, разработки и поддержки Devi766. В каталоге указаны оба участника.",
+    "icon": "/app-icons/flyclash-20261020-v1.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1440,
+    "latestVersion": "v0.3.7"
+  },
+  {
+    "slug": "throne-for-android",
+    "route": "/apps/throne-for-android/",
+    "releasesRoute": "/apps/throne-for-android/releases/",
+    "name": "Throne for Android",
+    "description": "Android-клиент для Throne, основанный на ThroneCore, предоставляет функции sing-box и Xray, поддерживает подписки и группировку, правила маршрутизации, автоматический выбор оптимального пути, VPN и режим только-прокси, а также адаптирован для Android TV.",
+    "icon": "/app-icons/throne-for-android-20261104-v1.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [
+      "sing-box",
+      "xray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1427,
+    "latestVersion": "v2.1.2"
+  },
+  {
+    "slug": "tomoon",
+    "route": "/apps/tomoon/",
+    "releasesRoute": "/apps/tomoon/releases/",
+    "name": "ToMoon",
+    "description": "Расширение прокси для Steam Deck Decky, обеспечивающее управление подписками, прокси-трафиком для игр с использованием FAKE-IP и веб-панели для браузера.",
+    "icon": "/app-icons/tomoon-20261011-v1.webp",
+    "platforms": [
+      "linux"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1391,
+    "latestVersion": "v0.2.8"
+  },
+  {
+    "slug": "pandora-box",
+    "route": "/apps/pandora-box/",
+    "releasesRoute": "/apps/pandora-box/releases/",
+    "name": "Pandora Box",
+    "description": "Многоплатформенный клиент Mihomo для рабочего стола, поддерживает управление подписками, автоматическую группировку правил, различные протоколы и режим TUN.",
+    "icon": "/app-icons/pandora-box.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1224,
+    "latestVersion": "v1.0.27"
+  },
+  {
+    "slug": "nekobox-by-starifly",
+    "route": "/apps/nekobox-by-starifly/",
+    "releasesRoute": "/apps/nekobox-by-starifly/releases/",
+    "name": "NekoBox by starifly",
+    "description": "Сообщество NekoBox для Android, использует структуру клиентов sing-box и добавляет дополнительные протоколы и настройки.",
+    "icon": "/app-icons/nekobox-by-starifly.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1200,
+    "latestVersion": "1.4.2-rev-24"
+  },
+  {
+    "slug": "stelliberty",
+    "route": "/apps/stelliberty/",
+    "releasesRoute": "/apps/stelliberty/releases/",
+    "name": "Stelliberty",
+    "description": "Стандартный клиент для рабочих станций, совместимый с Windows, Linux и macOS, поддерживает импорт подписок в формате Clash или Base64 и возможность включения системного прокси.",
+    "icon": "/app-icons/stelliberty.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1152,
+    "latestVersion": "v2.0.42"
+  },
+  {
+    "slug": "homeproxy",
+    "route": "/apps/homeproxy/",
+    "releasesRoute": "/apps/homeproxy/releases/",
+    "name": "HomeProxy",
+    "description": "Модуль управления на основе панели управления sing-box, разработанный ImmortalWrt, обеспечивает настройку узлов, маршрутизацию трафика, управление DNS и прозрачный перехват трафика.",
+    "icon": "/app-icons/homeproxy-20261011-v1.webp",
+    "platforms": [
+      "openwrt"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1133,
+    "latestVersion": null
+  },
+  {
+    "slug": "loon",
+    "route": "/apps/loon/",
+    "releasesRoute": "/apps/loon/releases/",
+    "name": "Loon",
+    "description": "Инструмент для отладки сети и прокси для iOS, поддерживающий узлы с несколькими протоколами, детальную маршрутизацию, запись трафика, MITM, скрипты и настройку DNS.",
+    "icon": "/app-icons/loon-20261011-v1.webp",
+    "platforms": [
+      "ios",
+      "macos",
+      "tvos"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": false,
+    "stars": 0,
+    "latestVersion": "3.5.4"
+  },
+  {
+    "slug": "onexray",
+    "route": "/apps/onexray/",
+    "releasesRoute": "/apps/onexray/releases/",
+    "name": "OneXray",
+    "description": "Многофункциональный клиент Xray-core для собственных узлов и подписок, поддерживает различные режимы конфигурации, маршрутизацию правил, импорт и резервное копирование.",
+    "icon": "/app-icons/onexray-20261015-v1.webp",
+    "platforms": [
+      "android",
+      "ios",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "xray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 939,
+    "latestVersion": "v26.12.3"
+  },
+  {
+    "slug": "singcast",
+    "route": "/apps/singcast/",
+    "releasesRoute": "/apps/singcast/releases/",
+    "name": "SingCast",
+    "description": "Открытый мультиплатформенный клиент-прокси, разработанный на основе Clash для Flutter, использует модифицированное ядро sing-box и преобразует подписки Clash, sing-box и V2Ray в конфигурацию sing-box.",
+    "icon": "/app-icons/singcast-20261011-v1.webp",
+    "platforms": [
+      "android",
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 1036,
+    "latestVersion": "v1.3.2"
+  },
+  {
+    "slug": "sing-box-windows",
+    "route": "/apps/sing-box-windows/",
+    "releasesRoute": "/apps/sing-box-windows/releases/",
+    "name": "Sing-Box Windows",
+    "description": "Десктопное приложение sing-box на основе Tauri 2, поддерживает подключения различных форматов подписок, системные прокси, TUN, мониторинг состояния и управление ядром.",
+    "icon": "/app-icons/sing-box-windows-20261011-v1.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 923,
+    "latestVersion": "v2.5.0"
+  },
+  {
+    "slug": "momo",
+    "route": "/apps/momo/",
+    "releasesRoute": "/apps/momo/releases/",
+    "name": "Momo",
+    "description": "Пакет прозрачного прокси-программного обеспечения на основе sing-box и интерфейс управления LuCI для OpenWrt, поддерживает режимы Redirect, TPROXY и TUN, IPv4/IPv6, контроль доступа, редактирование конфигурации и планирование перезапуска.",
+    "icon": "/app-icons/momo-20261011-v1.webp",
+    "platforms": [
+      "openwrt"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 860,
+    "latestVersion": "v1.2.2"
+  },
+  {
+    "slug": "sni-bypass-gui",
+    "route": "/apps/sni-bypass-gui/",
+    "releasesRoute": "/apps/sni-bypass-gui/releases/",
+    "name": "SNIBypassGUI",
+    "description": "Инструмент для обхода блокировки по SNI, предназначенный для Windows, использует локальный Nginx в качестве обратного прокси, DNS-прокси и правила маршрутизации по сайту, чтобы обеспечить доступ к некоторым сайтам, затронутым блокировкой по SNI.",
+    "icon": "/app-icons/sni-bypass-gui-20261114-v1.webp",
+    "platforms": [
+      "windows"
+    ],
+    "cores": [],
+    "licenseStatus": "restricted",
+    "isFree": true,
+    "stars": 757,
+    "latestVersion": "v5.2.1"
+  },
+  {
+    "slug": "clashtui",
+    "route": "/apps/clashtui/",
+    "releasesRoute": "/apps/clashtui/releases/",
+    "name": "ClashTui",
+    "description": "Инструмент управления клиентскими агентами, позволяющий управлять Mihomo и sing-box, подписками, узлами, подключениями и службами systemd.",
+    "icon": "/app-icons/clashtui-20261011-v1.webp",
+    "platforms": [
+      "linux",
+      "windows",
+      "macos"
+    ],
+    "cores": [
+      "sing-box",
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 723,
+    "latestVersion": "v0.3.1"
+  },
+  {
+    "slug": "onebox",
+    "route": "/apps/onebox/",
+    "releasesRoute": "/apps/onebox/releases/",
+    "name": "OneBox",
+    "description": "Платформенный клиент для рабочих станций на основе sing-box, с поддержкой импорта подписок, режима маршрутизации и функции запуска/остановки одним кликом, что упрощает сложную ручную настройку.",
+    "icon": "/app-icons/onebox-20261011-v1.webp",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 698,
+    "latestVersion": "v1.4.43"
+  },
+  {
+    "slug": "xrayui",
+    "route": "/apps/xrayui/",
+    "releasesRoute": "/apps/xrayui/releases/",
+    "name": "XrayUI",
+    "description": "Простой оригинальный клиент для Windows на основе WinUI 3 и.NET, поддерживающий многопротокольные узлы, TUN, управление подписками, цепочную маршрутизацию и мини-попап-окно.",
+    "icon": "/app-icons/xrayui-20261011-v1.webp",
+    "platforms": [
+      "windows"
+    ],
+    "cores": [
+      "xray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 693,
+    "latestVersion": "2.0.0"
+  },
+  {
+    "slug": "nekobox-for-openwrt",
+    "route": "/apps/nekobox-for-openwrt/",
+    "releasesRoute": "/apps/nekobox-for-openwrt/releases/",
+    "name": "NekoBox for OpenWrt",
+    "description": "Модуль управления прокси на основе PHP и Shell для OpenWrt, позволяющий настраивать Mihomo и sing-box, а также предоставляющий функции управления подписками и правилами.",
+    "icon": "/app-icons/nekobox-for-openwrt-20261011-v1.webp",
+    "platforms": [
+      "openwrt"
+    ],
+    "cores": [
+      "sing-box",
+      "mihomo"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 193,
+    "latestVersion": "2.0.9"
+  },
+  {
+    "slug": "nekobox-next",
+    "route": "/apps/nekobox-next/",
+    "releasesRoute": null,
+    "name": "Nekobox-Next",
+    "description": "Трехядерный клиент для Android на основе NekoBox для Android, интегрирующий sing-box, Xray и Mihomo, поддерживает импорт подписок, выбор ядра по протоколу, настройку маршрутизации, агентство по приложениям, а также два интерфейса: «жидкий стекло» и «классический».",
+    "icon": "/app-icons/nekobox-next-20261127-v1.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [
+      "sing-box",
+      "mihomo",
+      "xray"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 70,
+    "latestVersion": "v1.6.5"
+  },
+  {
+    "slug": "stash-for-android",
+    "route": "/apps/stash-for-android/",
+    "releasesRoute": "/apps/stash-for-android/releases/",
+    "name": "Stash for Android",
+    "description": "Клиент-прокси для предварительного доступа, предназначенный для устройств на базе Android (смартфоны и планшеты), поддерживает клиентские настройки в формате Clash YAML, маршрутизацию по приложениям, группы политик, импорт подписок и диагностику сети.",
+    "icon": "/app-icons/stash-for-android-20261021-v1.webp",
+    "platforms": [
+      "android"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": false,
+    "stars": 0,
+    "latestVersion": "1.1.8"
+  },
+  {
+    "slug": "sing-box-for-apple",
+    "route": "/apps/sing-box-for-apple/",
+    "releasesRoute": "/apps/sing-box-for-apple/releases/",
+    "name": "Sing-box for Apple",
+    "description": "Ветвь сообщества для платформы Apple, основанная на Sing-box VT, включает правила GeoX, функции MitM и маршрутизации; версия для iOS требует TrollStore.",
+    "icon": "/app-icons/sing-box-for-apple-20261011-v1.webp",
+    "platforms": [
+      "ios",
+      "macos"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 54,
+    "latestVersion": "2.1.3"
+  },
+  {
+    "slug": "luci-app-sing",
+    "route": "/apps/luci-app-sing/",
+    "releasesRoute": "/apps/luci-app-sing/releases/",
+    "name": "luci-app-sing",
+    "description": "Лёгкий плагин для панели управления sing-box OpenWrt, обеспечивающий редактирование, проверку, загрузку и скачивание конфигурации в формате JSON, обновление ядра и управление сервисами.",
+    "icon": "/app-icons/luci-app-sing-20260928-v1.webp",
+    "platforms": [
+      "openwrt"
+    ],
+    "cores": [
+      "sing-box"
+    ],
+    "licenseStatus": "open-source",
+    "isFree": true,
+    "stars": 11,
+    "latestVersion": "1.2-3"
+  },
+  {
+    "slug": "foxray",
+    "route": "/apps/foxray/",
+    "releasesRoute": null,
+    "name": "FoXray",
+    "description": "Клиент для платформы Apple Xray; репозиторий GitHub недоступен, текущее состояние поддержки не может быть подтверждено.",
+    "icon": "/app-icons/foxray-20261011-v1.webp",
+    "platforms": [
+      "ios",
+      "macos"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": true,
+    "stars": 0,
+    "latestVersion": null
+  },
+  {
+    "slug": "stash-for-mac",
+    "route": "/apps/stash-for-mac/",
+    "releasesRoute": "/apps/stash-for-mac/releases/",
+    "name": "Stash for Mac",
+    "description": "Программное обеспечение для macOS, работающее по правилам, обрабатывает трафик системы с помощью Network Extension, обеспечивает маршрутизацию, отслеживание и модификацию HTTP-запросов, а также инструменты для выполнения скриптов и диагностики сети.",
+    "icon": "/app-icons/stash-for-mac-20261021-v1.webp",
+    "platforms": [
+      "macos"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": false,
+    "stars": 0,
+    "latestVersion": "build"
+  },
+  {
+    "slug": "stash-for-windows",
+    "route": "/apps/stash-for-windows/",
+    "releasesRoute": "/apps/stash-for-windows/releases/",
+    "name": "Stash for Windows",
+    "description": "Экспериментальный клиент правила для Windows 11 x64, работающий в фоновом режиме как сервис и приложение в панели задач, поддерживает конфигурацию Clash в формате YAML, маршрутизацию по правилам и группы политик.",
+    "icon": "/app-icons/stash-for-windows-20261021-v1.webp",
+    "platforms": [
+      "windows"
+    ],
+    "cores": [
+      "native"
+    ],
+    "licenseStatus": "closed-source",
+    "isFree": false,
+    "stars": 0,
+    "latestVersion": "0.1.39-b44"
+  }
+]
